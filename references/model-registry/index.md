@@ -23,9 +23,17 @@ DSH のサブエージェント設定に登録され、実際に選択できる�
 カタログやコミュニティ情報で見つかったが、サブエージェント設定に未登録のモデル。
 ここからはモデルを選ばない。`swarm-research` で調査してレコードを作成してから評価する。
 
-現時点で candidate レコードはなし。コンソールの OpenCode provider カタログ
-（`list_models`）には多数の `-free` モデルが並ぶが、DSH のサブエージェント
-許可リストは上記 5 件のみである。
+| [console-google/gemini-2.5-flash-lite](models/console-google-gemini-2.5-flash-lite.md) | active | 2026-11-30 | 未確認（無料枠の候補、実測なし） |
+| [console-nvidia/nemotron-3-nano-omni-30b-a3b-reasoning](models/console-nvidia-nemotron-3-nano.md) | active | 2026-11-30 | 未確認（NIM 無料条件は未検証） |
+| [console-nvidia/nemotron-3.5-lightning-30b-a3b](models/console-nvidia-nemotron-3.5-lightning.md) | active | 2026-11-30 | 未確認（NIM 無料条件は未検証） |
+
+`list_subagent_models` の provider は `console-google` / `console-nvidia` で、
+DSH の GUI（プラグイン → サブエージェント → エージェントが選択可能なモデル）から
+追加すると即時に全セッションへ反映される。`cordis.patch.yml` を直接書いても
+実行中プロセスには反映されないため、GUI 編集を主手段とすること。
+
+無料ティア・クオータはいずれも未検証。実リクエストの cost_usd と 429 を記録してから
+「0 USD」と断定する。
 
 ## archived（非参照）
 

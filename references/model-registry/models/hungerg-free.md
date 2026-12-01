@@ -11,7 +11,7 @@ generated:
   at: "2026-11-28T15:38:27+09:00"
 verified:
   at: "2026-11-28T15:50:41+09:00"
-status: active
+status: archived
 ---
 
 ## 登録情報
@@ -55,3 +55,17 @@ status: active
 
 - 2026-11-28 15:38: 初期レコード作成。
 - 2026-11-28 15:50: 認証済み models API / usage API の値を追記。
+- 2026-12-01 00:55: **廃止を確認し archived へ**。選択すると 410
+  `{"type":"ModelDeprecated","message":"Model hungerg-free has been deprecated. Use step-5 instead."}`
+  を返す。models.dev のカタログからも消滅（検索結果 0 件）。後継は [step-5](step-5.md)（有料）。
+
+## 廃止（2026-12-01）
+
+| 項目 | 値 | 出典 |
+| --- | --- | --- |
+| 廃止日 | 2026-12-01（初観測 00:55 JST） | DSH のターン失敗 410 |
+| エラー | `410 ModelDeprecated`（後継 step-5 を指示） | プロバイダ応答本文 |
+| カタログ | models.dev に該当なし | `models` 検索 0 件 |
+| 代替 | `opencode-go/step-5`（input 1 / output 2.7 USD/1M） | models.dev カタログ |
+
+**選択してはならない。** DSH のモデル表とスキル・レジストリの参照からは削除済み。

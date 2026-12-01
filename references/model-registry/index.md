@@ -12,17 +12,17 @@ DSH のサブエージェント設定に登録され、実際に選択できる�
 
 | モデル | 状態 | verified.at | コスト（24h 実測） |
 | --- | --- | --- | --- |
-| [hy4-flash-free](models/hy4-flash-free.md) | active | 2026-11-28 | 0 USD |
 | [beam-free](models/beam-free.md) | active | 2026-11-28 | 0 USD |
 | [deepseek-v4.1-flash](models/deepseek-v4.1-flash.md) | active | 2026-11-28 | 0.02410233 USD |
 | [iceman-contributor-free](models/iceman-contributor-free.md) | active | 2026-11-28 | 未確認（使用実績なし） |
 
 ## deprecated（選択禁止）
 
-2026-12-01 に廃止を確認したモデル。選択すると 410 `ModelDeprecated` を返す。
+2026-12-01 に Go プランでの利用不可を確認したモデル。選択すると 410 `ModelDeprecated` または 400 `server_error` を返す。
 
 | モデル | 廃止日 | 後継 | 根拠 |
 | --- | --- | --- | --- |
+| [hy4-flash-free](models/hy4-flash-free.md) | 2026-12-01 | `hy4-flash`（`-free` 無し） | 400 `server_error`（Go 非収録）と Go `/models` |
 | [hungerg-free](models/hungerg-free.md) | 2026-12-01 | [step-5](models/step-5.md)（有料） | ターン失敗 410 とプロバイダ応答 |
 
 ## candidate（未登録）

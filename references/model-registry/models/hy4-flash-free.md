@@ -10,7 +10,7 @@ generated:
   at: "2026-11-28T15:38:27+09:00"
 verified:
   at: "2026-11-28T15:50:41+09:00"
-status: active
+status: archived
 ---
 
 ## 登録情報
@@ -20,7 +20,7 @@ status: active
 | モデル ID | `opencode-go/hy4-flash-free` |
 | 表示名 | Hy4 flash Free |
 | プロバイダ | opencode-go |
-| 状態 | active |
+| 状態 | archived（Go プラン非対応を 2026-12-01 に実測） |
 | 初回確認 | 2026-11-28 |
 
 ## 特性
@@ -54,3 +54,32 @@ status: active
 
 - 2026-11-28 15:38: 初期レコード作成。
 - 2026-11-28 15:50: 認証済み models API / usage API の値を追記。
+
+## Go プラン非対応（2026-12-01 実測）
+
+`opencode-go` 経由で選択すると 400 で拒否される。
+
+```text
+400 {"type":"server_error","message":"Model hy4-flash-free isn't included in OpenCode Go.
+See the models it includes at https://opencode.ai/console/go."}
+```
+
+Go プランの収録モデルは次のエンドポイントが正本（`OPENCODE_GO_API_KEY` を Bearer で渡す）。
+
+```bash
+curl -s -H "Authorization: Bearer $OPENCODE_GO_API_KEY" \
+  https://opencode.ai/inference/go/openai/v1/models
+```
+
+2026-12-01 時点の chat モデルは 5 件。
+
+| モデル ID | 状態 |
+| --- | --- |
+| `deepseek-v4.1-flash` | 200（実測） |
+| `beam-free` | 200（実測） |
+| `iceman-contributor-free` | 未計測 |
+| `step-5` | 未計測（有料） |
+| `hy4-flash` | 未計測（`-free` 無し） |
+
+`hy4-flash-free` は console（`Personal / OpenCode` コネクタ）のカタログには残るが、
+Go プランでは選べない。DSH の既定モデルと allowedModels からは削除済み。

@@ -8,9 +8,9 @@ tags:
   - paid
 generated:
   by: opencode-agent
-  at: "2026-12-01T00:58:00+09:00"
+  at: "2026-12-01T16:22:00+09:00"
 verified:
-  at: "2026-12-01T00:58:00+09:00"
+  at: "2026-12-01T16:22:00+09:00"
 status: candidate
 ---
 
@@ -40,8 +40,8 @@ status: candidate
 
 | 項目 | 値 | 取得時刻 | 出典 |
 | --- | --- | --- | --- |
-| 公式価格（input / output） | 1 / 2.7 USD per 1M tokens | 2026-12-01T00:58+09:00 | models API |
-| キャッシュ読み | 0.1 USD per 1M tokens | 2026-12-01T00:58+09:00 | models API |
+| 公式価格（input / output） | 1 / 2.7 USD per 1M tokens | 2026-12-01T16:22+09:00 | models API |
+| キャッシュ読み | 0.1 USD per 1M tokens | 2026-12-01T16:22+09:00 | models API |
 | cost_usd（実測） | 未計測 | - | - |
 | 残クオータ | 未計測。workspace 全体は README の Go usage を参照 | - | - |
 
@@ -67,4 +67,4 @@ DSH のモデル表は 2026-11-25 生成のスナップショットなので、
 
 ## 更新履歴
 
-- 2026-12-01 00:58: hungerg-free の 410 応答を契機に初期レコード作成（candidate）。
+- 2026-12-01 16:22: hungerg-free の 410 応答を契機に初期レコード作成（candidate）。

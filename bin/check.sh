@@ -118,4 +118,48 @@ if [ "$fail" -eq 0 ]; then
 else
   say "結果: 差分または不正があります。上記を確認してください。"
 fi
+say
+say "=== 8. hooks 参照先の存在 ==="
+_hk_ok=1
+if [ -d "$AGENTS_HOME/.githooks" ]; then
+  for f in "$AGENTS_HOME"/.githooks/*; do
+    [ -e "$f" ] || continue
+    if [ -x "$f" ]; then say "  OK   .githooks/$(basename "$f")"; else say "  NG   .githooks/$(basename "$f")（実行権限なし）"; _hk_ok=0; fi
+  done
+else
+  say "  --   .githooks なし（未使用）"
+fi
+[ "$_hk_ok" -eq 1 ] || fail=1
+
+say
+say "=== 9. skill-lock の skillPath 存在 ==="
+_lock_ng=$(python3 - "$AGENTS_HOME" <<'PYLOCK'
+import json, os, sys
+root = sys.argv[1]
+p = os.path.join(root, ".skill-lock.json")
+if not os.path.isfile(p):
+    print(0); raise SystemExit(0)
+d = json.load(open(p, encoding="utf-8"))
+bad = 0
+for name, meta in (d.get("skills") or {}).items():
+    sp = (meta or {}).get("skillPath") if isinstance(meta, dict) else None
+    if not sp:
+        continue
+    cands = [sp] if os.path.isabs(sp) else [os.path.join(root, sp), os.path.join(os.path.expanduser("~"), sp)]
+    if not any(os.path.exists(c) for c in cands):
+        print(f"  NG   {name}: {sp}", file=sys.stderr); bad += 1
+print(bad)
+PYLOCK
+) || _lock_ng=1
+if [ "${_lock_ng:-1}" = "0" ]; then say "  OK   skillPath すべて存在"; else say "  NG   skillPath 欠落あり"; fail=1; fi
+
+say
+say "=== 10. references 導線 ==="
+_ref_ng=0
+for f in $(grep -oE 'references/[A-Za-z0-9._-]+\.md' "$AGENTS_HOME/AGENTS.md" 2>/dev/null | sort -u); do
+  rel=${f#references/}
+  [ -f "$AGENTS_HOME/references/$rel" ] || { say "  NG   references/$rel（参照されているが無い）"; _ref_ng=1; }
+done
+[ "$_ref_ng" -eq 0 ] && say "  OK   参照先すべて存在" || fail=1
+
 exit "$fail"

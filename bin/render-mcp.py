@@ -2,9 +2,9 @@
 """~/.agents/mcp.json を正本として各ハーネスの MCP 設定を生成する。
 
 対象:
-  - Antigravity IDE/CLI : ~/.gemini/config/mcp_config.json  (mcpServers, remote=serverUrl)
-  - Gemini CLI          : ~/.gemini/settings.json          (mcpServers, remote=httpUrl)
+  - Antigravity（App / IDE / CLI=agy）: ~/.gemini/config/mcp_config.json (mcpServers, remote=serverUrl)
   - opencode            : ~/.config/opencode/opencode.jsonc (mcp.servers, remote=url)
+  - Gemini CLI          : ~/.gemini/settings.json（--with-gemini-cli 指定時のみ。通常は未使用）
 DSH は cordis.patch.yml が独自形式のため、スニペットを表示するだけ。
 
 ポータブルでないサーバ（opencode 専用ランチャー、LD_PRELOAD 依存）は対象外。
@@ -43,9 +43,9 @@ def load_registry() -> dict:
         d = h.get("opencode") or h.get("dsh")
         if not d or d.get("supported") is False:
             continue
-        # targets があれば明示的に選択（antigravity / gemini へ配布）
+        # targets があれば明示的に選択（antigravity へ配布）
         targets = entry.get("targets")
-        selected = targets is not None and bool({"antigravity", "gemini"} & set(targets))
+        selected = targets is not None and "antigravity" in targets
         if targets is not None and not selected:
             continue
         if d.get("url"):
@@ -302,7 +302,8 @@ def main() -> int:
     if skipped:
         print("skipped (opencode-only):", ", ".join(sorted(skipped)))
     print(write_antigravity(servers))
-    print(write_gemini(servers))
+    if "--with-gemini-cli" in sys.argv:
+        print(write_gemini(servers))
     if "--no-opencode" not in sys.argv:
         print(write_opencode(servers))
     print()

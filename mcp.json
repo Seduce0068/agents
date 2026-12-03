@@ -83,8 +83,7 @@
         }
       },
       "targets": [
-        "antigravity",
-        "gemini"
+        "antigravity"
       ]
     },
     "deepwiki": {
@@ -102,8 +101,7 @@
         }
       },
       "targets": [
-        "antigravity",
-        "gemini"
+        "antigravity"
       ]
     },
     "exa": {
@@ -120,8 +118,7 @@
         }
       },
       "targets": [
-        "antigravity",
-        "gemini"
+        "antigravity"
       ]
     },
     "github": {
@@ -321,8 +318,7 @@
         "opencode spawns one Serena instance per session."
       ],
       "targets": [
-        "antigravity",
-        "gemini"
+        "antigravity"
       ]
     },
     "sqlite": {
@@ -372,8 +368,7 @@
         }
       },
       "targets": [
-        "antigravity",
-        "gemini"
+        "antigravity"
       ]
     },
     "timemcp": {

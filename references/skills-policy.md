@@ -68,3 +68,19 @@ tags:
 | `yomiyasu` | AI生成日本語の推敲 | 日本語の文章を書いたり直したりするとき（常時） |
 
 全一覧は `~/.agents/skills/` 配下を参照する。
+
+## skills CLI（vercel-labs/skills）
+
+スキルの導入・更新は `npx skills`（`skills` npm パッケージ、MIT）を使う。正本は `~/.agents/skills`。
+
+- 導入（グローバル・正本パスへ）:
+  `npx skills add <owner/repo> --skill <name> -a universal -g`
+  - `universal`（または `codex`）の global パスが `~/.agents/skills` と一致する。
+- **使わない指定**:
+  - `-a opencode` は `~/.config/opencode/skills/`（廃止パス）へ入るため使わない。
+  - `-a antigravity` は `~/.gemini/config/skills/` へ**コピー**するため使わない（symlink と二重化する）。
+- 配布: 導入後に `~/.agents/bin/link-skills.py` を実行し、Antigravity へ symlink を張る。
+- 更新・確認: `npx skills check` / `npx skills update` / `npx skills list`
+- 版管理: `~/.agents/.skill-lock.json` をコミット対象にする。
+- 供給網: 第三者の `SKILL.md` は**中身を読んでから**導入する。一括導入はしない。
+- 必要環境: Node.js 22.20 以上。

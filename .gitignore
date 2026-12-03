@@ -13,3 +13,6 @@ profile/
 
 # 生成物（正本と生成器から再生成できる）。差分検出は bin/check.sh で行う。
 generated/
+
+# ローカル MCP レジストリ（資格情報を含む）
+mcp.json

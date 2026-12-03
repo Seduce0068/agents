@@ -10,7 +10,7 @@
           "type": "remote",
           "url": "https://mcp.agentrouter.to",
           "headers": {
-            "Authorization": "Bearer {env:AGENTIC_API_KEY}"
+            "Authorization": "Bearer <TOKEN>"
           },
           "timeout": {
             "startup": 30000,
@@ -147,7 +147,7 @@
           "url": "https://api.githubcopilot.com/mcp/",
           "headers": {
             "X-MCP-Toolsets": "repos,pull_requests,issues",
-            "Authorization": "!!js `Bearer ${process.env.GITHUB_MCP_TOKEN}`"
+            "Authorization": "Bearer <TOKEN>"
           },
           "toolCallTimeoutMs": 60000,
           "failOnStartupError": false,
@@ -233,7 +233,7 @@
           "type": "remote",
           "url": "https://memory-mcp.serpent.pp.ua/mcp",
           "headers": {
-            "Authorization": "Bearer {env:MEMORY_TOKEN}"
+            "Authorization": "Bearer <TOKEN>"
           },
           "timeout": {
             "catalog": 5000,
@@ -246,7 +246,7 @@
           "transport": "streamable-http",
           "url": "https://memory-mcp.serpent.pp.ua/mcp",
           "headers": {
-            "Authorization": "!!js `Bearer ${process.env.MEMORY_TOKEN}`"
+            "Authorization": "Bearer <TOKEN>"
           },
           "failOnStartupError": false,
           "profiles": [

@@ -207,11 +207,8 @@
 - MCP の追加・変更は正本 `~/.agents/mcp.json` と各ハーネス設定を同時に更新し、
   `mcp-sync --check` / `--check-dsh` を通す（`references/mcp.md`）。
 - **禁止**: DeepSeek API を Web 検索バックエンドとして使わない。
-- `rustxng` MCP は `--profile full` の私的利用に限り許可する
-  （2026-12-03 に検索・本文取得・フィルタ・ページングを実測して確認）。
-- 外部公開する場合は `full` を使わない。`--profile standard` に契約済み検索 API
-  （`braveapi` / `exaapi` / `kagi`）またはローカル索引を追加して構成する。
-- `standard` 単体は一般 Web 検索として実用性が低い（Wikimedia 中心）ことを前提とする。
+- `rustxng` を使う前に `~/.agents/references/mcp.md` の「rustxng」節を読む
+  （私的利用は `full`、公開は契約済み API を追加した `standard`）。
 - 外部検索 MCP: `context7`（ライブラリ公式）→ `exa`（一般 Web）→ `tavily`（整形済み）
   → 補助: `github` / `web_fetch` / `jarvis`。
 - 検索結果は出典・鮮度を確認し、compile/lint/test の代替にしない。

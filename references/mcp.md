@@ -37,6 +37,14 @@ rust-script ~/.agents/bin/mcp-sync.rs --emit-dsh    # 生成のみ。適用は�
 - `X-Tavily-Access-Mode: keyless` ヘッダーで API キー無しでも一部ツールが使える（crawl / map / research はキーが必要）。
 - opencode は OAuth でも接続できる（`opencode mcp auth tavily-mcp`）。認証が壊れたら `rm -rf ~/.mcp-auth`。
 
+## rustxng
+
+- 私的利用は `--profile full` のみ許可する（2026-12-03 に検索・本文取得・フィルタ・
+  ページングを実測して確認）。
+- 外部公開する場合は `full` を使わない。`--profile standard` に契約済み検索 API
+  （`braveapi` / `exaapi` / `kagi`）またはローカル索引を追加して構成する。
+- `standard` 単体は一般 Web 検索として実用性が低い（Wikimedia 中心）ことを前提とする。
+
 ## 落とし穴
 
 - YAML の `!!js` にバッククォート式を裸で書かない。`!!js '`...`'` と単一引用で囲む。

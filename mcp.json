@@ -81,7 +81,11 @@
           "supported": false,
           "reason": "DSH未対応（MCPクライアント未登録）"
         }
-      }
+      },
+      "targets": [
+        "antigravity",
+        "gemini"
+      ]
     },
     "deepwiki": {
       "description": "DeepWiki によるOSSリポジトリ知識（リモート）。",
@@ -96,7 +100,11 @@
           "supported": false,
           "reason": "DSH未対応（MCPクライアント未登録）"
         }
-      }
+      },
+      "targets": [
+        "antigravity",
+        "gemini"
+      ]
     },
     "exa": {
       "description": "Exa Web検索・ページ取得（リモート）。",
@@ -110,7 +118,11 @@
           "supported": false,
           "reason": "DSH未対応（MCPクライアント未登録）"
         }
-      }
+      },
+      "targets": [
+        "antigravity",
+        "gemini"
+      ]
     },
     "github": {
       "description": "GitHub MCP（DSHプロファイルで使用。opencodeは gh CLI を使うため未登録）。",
@@ -307,6 +319,10 @@
         "--project-from-cwd auto-activates the nearest git/.serena project.",
         "The dashboard is disabled to avoid browser popups and port contention when",
         "opencode spawns one Serena instance per session."
+      ],
+      "targets": [
+        "antigravity",
+        "gemini"
       ]
     },
     "sqlite": {
@@ -354,7 +370,11 @@
           "supported": false,
           "reason": "DSH未対応（MCPクライアント未登録）"
         }
-      }
+      },
+      "targets": [
+        "antigravity",
+        "gemini"
+      ]
     },
     "timemcp": {
       "description": "タイムゾーン対応の時刻ツール。",

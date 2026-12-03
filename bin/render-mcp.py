@@ -43,6 +43,11 @@ def load_registry() -> dict:
         d = h.get("opencode") or h.get("dsh")
         if not d or d.get("supported") is False:
             continue
+        # targets があれば明示的に選択（antigravity / gemini へ配布）
+        targets = entry.get("targets")
+        selected = targets is not None and bool({"antigravity", "gemini"} & set(targets))
+        if targets is not None and not selected:
+            continue
         if d.get("url"):
             out[name] = {
                 "kind": "remote",
@@ -54,7 +59,9 @@ def load_registry() -> dict:
         cmd = cmd if isinstance(cmd, list) else [cmd]
         cmd = [expand(c) for c in cmd if c]
         env = {k: expand(v) for k, v in (d.get("environment") or d.get("env") or {}).items()}
-        portable = not any("opencode" in c for c in cmd) and "LD_PRELOAD" not in env
+        portable = selected or (
+            not any("opencode" in c for c in cmd) and "LD_PRELOAD" not in env
+        )
         if not portable:
             skipped.append(name)
             continue

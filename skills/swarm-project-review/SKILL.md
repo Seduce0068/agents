@@ -9,6 +9,8 @@ description: >-
   R1〜R5 のレビューと R6 の集約を永続ゴールとして自動継続する。
   swarm-coding のバックログ補充コンボで swarm-todo-discovery と同時実行できる。
 ---
+> **DSH 専用**（`create_goal` が必要）。opencode では `swarm-opencode` を使う。
+
 
 ## 目的
 

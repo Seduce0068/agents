@@ -10,6 +10,8 @@ description: >-
   タスク完了後も次のタスクを探して連続実行し、枯渇時は review / discovery でバックログを補充する。
   起動時に /goal を実行する。
 ---
+> **DSH 専用**（`create_goal` が必要）。opencode では `swarm-opencode` を使う。
+
 
 ## 目的
 

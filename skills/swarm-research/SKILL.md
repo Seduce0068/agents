@@ -7,6 +7,8 @@ description: >-
   成果物は調査レポートで、todo.md への追記は行わない（タスク化は swarm-todo-discovery を使う）。
   起動時に /goal を実行し、R1〜R6 を永続ゴールとして自動継続する。
 ---
+> **DSH 専用**（`create_goal` が必要）。opencode では `swarm-opencode` を使う。
+
 
 ## 目的
 

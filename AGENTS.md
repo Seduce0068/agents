@@ -117,6 +117,12 @@
 - 完全なフルスクリプトとして出力し、保存してすぐ実行できる形にする。
 - 外部送信・中枢アクセス・破壊的コマンドを出力しない。
 - 妥当な場合のみ Rust を使う。Violentmonkey を前提とする。
+- ユーザースクリプトを扱うときは、正本
+  <https://github.com/Seduce0068/userscript.git> の
+  `AGENTS.md`・`README.md`・`tests/` を先に確認し、その規約
+  （メタデータ検証、`npm run test:check`、Firefox MCP による実ブラウザ確認、
+  `raw/master` 配布）に従う。ローカル正本は
+  `~/ドキュメント/作業用/userscript/userscript`。
 
 ## 10. 環境
 

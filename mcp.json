@@ -402,6 +402,42 @@
         "The upstream entrypoint prints a startup banner to stdout; this launcher",
         "forwards only JSON-RPC lines so the stdio transport stays clean."
       ]
+    },
+    "rustxng": {
+      "description": "SearXNG の Rust 移植によるメタ検索。AI エージェント向けの JSON API / MCP / 本文取得を備える。full プロファイルで一般 Web の検索元を追加する（私的利用に限る）。",
+      "enabled": true,
+      "harnesses": {
+        "opencode": {
+          "type": "local",
+          "command": [
+            "/home/koppe/.local/bin/rustxng",
+            "mcp",
+            "--profile",
+            "full"
+          ],
+          "timeout": {
+            "startup": 20000,
+            "catalog": 20000,
+            "execution": 120000
+          }
+        },
+        "dsh": {
+          "serverName": "rustxng",
+          "transport": "stdio",
+          "command": "/home/koppe/.local/bin/rustxng",
+          "args": [
+            "mcp",
+            "--profile",
+            "full"
+          ],
+          "toolCallTimeoutMs": 60000,
+          "failOnStartupError": false,
+          "profiles": [
+            "web",
+            "agentrouter"
+          ]
+        }
+      }
     }
   }
 }

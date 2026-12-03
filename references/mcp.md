@@ -37,6 +37,12 @@ rust-script ~/.agents/bin/mcp-sync.rs --emit-dsh    # 生成のみ。適用は�
 - `X-Tavily-Access-Mode: keyless` ヘッダーで API キー無しでも一部ツールが使える（crawl / map / research はキーが必要）。
 - opencode は OAuth でも接続できる（`opencode mcp auth tavily-mcp`）。認証が壊れたら `rm -rf ~/.mcp-auth`。
 
+## ルーティング
+
+- 外部検索 MCP: `context7`（ライブラリ公式）→ `exa`（一般 Web）→ `tavily`（整形済み）
+  → 補助: `github` / `web_fetch` / `jarvis`。
+- 検索結果は出典・鮮度を確認し、compile/lint/test の代替にしない。
+
 ## rustxng
 
 - 私的利用は `--profile full` のみ許可する（2026-12-03 に検索・本文取得・フィルタ・

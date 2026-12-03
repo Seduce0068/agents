@@ -199,16 +199,10 @@
 
 ## 16. MCP・外部ツールの一般原則
 
-- ローカル情報を常に優先し、MCPは不足を補う場合に限る。
+- ローカル情報を常に優先し、MCP は不足を補う場合に限る。
 - 既定は読み取り専用。書き込み・変更系はタスク上必要な場合のみ。
 - 破壊的操作（履歴破棄・強制削除・上書き・外部送信・課金）は事前確認。読み取りは不要。
 - 秘密情報をクエリや本文に含めない。
 - 新しい MCP サーバの追加・有効化・`disabled` 解除はユーザー承認を得る。能力を減らす変更は確認不要。
-- MCP の追加・変更は正本 `~/.agents/mcp.json` と各ハーネス設定を同時に更新し、
-  `mcp-sync --check` / `--check-dsh` を通す（`references/mcp.md`）。
 - **禁止**: DeepSeek API を Web 検索バックエンドとして使わない。
-- `rustxng` を使う前に `~/.agents/references/mcp.md` の「rustxng」節を読む
-  （私的利用は `full`、公開は契約済み API を追加した `standard`）。
-- 外部検索 MCP: `context7`（ライブラリ公式）→ `exa`（一般 Web）→ `tavily`（整形済み）
-  → 補助: `github` / `web_fetch` / `jarvis`。
-- 検索結果は出典・鮮度を確認し、compile/lint/test の代替にしない。
+- MCP の同期・ルーティング・`rustxng` の条件は `~/.agents/references/mcp.md` を読む。

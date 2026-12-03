@@ -130,6 +130,8 @@ struct Server {
     opencode_unsupported: Option<String>,
     dsh: Option<serde_json::Value>,
     dsh_unsupported: Option<String>,
+    /// 比較時に値を無視するヘッダ名（秘密を正本に置かないため）。
+    redact: Vec<String>,
 }
 
 fn load_servers() -> Result<Vec<Server>, String> {
@@ -173,6 +175,11 @@ fn load_servers() -> Result<Vec<Server>, String> {
             opencode_unsupported,
             dsh,
             dsh_unsupported,
+            redact: entry
+                .get("redact")
+                .and_then(|v| v.as_array())
+                .map(|a| a.iter().filter_map(|x| x.as_str().map(str::to_string)).collect())
+                .unwrap_or_default(),
         });
     }
     out.sort_by(|a, b| a.name.cmp(&b.name));
@@ -198,6 +205,37 @@ fn normalize_actual_opencode(v: &serde_json::Value) -> serde_json::Value {
     serde_json::Value::Object(obj)
 }
 
+/// 比較対象から秘密ヘッダを取り除く（値の一致は求めない）。
+fn drop_redacted(v: &mut serde_json::Value, keys: &[String]) {
+    if let Some(h) = v.get_mut("headers").and_then(|h| h.as_object_mut()) {
+        for k in keys {
+            h.remove(k);
+        }
+    }
+}
+
+/// 出力に秘密が混ざらないよう `Bearer ...` を伏せる。
+fn mask_secrets(s: &str) -> String {
+    let mut out = String::new();
+    let mut rest = s;
+    while let Some(pos) = rest.find("Bearer ") {
+        let (head, tail) = rest.split_at(pos + "Bearer ".len());
+        out.push_str(head);
+        match tail.find('"') {
+            Some(end) => {
+                out.push_str("<redacted>");
+                rest = &tail[end..];
+            }
+            None => {
+                out.push_str("<redacted>");
+                rest = "";
+            }
+        }
+    }
+    out.push_str(rest);
+    out
+}
+
 fn check_opencode(servers: &[Server], jsonc_path: &Path) -> Result<usize, String> {
     let text = fs::read_to_string(jsonc_path).map_err(|e| format!("{}: {e}", jsonc_path.display()))?;
     let doc: serde_json::Value = serde_json::from_str(&strip_jsonc(&text))
@@ -212,12 +250,14 @@ fn check_opencode(servers: &[Server], jsonc_path: &Path) -> Result<usize, String
     for s in servers {
         match (&s.opencode, actual.get(&s.name)) {
             (Some(expected), Some(found)) => {
-                let want = normalize_opencode(expected);
-                let got = normalize_actual_opencode(found);
+                let mut want = normalize_opencode(expected);
+                let mut got = normalize_actual_opencode(found);
+                drop_redacted(&mut want, &s.redact);
+                drop_redacted(&mut got, &s.redact);
                 if want != got {
                     println!("diff: {} の定義が正本と一致しません", s.name);
-                    let w = serde_json::to_string(&want).unwrap_or_default();
-                    let g = serde_json::to_string(&got).unwrap_or_default();
+                    let w = mask_secrets(&serde_json::to_string(&want).unwrap_or_default());
+                    let g = mask_secrets(&serde_json::to_string(&got).unwrap_or_default());
                     println!("  expected: {}", truncate(&w, 300));
                     println!("  actual  : {}", truncate(&g, 300));
                     problems += 1;

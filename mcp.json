@@ -78,8 +78,14 @@
           }
         },
         "dsh": {
-          "supported": false,
-          "reason": "DSH未対応（MCPクライアント未登録）"
+          "serverName": "context7",
+          "transport": "streamable-http",
+          "url": "https://mcp.context7.com/mcp",
+          "toolCallTimeoutMs": 60000,
+          "failOnStartupError": false,
+          "profiles": [
+            "web"
+          ]
         }
       },
       "targets": [
@@ -113,8 +119,14 @@
           "url": "https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa"
         },
         "dsh": {
-          "supported": false,
-          "reason": "DSH未対応（MCPクライアント未登録）"
+          "serverName": "exa",
+          "transport": "streamable-http",
+          "url": "https://mcp.exa.ai/mcp",
+          "toolCallTimeoutMs": 60000,
+          "failOnStartupError": false,
+          "profiles": [
+            "web"
+          ]
         }
       },
       "targets": [
@@ -218,27 +230,34 @@
       "enabled": true,
       "harnesses": {
         "opencode": {
-          "type": "local",
-          "command": [
-            "node",
-            "{env:HOME}/.config/opencode/mcp-node-launcher.cjs",
-            "@modelcontextprotocol/server-memory/dist/index.js"
-          ],
-          "environment": {
-            "MEMORY_FILE_PATH": "{env:HOME}/.local/share/opencode/memory.jsonl",
-            "LD_PRELOAD": "{env:OPENCODE_LD_PRELOAD}"
+          "type": "remote",
+          "url": "https://memory-mcp.serpent.pp.ua/mcp",
+          "headers": {
+            "Authorization": "Bearer {env:MEMORY_TOKEN}"
           },
           "timeout": {
-            "startup": 10000,
             "catalog": 5000,
-            "execution": 30000
+            "execution": 30000,
+            "startup": 10000
           }
         },
         "dsh": {
-          "supported": false,
-          "reason": "DSH未対応（ランチャーがopencode設定ディレクトリ前提）"
+          "serverName": "memory",
+          "transport": "streamable-http",
+          "url": "https://memory-mcp.serpent.pp.ua/mcp",
+          "headers": {
+            "Authorization": "!!js `Bearer ${process.env.MEMORY_TOKEN}`"
+          },
+          "failOnStartupError": false,
+          "profiles": [
+            "web",
+            "agentrouter"
+          ]
         }
-      }
+      },
+      "redact": [
+        "Authorization"
+      ]
     },
     "playwright": {
       "description": "Playwright ブラウザ自動化・E2E。",
@@ -363,8 +382,17 @@
           }
         },
         "dsh": {
-          "supported": false,
-          "reason": "DSH未対応（MCPクライアント未登録）"
+          "serverName": "tavily",
+          "transport": "streamable-http",
+          "url": "https://mcp.tavily.com/mcp/",
+          "headers": {
+            "X-Tavily-Access-Mode": "keyless"
+          },
+          "toolCallTimeoutMs": 60000,
+          "failOnStartupError": false,
+          "profiles": [
+            "web"
+          ]
         }
       },
       "targets": [

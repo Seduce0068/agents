@@ -466,6 +466,49 @@
           ]
         }
       }
+    },
+    "firefox": {
+      "description": "Firefox DevTools MCP（ヘッドレス、WebDriver BiDi）。ユーザースクリプトの実ブラウザ検証用。",
+      "enabled": true,
+      "harnesses": {
+        "opencode": {
+          "type": "local",
+          "command": [
+            "npx",
+            "-y",
+            "@mozilla/firefox-mcp@latest",
+            "--headless",
+            "--viewport",
+            "1280x720",
+            "--firefox-path",
+            "/home/koppe/downloads/firefox/firefox"
+          ],
+          "timeout": {
+            "catalog": 60000,
+            "execution": 120000,
+            "startup": 60000
+          }
+        },
+        "dsh": {
+          "serverName": "firefox",
+          "transport": "stdio",
+          "command": "npx",
+          "args": [
+            "-y",
+            "@mozilla/firefox-mcp@latest",
+            "--headless",
+            "--viewport",
+            "1280x720",
+            "--firefox-path",
+            "/home/koppe/downloads/firefox/firefox"
+          ],
+          "toolCallTimeoutMs": 120000,
+          "failOnStartupError": false,
+          "profiles": [
+            "web"
+          ]
+        }
+      }
     }
   }
 }

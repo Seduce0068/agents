@@ -4,7 +4,6 @@
 対象:
   - Antigravity（App / IDE / CLI=agy）: ~/.gemini/config/mcp_config.json (mcpServers, remote=serverUrl)
   - opencode            : ~/.config/opencode/opencode.jsonc (mcp.servers, remote=url)
-  - Gemini CLI          : ~/.gemini/settings.json（--with-gemini-cli 指定時のみ。通常は未使用）
 DSH は cordis.patch.yml が独自形式のため、スニペットを表示するだけ。
 
 ポータブルでないサーバ（opencode 専用ランチャー、LD_PRELOAD 依存）は対象外。
@@ -22,7 +21,6 @@ from pathlib import Path
 
 REGISTRY = Path.home() / ".agents/mcp.json"
 ANTIGRAVITY = Path.home() / ".gemini/config/mcp_config.json"
-GEMINI = Path.home() / ".gemini/settings.json"
 OPENCODE = Path.home() / ".config/opencode/opencode.jsonc"
 
 ENV_RE = re.compile(r"\{env:([A-Za-z_][A-Za-z0-9_]*)\}")
@@ -264,24 +262,6 @@ def write_antigravity(servers: dict) -> str:
     return f"antigravity: {len(cur)} servers"
 
 
-def write_gemini(servers: dict) -> str:
-    data = json.loads(GEMINI.read_text()) if GEMINI.exists() else {}
-    cur = data.setdefault("mcpServers", {})
-    for name, spec in servers.items():
-        if spec["kind"] == "remote":
-            v = {"httpUrl": spec["url"]}
-            if spec["headers"]:
-                v["headers"] = spec["headers"]
-        else:
-            v = {"command": spec["command"][0], "args": spec["command"][1:]}
-            if spec["env"]:
-                v["env"] = spec["env"]
-        cur[name] = v
-    GEMINI.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
-    GEMINI.chmod(0o600)
-    return f"gemini: {len(cur)} servers"
-
-
 def dsh_snippet(servers: dict) -> str:
     lines = ["# DSH 用（cordis.patch.yml に手動で追記）"]
     for name, spec in servers.items():
@@ -302,8 +282,6 @@ def main() -> int:
     if skipped:
         print("skipped (opencode-only):", ", ".join(sorted(skipped)))
     print(write_antigravity(servers))
-    if "--with-gemini-cli" in sys.argv:
-        print(write_gemini(servers))
     if "--no-opencode" not in sys.argv:
         print(write_opencode(servers))
     print()

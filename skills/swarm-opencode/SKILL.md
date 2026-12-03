@@ -2,8 +2,9 @@
 name: swarm-opencode
 description: >-
   opencode でゴール機能を使わず、並列サブエージェントで反復作業を回すオーケストレーション。
-  DSH の swarm-*（create_goal 前提）の代替。
+  DSH の swarm-*（create_goal 前提）の代替。ワーカーの既定で、並列数・深度の固定上限を設けない。
   Use when opencode で並列レビュー、反復実装、複数観点の調査を回すとき。
+  WHEN: "ワーカーで並列に", "上限を気にせず", "コスト気にせず".
 ---
 
 ## 前提
@@ -15,7 +16,7 @@ description: >-
 
 ### R1 探索
 
-- `explore` / `general` を 2〜4 本、**観点を分けて**並列に出す。
+- `explore` / `general` を、**観点ごとに必要な数だけ**並列に出す（固定の 2〜4 本にしない）。
 - 例: 構成、依存、テスト、既存の類似実装。
 
 ### R2 実装
@@ -25,7 +26,8 @@ description: >-
 
 ### R3 レビュー
 
-- `arch-reviewer` / `ops-reviewer` / `security-reviewer` / `test-reviewer` を並列。
+- `arch-reviewer` / `ops-reviewer` / `security-reviewer` / `test-reviewer` を、
+  観点ごとに必要な数だけ並列に出す。
 - 観点が重複しないよう、依頼文で範囲を切る。
 
 ### R4 修正
@@ -45,9 +47,17 @@ description: >-
 ## 制約
 
 - サブエージェントに秘密情報・破壊的操作を委譲しない。
-- 並列数は 4 本までを目安にする（コンテキストとレートのため）。
+- 並列数・深度の固定上限は設けない。親がタスク・レート・コストを見て必要な数だけ起動する。
+  上限は上限であり、最大まで使う義務もない。
+- ユーザーが「同時 N 本まで」「低コストで」と明示した場合だけ、その値を上限にする。
 - ゴールの代わりに、親が「完了条件」を 1 文で先に書く。
+
+## 制限プロファイル（明示時のみ）
+
+- 同時数・コストの指定がある場合だけ、その値を上限として使う。指定がなければ制限しない。
+- 指定がない状態で親が自主的に小さい上限を設けない。レート制限や失敗が実際に発生したら、
+  その時点で数を絞り、理由を報告する。
 
 ## 参照
 
-- DSH 版: `swarm-coding` / `swarm-limited` / `swarm-research`
+- DSH 版: `swarm-coding` / `swarm-limited` / `swarm-unlimited` / `swarm-research`

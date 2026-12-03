@@ -126,22 +126,9 @@
 
 ## 10. 環境
 
-- メインは Kubuntu（Linux）。Android（アプリ／PWA）、iOS（PWA）、Windows（評価版）に対応。
-  macOS は実機検証しない。ブラウザは Chrome / Edge / Brave / Firefox / Safari。
-- 端末をまたぐ手順（PC / Termux / サーバ）は、各ステップに操作主体を明記する。
-  「PC か Termux か分からない」と言われたら、手順の書き方の不備として扱う。
-- 対話シェルとスクリプトは bash（`set -euo pipefail`）。ユーザー提示コマンドは bash 構文。
-- 設定ファイルを書き換える前に `ls -l` でシンボリックリンクを確認し、リンク先を退避する。
-  `cp` はリンクを辿って実体を上書きするため、リンク自体の存在を見落とすと設定を失う。
-- 構造化された設定（JSON / JSONC / YAML）を書き換えたら、**書き込み前にパース検証**する。
-  壊れた設定は MCP や指示の読み込みを落とし、機能全体を止める。
-  検証は実際のローダ（`dsh --profile <name> --dump-config`、`opencode mcp list`）で行う。
-- 個人の文脈は `~/.agents/profile/` にある（`identity.md` と `preferences.md` を起点に読む）。
-  無ければ読まない。内容はローカル専用で、リポジトリには含めない。
-- エージェントで実行できる確認は自分で行う。結果は Runtime Proof として扱う。
-- 権限が必要なら通常の `sudo` を実行し、対話認証が必要ならユーザーへ依頼する。`sudo -n` は使わない。失敗から「使えない」と断定しない。
-- コンテナはまず `kiri` を確認（`kiri daemon --help` は `timeout` 付き）。
-- **GUI 検証時に** `~/.agents/references/gui-verification.md` を必ず読む。
+- 環境（OS・ブラウザ・シェル・端末・sudo・コンテナ・設定ファイル・個人プロファイル）と
+  GUI 検証の詳細は `~/.agents/references/gui-verification.md` を読む。
+- 端末をまたぐ手順は、各ステップの操作主体（PC / Termux / サーバ）を明記する。
 
 ## 11. クロスハーネス・プロンプトブリッジ
 

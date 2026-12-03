@@ -59,6 +59,16 @@ tags:
 - 確認結果は Runtime Proof として扱い、過去のログや記憶より優先する。
 - GUIアプリの動作確認は、ユーザーに委ねずエージェント自身で検証する。Xwayland(X11)アプリは `xwininfo -root -tree` / `xprop`、Waylandネイティブは `kdotool` 等で確認する。取得できない場合は理由を添えてユーザーに確認を依頼する。
 
+## 設定ファイルと個人プロファイル
+
+- 設定ファイルを書き換える前に `ls -l` でシンボリックリンクを確認し、リンク先を退避する。
+  `cp` はリンクを辿って実体を上書きするため、リンク自体の存在を見落とすと設定を失う。
+- 構造化された設定（JSON / JSONC / YAML）を書き換えたら、**書き込み前にパース検証**する。
+  壊れた設定は MCP や指示の読み込みを落とし、機能全体を止める。
+  検証は実際のローダ（`dsh --profile <name> --dump-config`、`opencode mcp list`）で行う。
+- 個人の文脈は `~/.agents/profile/` にある（`identity.md` と `preferences.md` を起点に読む）。
+  無ければ読まない。内容はローカル専用で、リポジトリには含めない。
+
 ## Wayland ネイティブ GUI の操作と検証（KDE Plasma）
 
 - ウィンドウ制御は `kdotool`（v0.3.0: `search` / `windowactivate` / `getactivewindow` / `getwindowgeometry` / `kwinscript`）。key / click コマンドは非対応で、入力は `ydotool` を使う。

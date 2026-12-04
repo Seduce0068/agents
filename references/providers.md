@@ -106,6 +106,8 @@ dsh --profile headless --permission-mode workspace-write "fix the failing test"
 ~/.config/opencode/scripts/dsh-task.sh "run the tests"
 ```
 
+opencode のスラッシュコマンド `/dsh <指示>` からも呼べる。
+
 ### プロバイダ
 
 `cordis.patch.yml` の `llm-pi-ai` に `opencode-go`、`console-nvidia`、`console-google`、
@@ -128,7 +130,9 @@ agy usage
 
 - `--print` / `-p` で非対話実行。`--output-format json|stream-json` で機械可読。
 - `acp` サブコマンドで Agent Client Protocol の stdio サーバになる。
-- ラッパー: `~/.config/opencode/scripts/agy-task.sh "..."`
+- ラッパー: `~/.config/opencode/scripts/agy-task.sh "..."`（既定 `--mode plan`、
+  編集許可は `AGY_MODE=accept-edits`）
+- opencode のスラッシュコマンド `/agy <指示>` からも呼べる。
 
 ## ZCode
 

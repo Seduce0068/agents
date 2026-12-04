@@ -68,6 +68,19 @@ rust-script ~/.agents/bin/mcp-sync.rs --emit-dsh    # 生成のみ。適用は�
   （`cf-terraforming`）を使う。
 - AWS / Azure / Vercel などは、実際に使う時点で導入する。使っていない CLI を先に入れない。
 
+## 認証方式の優先順位（2026-12-04）
+
+- 第一候補は **OAuth / デバイスコード**、次に **キーレス**、次に **短期トークン**。
+  長期キーは最後の手段とし、`fnox + age` で管理する。
+- CI は **OIDC / Workload Identity** を使い、長期キーを Secrets に置かない。
+- キーをリポジトリ・コマンドライン引数・チャットに置かない。env か secret manager 経由にする。
+- 現状: `gh` / `gcloud` / OpenAI / GitHub Copilot は OAuth。`context7` / `deepwiki` /
+  `exa` / `tavily` はキーレス。`github` MCP の PAT、`hf`、`cloudflared`、`tailscale` は
+  長期キーとして残る。
+- 削減の優先順: GitHub MCP の PAT を `gh` へ、`wrangler login`、`hf auth login`、
+  Exa Agent のみ OAuth、残りを fnox + age へ。詳細は
+  `<workspace>/docs/auth-keyless-oauth-2026-12-04.md`。
+
 ## 落とし穴
 
 - YAML の `!!js` にバッククォート式を裸で書かない。`!!js '`...`'` と単一引用で囲む。

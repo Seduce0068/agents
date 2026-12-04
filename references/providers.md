@@ -241,7 +241,28 @@ colab stop -s gpu
 - 注意: `agy` の対話 TUI は `colab exec` では動かない。1 回限りの `-p` か、
   人間が Colab のターミナルで使う。
 
+## Gemini プロンプトプロキシ
+
+- `~/.config/opencode/scripts/gemini-proxy.py` が、プロンプトを窓口へ振り分ける。
+  `route` で判定だけ、`run` で実行、`relay` で人手リレーのバッチを作る。
+- 経路は 4 つ。`api`（Gemini API）、`antigravity`（ローカル `agy -p`）、
+  `colab`（Colab の `agy`）、`app`（Gemini アプリ）。
+- 判定: 機密 → api、Colab/notebook/GPU → colab、repo/コード/テスト → antigravity、
+  最新/調査/比較 → app、それ以外 → api。
+- `--profile` は `review` / `research` / `writing` / `plan` / `extract`。
+  system instruction として前置する。
+- API は `secrets/gemini.key` か `GEMINI_API_KEY`。既定モデルは
+  `gemini-3.6-flash` で、429/5xx は `gemini-3.7-flash` → `3.8-flash` →
+  `4-hydrogen` へ落ちる。`4-hydrogen` と `3.8-flash` は 503 のことがある。
+- Antigravity は `agy -p --output-format json`。実測で 34 秒、入力 22k トークン。
+  短文の連発には向かない。`--cwd` で作業ディレクトリを渡せる。
+- `relay` は `~/.local/share/gemini-proxy/` にバッチを書き、クリップボードへ
+  コピーする。`save <batch> <file|->` で回答を戻す。
+- 実行ログは `runs.jsonl` に経路・モデル・時間・トークン・文字数だけを残す。
+- 実測と使い方: `document/deepseek-harness/default-workspace/docs/gemini-prompt-proxy-2026-12-05.md`。
+
 ## ZCode
+
 ## ZCode
 
 CLI: `zcode`（`zcode-app-cli 4.0.0-51`）

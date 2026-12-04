@@ -162,6 +162,19 @@ dsh --profile headless --permission-mode workspace-write "fix the failing test"
 
 opencode のスラッシュコマンド `/dsh <指示>` からも呼べる。
 
+### 委譲先としての DSH
+
+- `dsh-task.sh` は `DSH_PROFILE`（既定 `headless`）、`DSH_JSON=1`、
+  `DSH_TIMEOUT`（既定 300 秒）を取る。stdin からもプロンプトを読める。
+- headless は `opencode-go/deepseek-v4.1-flash` を使うため **Go 枠を消費する**。
+  実測は 10〜12 秒。
+- `trial` は `deepseek-official/deepseek-flash`。2026-12-05 は 120 秒で応答なし。
+- `agentrouter` は `gpt-5.6-sol` だが headless アプリではなく、タスク引数を受けない。
+- headless では agent preset（arch / ops / security / test）が `agentPresets` 待ちで
+  未活性。レビューは opencode 側の `nvidia-reviewer` などに任せる。
+- 使い分け: DSH のセッション・スキル・権限・監査ログが要るときだけ DSH。
+  量産の要約・探索は無料ワーカーへ。
+
 ### プロバイダ
 
 `cordis.patch.yml` の `llm-pi-ai` に `opencode-go`、`console-nvidia`、`console-google`、

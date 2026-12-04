@@ -20,6 +20,7 @@ Claude の役割と GPT の採否は未定。
 | `logfare-fallback` | `logfare/auto` | 29 秒 | 予備。**ツールを使わない**ので本文を渡す要約だけ |
 | `gemini-researcher` | Gemini API | 2〜3 秒 | Web 調査。出典が必要なとき |
 | `nvidia-reviewer` | `nvidia/moonshotai/kimi-k3.1-pro` | 30 秒超 | 深い独立レビュー。混雑時は待たない |
+| DSH headless | `opencode-go/deepseek-v4.1-flash` | 10〜12 秒 | DSH のセッション・スキル・権限が要るとき。**Go 枠を消費** |
 
 ## 順番
 
@@ -52,3 +53,8 @@ Claude の役割と GPT の採否は未定。
 - Logfare auto は read を呼ばず、内容を捏造した。本文渡し専用にする。
 - AMD は `DeepSeek-V4.1-Flash` が capacity で retry になることがあった。
 - `agy -p` は 1 回で約 22k トークン入力を使う。短文の連発に使わない。
+- DSH headless は `~/.config/opencode/scripts/dsh-task.sh` で呼ぶ。
+  `DSH_PROFILE` / `DSH_JSON` / `DSH_TIMEOUT` を取る。headless の agent preset は
+  未活性なので、レビューは opencode の無料ワーカーへ。
+- DSH の `trial` は 2026-12-05 時点で 120 秒応答なし。`agentrouter` は
+  headless アプリではない。無料の DSH 経路は未確立。

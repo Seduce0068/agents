@@ -122,6 +122,8 @@
 - **設計・分解のオーケストレーターは Gemini を第一候補**にする（Task + Neon /
   Antigravity）。Claude の役割と GPT の採否は未定。仮説と棚卸し対象は
   Policy の `notes/2026-12-05-harness-orchestration-hypothesis.md`。
+- **DSH headless も委譲先に使える**（`dsh-task.sh`、10〜12 秒、Go 枠を消費）。
+  headless では agent preset が未活性なので、レビューは opencode の無料ワーカーへ。
 
 ## 8. 成果物の文書形式（OKF / markdownlint）
 

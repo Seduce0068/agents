@@ -113,7 +113,7 @@
 - markdownlint 準拠（MD013 / MD025 / MD041）。`title` を含む本文は `##` から始める。
 - `index.md` / `log.md` はフロントマターなし、単一 `#` から始める予約ファイル。
 - 文書探索は `index.md` を先に読み、メタデータで絞ってから本文を開く。
-- **文書作成時に** `~/.agents/references/document-format.md` を読む。
+- **文書作成時・ADR 作成時に** `document-format.md` と `adr-scaffold.md` を読む（ADR は型・命名・状態遷移）。
 
 ## 9. スクリプト要件
 

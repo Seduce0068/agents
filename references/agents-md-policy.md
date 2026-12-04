@@ -27,6 +27,7 @@ tags:
 | CI 変更時 | `ci-delegation.md` |
 | スキル設計時 | `skills-policy.md` |
 | 文書作成時 | `document-format.md` |
+| ADR 作成時 | `adr-scaffold.md` |
 | GUI 検証時 | `gui-verification.md` |
 | ブリッジ使用時 | `agent-bridge.md` |
 | AGENTS.md 自体の変更時 | 本ファイル |

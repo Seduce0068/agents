@@ -119,6 +119,9 @@
 - 調査・下書きは Gemini アプリの **Task + Gemini 4 Neon**、ローカルコードは
   Antigravity、GPU は Colab、画像は DeepAI GUI へ逃がす。親（Go）は統合・判断・
   書き込み・最終検証に限定する。詳細は `references/free-capacity-routing.md`。
+- **設計・分解のオーケストレーターは Gemini を第一候補**にする（Task + Neon /
+  Antigravity）。Claude の役割と GPT の採否は未定。仮説と棚卸し対象は
+  Policy の `notes/2026-12-05-harness-orchestration-hypothesis.md`。
 
 ## 8. 成果物の文書形式（OKF / markdownlint）
 

@@ -3,6 +3,13 @@
 ホスト（OpenCode Go）のクォータを守るため、読み取り・要約・第二意見を
 無料ワーカーへ逃がす。書き込み・統合・最終判断は親が持つ。
 
+## オーケストレーター
+
+設計・分解は Gemini（Task + Gemini 4 Neon / Antigravity Neon）を第一候補にする。
+`gemini-proxy.py relay --surface task --profile orchestrator` で、作業 package と
+担当 worker を出させる。親（Go）は実行・統合・最終検証を担う。
+Claude の役割と GPT の採否は未定。
+
 ## ワーカー
 
 | エージェント | モデル | 実測 | 用途 |

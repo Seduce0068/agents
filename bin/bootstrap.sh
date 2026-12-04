@@ -143,6 +143,16 @@ if [[ ! -d "$AGENTS_HOME/.git" && ! -d "$AGENTS_HOME/skills" ]]; then
   fail "$AGENTS_HOME がありません。先に agents リポジトリを clone してください"
   log "  git clone $AGENTS_REPO $AGENTS_HOME"
 fi
+case ":$PATH:" in
+  *":$HOME/.local/bin:"*) ;;
+  *) fail "$HOME/.local/bin が PATH にありません（Node / opencode の symlink 先）" ;;
+esac
+if have npm; then
+  NPM_PREFIX="$(npm config get prefix 2>/dev/null || true)"
+  if [[ -n "$NPM_PREFIX" && ":$PATH:" != *":$NPM_PREFIX/bin:"* ]]; then
+    fail "$NPM_PREFIX/bin が PATH にありません（グローバル CLI の symlink 先）"
+  fi
+fi
 mkdir -p "$BOOTSTRAP_HOME" 2>/dev/null || true
 
 phase "2. OS packages"
@@ -367,6 +377,7 @@ REPORT="$REPORT_DIR/$(date +%Y-%m-%d-%H%M%S).md"
   echo "- [ ] 不足している環境変数を秘密管理から設定する"
   echo "- [ ] \`opencode mcp list\` と \`dsh --profile web --dump-config\` を確認する"
   echo "- [ ] \`~/.agents/bin/check.sh\` を通す"
+  echo "- [ ] \`gh auth status\` / \`gcloud auth list\` を確認する"
   echo "- [ ] DSH の profile / plugin を復元する場合は dsh-config の README に従う"
   echo "- [ ] RAG を使う場合は Qdrant / llama-server / コーパスを用意する"
 } > "$REPORT" 2>/dev/null || true

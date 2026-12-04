@@ -51,6 +51,23 @@ rust-script ~/.agents/bin/mcp-sync.rs --emit-dsh    # 生成のみ。適用は�
   （`braveapi` / `exaapi` / `kagi`）またはローカル索引を追加して構成する。
 - `standard` 単体は一般 Web 検索として実用性が低い（Wikimedia 中心）ことを前提とする。
 
+## CLI ツールの扱い（2026-12-04）
+
+- エージェントには Web UI のスクレイピングより **公式 CLI** を優先する。理由は、
+  安定したテキスト / JSON 出力、再実行可能性、認証の一度きり化、監査ログ。
+- ただし CLI は権限を広く持ちやすい。トークンは最小スコープにし、Global API Key を使わない。
+  破壊的コマンド（delete / prune / apply / force）は人間の承認を残す。
+- 使い分け: 決定的な操作・一括処理は CLI、構造化された読み取りは MCP、単発は API。
+- `--json` / `--format json` / `--dry-run` を優先する。対話プロンプトが出るコマンドは
+  いきなり `--yes` を付けず、`--help` で引数を確認する。
+- 認証情報をコマンドライン引数に置かない（シェル履歴に残る）。env か secret manager 経由にする。
+- バージョンはプロジェクト側で固定する（devDependency / `mise`）。グローバル更新で壊れる。
+- 導入済みの代表: `gh`（GitHub）、`wrangler`（Cloudflare Workers / Pages）、
+  `cloudflared`（Tunnel）、`gcloud`（GCP）、`docker`、`kubectl`、`tailscale`、`jq`、`yq`。
+- Cloudflare の WAF / DNS 一括操作は `wrangler` の守備範囲外。API か Terraform
+  （`cf-terraforming`）を使う。
+- AWS / Azure / Vercel などは、実際に使う時点で導入する。使っていない CLI を先に入れない。
+
 ## 落とし穴
 
 - YAML の `!!js` にバッククォート式を裸で書かない。`!!js '`...`'` と単一引用で囲む。

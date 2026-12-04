@@ -205,6 +205,10 @@ agy usage
   未サインインだと `agy models` は
   `Error: Please sign in to view available models.` を返し、`agy -p` は進まない。
   `colab exec` は既定 30 秒無出力で切れるため、長い処理は `--timeout` を渡す。
+- **Google AI Pro の特典で Colab の compute unit が付く**（無料トライアル中は対象外）。
+  2026-12-05 に `colab --auth=adc usage` で **199.76 units**、usage rate 0.00/hr を確認。
+  これは Colab の GPU/TPU 実行にだけ効き、Antigravity のモデル枠や Gemini API の
+  クレジットとは別。残量は `colab usage` で見る。
 - 無料枠の Colab は SSH シェル・リモートデスクトップ・Web UI 主体の操作を禁止する。
   `agy` は **Colab のノートブック UI のターミナル**で使う。`colab ssh` は
   有効な compute unit がある有料プラン向けで、SSH 鍵も要る。

@@ -188,6 +188,24 @@ agy usage
   編集許可は `AGY_MODE=accept-edits`）
 - opencode のスラッシュコマンド `/agy <指示>` からも呼べる。
 
+### 5 時間・週次枠を守る
+
+- 枠は「5 時間」と「週次」の二重。重い Neon High を数回回すと週次が大きく減る、
+  という報告がある（具体的な % は公式未公開）。
+- プロジェクト直下に `.antigravityignore` を置く。`agy` 1.5.24 のバイナリに
+  文字列があり、機能として存在する。テンプレート:
+  `~/.config/opencode/templates/antigravityignore`。
+- 軽い確認・定型作業は Hydrogen / Low、設計・監査だけ Neon / High。
+- 1 タスク 1 スレッド。長くても 150k トークン前で切り、別件は `/btw`。
+- `agy --agent` のカスタムエージェントは消費が重いという報告がある
+  （4 倍という数字は未検証）。薄い `AGENTS.md` ＋ Skills でデフォルトを使う。
+- `/usage` で残量を見る。`useG1Credits` は通常オフ。
+- 回復待ちは Gemini アプリの Task モードへ HANDOFF.md を渡す。
+  `gemini-proxy.py relay-dir` で `HANDOFF.md` / `in` / `out` を作り、
+  `gemini-proxy.py relay --surface task` でバッチ化する。
+- 記事: `29meat_ai` の 2128851836249534940（引用 2128848104590020983）。
+  `.antigravityignore` と `useG1Credits` はローカルで確認済み。
+
 ## Google Colab CLI と Colab 上の Antigravity CLI
 
 - 2026-12-02、Google Colab 公式が **Antigravity CLI (`agy`) の全ランタイム同梱**を発表した。

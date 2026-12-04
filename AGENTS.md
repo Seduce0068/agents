@@ -68,6 +68,9 @@
 - 完了は「実装した」ではなく、実行したコマンドと結果（終了コード・テスト件数・実測値）で示す。
 - 同じ注意が2回出たら、文書へ追記せず lint・型・テスト・CI ゲートへ移す。
   判断が必要なものだけチェックリスト化する。詳細は `~/.agents/references/harness-codebase-quality.md`。
+- テストを通すために期待値・性質・アサーションを弱めない。落ちたら bug として報告し、
+  コードを直す。スナップショットの一括更新は差分を確認してから行う。
+  詳細は `~/.agents/references/verification-integrity.md`。
 - **検証前に** `~/.agents/references/verification.md` を読む（rag-poc の成果物パス失敗例と CI 名の事例を含む）。
 
 ## 4. Git 操作

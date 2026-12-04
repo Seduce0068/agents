@@ -1,0 +1,47 @@
+# 容量節約のルーティング
+
+ホスト（OpenCode Go）のクォータを守るため、読み取り・要約・第二意見を
+無料ワーカーへ逃がす。書き込み・統合・最終判断は親が持つ。
+
+## ワーカー
+
+| エージェント | モデル | 実測 | 用途 |
+| --- | --- | --- | --- |
+| `free-explore` | `opencode/deepseek-v4.1-flash-free` | 5〜7 秒 | 広い探索、要約。第一候補 |
+| `nvidia-fast` | `nvidia/z-ai/glm-5.3-flash` | 3.6 秒 | 素早い第二意見、差分の読み |
+| `amd-long-context` | `amd/deepseek-v4.1-flash` | 変動（capacity 時あり） | 1M context。巨大ログ・複数文書 |
+| `logfare-fallback` | `logfare/auto` | 29 秒 | 予備。**ツールを使わない**ので本文を渡す要約だけ |
+| `gemini-researcher` | Gemini API | 2〜3 秒 | Web 調査。出典が必要なとき |
+| `nvidia-reviewer` | `nvidia/moonshotai/kimi-k3.1-pro` | 30 秒超 | 深い独立レビュー。混雑時は待たない |
+
+## 順番
+
+1. `free-explore`（Zen）。探索・要約の既定。
+2. `nvidia-fast`（NVIDIA GLM 5.3 Flash）。Zen が落ちたとき、または別視点。
+3. `amd-long-context`（AMD）。入力が 20 万トークンを超えるとき。
+4. `logfare-fallback`（Logfare）。本文をプロンプトに含めた要約のみ。
+5. 親（Go）。3 回失敗したとき、書き込み、統合、最終判断。
+
+- 同じタスクで 3 回失敗したら待たずに親へ戻す。
+- 無料ワーカーの報告は仮説。ファイル内容は親が Runtime Proof で確認する。
+- 秘密情報はどの無料ワーカーにも渡さない。
+- `logfare-fallback` は read ツールを呼ばないことがある。ファイルを読ませず、
+  本文をプロンプトへ貼る。
+
+## 窓口の逃がし先
+
+| 作業 | 逃がし先 |
+| --- | --- |
+| 調査・下書き | Gemini アプリの **Task + Gemini 4 Neon**（`gemini-proxy.py relay --surface task`） |
+| ローカルコード | Antigravity CLI（`gemini-proxy.py run --route antigravity --cwd ...`） |
+| GPU・ノートブック | Colab の `agy`（AI Pro の compute units） |
+| 画像・GUI 無料枠 | DeepAI Code（`deepai-relay.py`、人手リレー） |
+| 短いテキスト処理 | Gemini API（`gemini-proxy.py run --route api`） |
+
+## 実測メモ
+
+- Zen free は read / write ツールを呼べた（5〜7 秒）。
+- NVIDIA GLM 5.3 Flash は read ツールを呼べた（3.6 秒）。
+- Logfare auto は read を呼ばず、内容を捏造した。本文渡し専用にする。
+- AMD は `DeepSeek-V4.1-Flash` が capacity で retry になることがあった。
+- `agy -p` は 1 回で約 22k トークン入力を使う。短文の連発に使わない。

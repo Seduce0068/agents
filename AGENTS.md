@@ -113,6 +113,12 @@
 - 決定論的検証は親が実行。子の報告は仮説として扱い、親の Runtime Proof を優先。
 - 子の失敗・途中終了を無視しない。秘密情報・破壊的操作の委譲は禁止。
 - 終了時に委譲タスク・採用／却下した指摘を要約する。
+- **容量節約の既定**: 探索・要約は `free-explore`、素早い第二意見は `nvidia-fast`、
+  巨大文脈は `amd-long-context`、予備は `logfare-fallback`（本文渡しの要約のみ）。
+  3 回失敗したら待たずに親が処理する。
+- 調査・下書きは Gemini アプリの **Task + Gemini 4 Neon**、ローカルコードは
+  Antigravity、GPU は Colab、画像は DeepAI GUI へ逃がす。親（Go）は統合・判断・
+  書き込み・最終検証に限定する。詳細は `references/free-capacity-routing.md`。
 
 ## 8. 成果物の文書形式（OKF / markdownlint）
 

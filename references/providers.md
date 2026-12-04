@@ -281,6 +281,9 @@ colab stop -s gpu
 - `relay` は `~/.local/share/gemini-proxy/` にバッチを書き、クリップボードへ
   コピーする。`save <batch> <file|->` で回答を戻す。
 - 実行ログは `runs.jsonl` に経路・モデル・時間・トークン・文字数だけを残す。
+- Gemini アプリへ渡す調査・下書きは **Task モード + Gemini 4 Neon** を既定にする。
+  `gemini-proxy.py relay --surface task` が、Neon を選んで Task に切り替える前提の
+  バッチを作る。通常のチャットは `--surface app` のまま。
 - 実測と使い方: `document/deepseek-harness/default-workspace/docs/gemini-prompt-proxy-2026-12-05.md`。
 
 ## ZCode

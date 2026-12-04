@@ -80,6 +80,30 @@ DSH 側は `--emit-dsh` の出力を各プロファイルの `cordis.patch.yml` 
 ~/.agents/bin/check.sh          # 正本・スキル形式・エージェント同期・MCP同期・markdownlint
 ```
 
+## 新環境のセットアップ（ワンシェル）
+
+前提: `git` / `curl` と、`agents` リポジトリへのアクセス。
+
+```bash
+git clone https://github.com/Seduce0068/agents ~/.agents
+bash ~/.agents/bin/bootstrap.sh --dry-run
+bash ~/.agents/bin/bootstrap.sh --apply --profile minimal
+```
+
+- 既定は **dry-run**。`--apply` を明示したときだけ環境を変更する。
+- OS パッケージ、Node.js / DSH（`dsh-config` の installer を再利用）、
+  opencode、`grobalOpencodeSettings`、MCP / agents 同期、秘密の不足名チェック、
+  最終検証を順に実行する。
+- `--profile full` は Rust / `rust-script` と RAG の前提チェックも行う。
+- 秘密情報は扱わない。`mcp.json` の `{env:...}` 参照から**不足名だけ**を報告する。
+- レポート: `~/.local/share/ai-bootstrap/reports/`
+- 既存の `~/.config/opencode` は上書きしない。git repo なら pull のみ。
+  置き換える場合は `--force-config`（退避してから clone）。
+
+個別にスキップする場合: `--skip-packages` / `--skip-rust` / `--skip-node` /
+`--skip-dsh` / `--skip-opencode` / `--skip-config` / `--skip-sync` /
+`--skip-validate`。
+
 ## 追跡方針
 
 - `skills/` 配下は**全スキルを Git で追跡**する（外部導入スキルも実ファイルを版管理）。

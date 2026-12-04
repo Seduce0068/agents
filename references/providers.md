@@ -78,6 +78,10 @@ opencode run -m google/gemini-2.5-flash-lite "Reply with exactly: GEMINI_OK"
 - `google` プロバイダは `secrets/gemini.key` の API キーで動作する。
 - クレジット消費は、キーに紐づく Google Cloud プロジェクトの請求設定に依存する。
   請求先が有効なら Cloud クレジット・有料枠から引かれ、未設定なら AI Studio の無料枠の範囲で動く。
+- 2026-12-04 時点で、Gemini API が有効かつ請求有効なプロジェクトが 1 つある
+  （`gen-lang-client-0742085763`、請求先 `011760-C91E62-13C465`）。キーがこのプロジェクト所属なら
+  有料枠・クレジットから引かれる。キー単体から所属プロジェクトは判定できないため、残高は
+  Cloud コンソールで確認する。
 - 無料枠の上限・対象モデルは変わる。高頻度・長文は有料枠か別プロバイダへ逃がす。
 
 ## DSH（DeepSeek Harness）
@@ -130,8 +134,9 @@ agy usage
 
 CLI: `zcode`（`zcode-app-cli 4.0.0-51`）
 
-- 導入済み。`zcode doctor` は設定を読むが、モデルアクセスは未設定。
-- `zcode login zai` のブラウザ認証、または `ZAI_API_KEY` とモデル設定が必要。
+- 導入済み（`zcode-app-cli 4.0.0-51`、runtime `0.18.0`）。
+- `zcode doctor` は設定を読むが、モデルアクセスは未設定。`ZAI_API_KEY` を渡すと認証は通るが、
+  モデル未選択で止まる。`zcode login zai` のブラウザ認証でプロバイダ設定を作る必要がある。
 - `-p` は非対話。`--model` は `provider/model` 形式のみ受け付ける。
 - 2026-12-04 時点では `zai/...` 形式を拒否したため、認証後のプロバイダ設定を確認する。
 
@@ -148,15 +153,39 @@ CLI: `qodercli` / `qoder`（`@qoder-ai/qodercli 1.1.105`）
 - API は `api-key` ヘッダの独自形式で、OpenAI 互換の chat completions ではない。
 - API 利用は DeepAI Pro 以上。画像・動画・編集などが中心。
 - DeepAI Code（GUI）は GLM 5.3 Flash や GPT-6 Luna などの高速モデルを無料枠で使える。
+  さらに ChatGPT / Claude / Cursor / Grok / OpenCode / Antigravity のアカウントを接続できる。
+- インストール済み: `~/Applications/DeepAI-Code-0.3.56-x86_64.AppImage`（GUI、ログイン必要）
 - キー: `~/.config/opencode/deepai.key`、`DEEPAI_API_KEY`。
 - opencode のチャットプロバイダとしては登録しない。画像生成など用途別に呼ぶ。
 
 ## キー設定（AMD / Logfare）
 
+### AMD Radeon Cloud Token Factory
+
+1. `https://developer.amd.com.cn/` にサインインする（中国サイトのみ）。
+2. コンソールで **Token Factory** を開く。
+3. **Your API key** カードの **Show key** / **Copy** で `rc-` から始まるキーを取得する。
+4. Base URL は `https://developer.amd.com.cn/radeon/api/v1`。モデルは `DeepSeek-V4.1-Flash`、
+   `DeepSeek-V4-Flash`、`Qwen3.8-27B`。
+5. Token Factory は無料だが、毎分・同時接続・日次ポイント上限がある。上限は北京時間 00:00 にリセット。
+   本番利用は不可。
+
+### Logfare
+
+1. `https://logfare.ai/register` でユーザー名とパスワードを登録する（メール不要、即時発行）。
+2. 表示された API キーをコピーする。
+3. Base URL は `https://logfare.ai/v1`、モデルは `logfare/auto`。
+4. **全リクエストがログされ、PII 除去後に内部評価データへ使われ得る**。機密・個人情報を送らない。
+   同意しない場合は `/consent` でオプトアウトする。
+
+### 設定と確認
+
 ```bash
 ~/.config/opencode/scripts/set-provider-keys.sh
 ~/.config/opencode/scripts/check-providers.sh
 ```
+
+キーは会話に貼らず、スクリプトのプロンプトへ入力する。
 
 `set-provider-keys.sh` は入力をエコーせず、以下へ書く。
 

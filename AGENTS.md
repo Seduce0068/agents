@@ -65,6 +65,9 @@
 - AI review は補助ゲート。指摘は仮説として扱い、Runtime Proof で事実確認する。
 - 誤検知は根拠を記録して却下。自動修正と再レビューは最大2回。
 - 無関係な既存失敗は修正せず、baseline と区別して報告。
+- 完了は「実装した」ではなく、実行したコマンドと結果（終了コード・テスト件数・実測値）で示す。
+- 同じ注意が2回出たら、文書へ追記せず lint・型・テスト・CI ゲートへ移す。
+  判断が必要なものだけチェックリスト化する。詳細は `~/.agents/references/harness-codebase-quality.md`。
 - **検証前に** `~/.agents/references/verification.md` を読む（rag-poc の成果物パス失敗例と CI 名の事例を含む）。
 
 ## 4. Git 操作

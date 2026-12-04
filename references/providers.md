@@ -138,6 +138,8 @@ agy usage
 
 - Colab の全プラン（無料含む）に **Antigravity CLI (`agy`)** が標準搭載された。
   ノートブックのターミナルで `agy` を起動すると、セルを追加・編集・実行する。
+- 2026-12-04 に実測: Colab ランタイムの `agy` は **1.5.5**。`colab --auth=adc` で
+  ADC 認証が通り、CPU セッションの作成・実行・停止まで確認した。
 - ローカルから GPU/TPU を借りるには **Colab CLI** を使う（`google-colab-cli`）。
   導入済み: `colab 0.8.0`。スキル: `~/.agents/skills/colab-operator/SKILL.md`。
 
@@ -164,6 +166,14 @@ colab stop -s gpu
 - 使い終わったら必ず `colab stop -s <name>`。`colab run` は自動で停止する。
 - Colab 上の `agy` をローカルから使う場合は、セッション内で
   `colab ssh -s <name> -- agy -p "..."` を実行する（Colab 側の認証に従う）。
+  SSH が使えない場合は IPython の `!` 経由:
+
+  ```bash
+  echo '!agy --version' | colab --auth=adc exec -s <name>
+  ```
+
+- 注意: `agy` の対話 TUI は `colab exec` では動かない。1 回限りの `-p` か、
+  人間が `colab ssh -s <name>` で入って使う。
 
 ## ZCode
 

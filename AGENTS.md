@@ -71,6 +71,9 @@
 - テストを通すために期待値・性質・アサーションを弱めない。落ちたら bug として報告し、
   コードを直す。スナップショットの一括更新は差分を確認してから行う。
   詳細は `~/.agents/references/verification-integrity.md`。
+- 判断を AI に委任するときは、狙い・やらないこと・いつ・残すもの・合格を先に書く。
+  書いていない判断は AI の出力レビューで見つけ、基準と仕組みの両方へ戻す。
+  詳細は `~/.agents/references/qa-judgment-delegation.md`。
 - **検証前に** `~/.agents/references/verification.md` を読む（rag-poc の成果物パス失敗例と CI 名の事例を含む）。
 
 ## 4. Git 操作

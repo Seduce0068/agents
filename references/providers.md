@@ -118,7 +118,7 @@ opencode のスラッシュコマンド `/dsh <指示>` からも呼べる。
 
 CLI: `agy`（`/home/koppe/.local/bin/agy`）、GUI: `/opt/antigravity/antigravity`
 
-### 指示の出し方
+### Antigravity への指示の出し方
 
 ```bash
 agy -p "review the diff in this repo" --output-format text
@@ -133,6 +133,37 @@ agy usage
 - ラッパー: `~/.config/opencode/scripts/agy-task.sh "..."`（既定 `--mode plan`、
   編集許可は `AGY_MODE=accept-edits`）
 - opencode のスラッシュコマンド `/agy <指示>` からも呼べる。
+
+## Google Colab CLI と Colab 上の Antigravity CLI
+
+- Colab の全プラン（無料含む）に **Antigravity CLI (`agy`)** が標準搭載された。
+  ノートブックのターミナルで `agy` を起動すると、セルを追加・編集・実行する。
+- ローカルから GPU/TPU を借りるには **Colab CLI** を使う（`google-colab-cli`）。
+  導入済み: `colab 0.8.0`。スキル: `~/.agents/skills/colab-operator/SKILL.md`。
+
+```bash
+# 使い捨て GPU ジョブ
+colab run --gpu T4 train.py
+
+# セッションを維持
+colab new -s gpu --gpu T4
+colab exec -s gpu -f script.py
+colab ssh -s gpu -- nvidia-smi
+colab stop -s gpu
+```
+
+- 認証は初回にブラウザ OAuth（`colab sessions`）。エージェント主体なら ADC:
+
+  ```bash
+  gcloud auth application-default login \
+    --scopes=openid,https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/userinfo.email,https://www.googleapis.com/auth/colaboratory
+  colab --auth=adc sessions
+  ```
+
+- GPU は T4 / L4 / G4 / H100 / A100、TPU は v5e1 / v6e1。アカウントの entitlement に依存する。
+- 使い終わったら必ず `colab stop -s <name>`。`colab run` は自動で停止する。
+- Colab 上の `agy` をローカルから使う場合は、セッション内で
+  `colab ssh -s <name> -- agy -p "..."` を実行する（Colab 側の認証に従う）。
 
 ## ZCode
 

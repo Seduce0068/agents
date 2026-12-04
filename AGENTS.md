@@ -124,6 +124,9 @@
   Policy の `notes/2026-12-05-harness-orchestration-hypothesis.md`。
 - **DSH headless も委譲先に使える**（`dsh-task.sh`、10〜12 秒、Go 枠を消費）。
   headless では agent preset が未活性なので、レビューは opencode の無料ワーカーへ。
+- **メインハーネスは DSH（web）**。設計・設定・雑談・統合判断は DSH で行い、
+  opencode は無料モデルのリレーと補助に限定する。主作業場は
+  `~/ドキュメント/作業用/Policy_discussion_casualconversation`。
 
 ## 8. 成果物の文書形式（OKF / markdownlint）
 

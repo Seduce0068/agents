@@ -174,6 +174,14 @@ opencode のスラッシュコマンド `/dsh <指示>` からも呼べる。
   未活性。レビューは opencode 側の `nvidia-reviewer` などに任せる。
 - 使い分け: DSH のセッション・スキル・権限・監査ログが要るときだけ DSH。
   量産の要約・探索は無料ワーカーへ。
+- **AMD / Logfare は登録済み**。`~/.dsh/.credentials.yaml` の `refs` に
+  `RADEON_API_KEY` / `LOGFARE_API_KEY` を保存し、headless 用のパッチは
+  `~/.dsh/patches/model-amd.yml` / `model-logfare.yml`。headless は credentials を
+  `opencode-console` に隔離するため、パッチで `default` に戻している。
+- 実測: AMD は 19〜90 秒（capacity 変動）、Logfare は 2 分 12 秒。
+  Logfare はツールを呼ばずに内容を捏造することがあるので、本文渡しの要約だけ。
+- DSH web の `subagent-codex` / `subagent-claude-code` は 0.2.3-alpha.2 のままで、
+  0.2.3-alpha.3 と非互換のため無効化される。使う前に更新する。
 
 ### プロバイダ
 

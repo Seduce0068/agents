@@ -33,10 +33,54 @@ status: draft
 | `opencode`（Zen） | OpenCode アカウント | `opencode models` に 10 モデル |
 | `nvidia` | `NVIDIA_API_KEY`（NVIDIA NIM） | `/v1/models` 200 |
 | `google` | `secrets/gemini.key`（Gemini API） | `v1beta/models` 200 |
-| `amd` | `secrets/radeon.key`（未設定） | キー待ち |
-| `logfare` | `secrets/logfare.key`（未設定） | キー待ち |
+| `amd` | `secrets/radeon.key`（設定済み） | `chat/completions` 200（`api.tokenlab.amd.com`） |
+| `logfare` | `secrets/logfare.key`（設定済み） | `/models` 200、`chat/completions` 200 |
 | `zai` | `ZAI_API_KEY` | 24 モデル |
 | `ollama-cloud` | `OLLAMA_CLOUD_API_KEY` | `ollama-cloud/beam` |
+
+### Jev（非エージェント / classifier）
+
+- OpenCode Console のカタログには `jev-1.13` / `jev-1.13-free` / `jev-1.14` が
+  存在し、2026-12-05 時点で enabled / available（`opencode_console.list_models` で確認）。
+- ただし **エージェント／チャットモデルではない**。`opencode models` には出ず、
+  `opencode run -m opencode/jev-1.14` は `Model unavailable` で失敗する。
+- 正体は TypeSafe の System One（decision / classifier）モデル。呼び出しは
+  `chat/completions` ではなく、判定用のエンドポイントを使う。TypeSafe 直なら
+  `POST https://api.typesafe.ai/v1/systemone`（`Authorization: Bearer`）。
+- DSH では `@earendil-works/pi-ai` のビルトイン classifier
+  （`typesafe/jev-latest` など）として使われる。
+- **OpenCode Go での呼び出し（2026-12-05 実測）**:
+  `POST https://opencode.ai/inference/go/systemone/v1/systemone` に
+  `Authorization: Bearer $OPENCODE_GO_API_KEY` と次の body を送る。
+
+  ```json
+  {
+    "model": "jev-1.14",
+    "state": "判定したい文章",
+    "questions": {
+      "billing": { "type": "noul", "instructions": "Is this about billing?" },
+      "tone": { "type": "choice", "instructions": "Tone?", "criteria": { "angry": "...", "calm": "..." } },
+      "urgency": { "type": "score", "instructions": "Urgency?", "criteria": ["Can wait", "This week", "Today"] }
+    }
+  }
+  ```
+
+  返り値は `answers`（noul / choice / score / box）と `usage`。実測では
+  `billing.noul=0.99`、`tone.choice=calm (0.96)`、`urgency.score=1.27`、
+  `usage.opencode.billing_source=go`、`list_cost=1.709e-05`、`cost=0`。
+- Go が含む decision model は **`jev-1.14` のみ**。`jev-1.13-free` と
+  `jev-latest` は Go エンドポイントで 400（`isn't included in OpenCode Go`）。
+  `jev-1.13-free` は Zen 側の無料枠の可能性があるが、Go キーでは使えない。
+- OpenAI Decisions 形式は `POST https://opencode.ai/inference/go/openai/v1/decisions`。
+- 料金は入力 $0.042/1M、出力無料。Go の月次 allowance から引かれ、`usage.cost` は 0 表示。
+- `opencode run -m opencode/jev-1.14` はエージェント用モデルではないため使えない。
+  呼び出しは上記 systemone エンドポイントを直接叩く。
+- 採点用スクリプト: `~/.config/opencode/scripts/jev-score.py <files|dirs>`。
+  `keep` / `kind` / `expand` / `quality` を TSV か JSON で返し、結果を
+  `~/.cache/jev-score/` にキャッシュする。PoC の実測は
+  `document/deepseek-harness/default-workspace/docs/jev-scoring-poc-2026-12-05.md`。
+- **UA 必須**: `Python-urllib` の既定 User-Agent は Cloudflare が 1010 で拒否する。
+  `User-Agent: opencode/1.0` などを明示する（curl は既定で通る）。
 
 ### 無料モデル（opencode Zen）
 
@@ -52,6 +96,16 @@ status: draft
 - `opencode/nemotron-3.5-super-vl-free`
 - `opencode/seaglass-alpha-free`
 - `opencode/tidepool-alpha-free`
+
+### その他の無料枠
+
+`opencode models | grep -i free` で確認できる。2026-12-05 時点の例:
+
+- `aihubmix/coding-glm-5.3-flash-free`、`aihubmix/coding-minimax-m2.7-free`、
+  `aihubmix/qwen3.8-flash-free`、`aihubmix/nemotron-3.5-lightning-free`
+- `console-openrouter/google/gemma-4-31b-it:free`、
+  `console-openrouter/nvidia/nemotron-3.5-lightning:free`
+- ローカル Ollama: `qwen2.5:7b`、`qwen2.5:3b`、`kun432/cl-nagoya-ruri-base`
 
 ### 設定済みの使い分け
 
@@ -136,24 +190,36 @@ agy usage
 
 ## Google Colab CLI と Colab 上の Antigravity CLI
 
-- Colab の全プラン（無料含む）に **Antigravity CLI (`agy`)** が標準搭載された。
-  ノートブックのターミナルで `agy` を起動すると、セルを追加・編集・実行する。
-- 2026-12-04 に実測: Colab ランタイムの `agy` は **1.5.5**。`colab --auth=adc` で
-  ADC 認証が通り、CPU セッションの作成・実行・停止まで確認した。
-- ローカルから GPU/TPU を借りるには **Colab CLI** を使う（`google-colab-cli`）。
-  導入済み: `colab 0.8.0`。スキル: `~/.agents/skills/colab-operator/SKILL.md`。
+- 2026-12-02、Google Colab 公式が **Antigravity CLI (`agy`) の全ランタイム同梱**を発表した。
+  無料枠を含む全プランで使える。ノートブックのターミナルで `agy` を起動すると、
+  同じランタイムのカーネルを読み、セルを追加・編集・実行する。
+- モデルは Antigravity 側のアカウント／プランで決まる。無料は **Gemini 4 Hydrogen**、
+  Google AI Pro / Ultra は Carbon・Neon・Orchestrator も使える。Colab Pro などの
+  Colab プランや GPU の計算資源とは**別枠**。
+- 初回はサインインが必要。方法は Google OAuth か「Use a Google Cloud project」（ADC）。
+  OAuth はブラウザでの許可が要るため、`colab exec` からは完了できない。
+- 初回の利用規約画面では **Interactions のデータ収集同意が初期オン**。業務では外す。
+- `~/.gemini` 配下に置いたスキル・ルールはそのランタイム限り。設定の一部は
+  アカウントに保存されるが、自作ファイルは Drive か GitHub に置く。
+- 2026-12-05 に再実測: Colab ランタイムの `agy` は **1.5.5**（`/usr/local/bin/agy`）。
+  未サインインだと `agy models` は
+  `Error: Please sign in to view available models.` を返し、`agy -p` は進まない。
+  `colab exec` は既定 30 秒無出力で切れるため、長い処理は `--timeout` を渡す。
+- 無料枠の Colab は SSH シェル・リモートデスクトップ・Web UI 主体の操作を禁止する。
+  `agy` は **Colab のノートブック UI のターミナル**で使う。`colab ssh` は
+  有効な compute unit がある有料プラン向けで、SSH 鍵も要る。
+- OAuth トークンを VM から取り出して他ツールの provider に使うのは Antigravity の
+  Additional Terms 違反。Colab の外へ持ち出さない。
 
 ```bash
-# 使い捨て GPU ジョブ
+# ローカルから GPU を借りる（Colab CLI。agy の認証とは別）
 colab run --gpu T4 train.py
-
-# セッションを維持
 colab new -s gpu --gpu T4
 colab exec -s gpu -f script.py
-colab ssh -s gpu -- nvidia-smi
 colab stop -s gpu
 ```
 
+- Colab CLI `0.8.0` は導入済み。スキル: `~/.agents/skills/colab-operator/SKILL.md`。
 - 認証は初回にブラウザ OAuth（`colab sessions`）。エージェント主体なら ADC:
 
   ```bash
@@ -162,26 +228,34 @@ colab stop -s gpu
   colab --auth=adc sessions
   ```
 
-- GPU は T4 / L4 / G4 / H100 / A100、TPU は v5e1 / v6e1。アカウントの entitlement に依存する。
+- GPU は T4 / L4 / G4 / H100 / A100、TPU は v5e1 / v6e1。entitlement に依存する。
 - 使い終わったら必ず `colab stop -s <name>`。`colab run` は自動で停止する。
-- Colab 上の `agy` をローカルから使う場合は、セッション内で
-  `colab ssh -s <name> -- agy -p "..."` を実行する（Colab 側の認証に従う）。
-  SSH が使えない場合は IPython の `!` 経由:
+- Colab 上の `agy` を CLI から使う場合、**同じランタイムで人間が一度サインインした後**に
+  `agy -p "..."` を実行する。認証はランタイムが消えると失われる。
+  代替として `colab exec` の IPython `!` 経由:
 
   ```bash
   echo '!agy --version' | colab --auth=adc exec -s <name>
   ```
 
 - 注意: `agy` の対話 TUI は `colab exec` では動かない。1 回限りの `-p` か、
-  人間が `colab ssh -s <name>` で入って使う。
+  人間が Colab のターミナルで使う。
 
+## ZCode
 ## ZCode
 
 CLI: `zcode`（`zcode-app-cli 4.0.0-51`）
 
 - 導入済み（`zcode-app-cli 4.0.0-51`、runtime `0.18.0`）。
-- `zcode doctor` は設定を読むが、モデルアクセスは未設定。`ZAI_API_KEY` を渡すと認証は通るが、
-  モデル未選択で止まる。`zcode login zai` のブラウザ認証でプロバイダ設定を作る必要がある。
+- 2026-12-05: `zcode login zai` 完了。`~/.zcode/v2/credentials.json` に
+  `oauth:zai:access_token` と `account-provider:...zai-individual-coding-plan` が入った。
+  `~/.zcode/cli/setup-pending` は残るが、トークンが正本。
+- 2026-12-05: 無料モデルは実質使えない（既定は coding plan の `GLM-5.4`）。
+  無料枠が必要なら opencode の `opencode/deepseek-v4.1-flash-free` を使う。
+- **注意**: `~/.zcode/v2/provider_config.json` に Z.AI の API キーが平文で入る（mode 600）。
+  2026-12-05 の診断で設定ダンプに表示されたため、Z.AI コンソールでキーをローテーションし、
+  設定を更新する。
+- `zcode doctor` は設定を読む。モデルアクセス（`-p`）はまだ実測していない。
 - `-p` は非対話。`--model` は `provider/model` 形式のみ受け付ける。
 - 2026-12-04 時点では `zai/...` 形式を拒否したため、認証後のプロバイダ設定を確認する。
 
@@ -189,9 +263,31 @@ CLI: `zcode`（`zcode-app-cli 4.0.0-51`）
 
 CLI: `qodercli` / `qoder`（`@qoder-ai/qodercli 1.1.105`）
 
-- 導入済み。`qodercli auth status` は「Not logged in」。
-- `qodercli` を起動して `/login` するか、ブラウザ認証を完了させる。
+- 導入済み。2026-12-05: `qodercli auth status` は認証済み。
+- ただし `inference.remoteChat.stream` は 403 で `qoder.com/pricing` を返す。
+  プランまたはクォータの確認が必要。認証と推論可否は別。
+- 2026-12-05: **無料モデルは提供されていない**（ユーザー確認）。無料枠が必要なら
+  opencode 側の無料モデル（`opencode/*-free`、`aihubmix/*-free`、
+  `console-openrouter/*:free`）またはローカル Ollama を使う。
+- 2026-12-05: デスクトップ版をインストール済み（`qoder 1:0.6.2`、`/opt/Qoder`、
+  `chrome-sandbox` は setuid root）。`--version` は Wayland→X11 フォールバックで起動する。
+  無料モデルは提供されないため、推論にはプランが必要。
 - 非対話は `-p` / `--print`。
+
+## Hugging Face
+
+CLI: `hf`（`huggingface_hub 2.2.0`）
+
+- 2026-12-05: `hf auth login` の OAuth 認証完了（user=`Rectify9520`、token は
+  `~/.cache/huggingface/token`（600）、有効期限 2027-01-03）。
+- Inference Providers の OpenAI 互換ルーターは `https://router.huggingface.co/v1`。
+  `GET /v1/models` は **200** で 104 モデル（`deepseek-ai/DeepSeek-V4.1-Flash-1017`、
+  `openai/gpt-oss-20b`、`Qwen/Qwen3.8-Flash-Next`、`moonshotai/Kimi-K3.1-Pro` など）。
+- `POST /v1/chat/completions` は **402**:
+  「Purchase pre-paid credits to continue using Inference Providers.
+  Alternatively, subscribe to PRO to get monthly included credits.」
+  **無料のチャット推論には使えない**。モデル探索・データセット用途に限定する。
+- クレジットを購入する場合のみ、opencode の OpenAI 互換プロバイダとして登録する。
 
 ## DeepAI
 
@@ -200,20 +296,42 @@ CLI: `qodercli` / `qoder`（`@qoder-ai/qodercli 1.1.105`）
 - DeepAI Code（GUI）は GLM 5.3 Flash や GPT-6 Luna などの高速モデルを無料枠で使える。
   さらに ChatGPT / Claude / Cursor / Grok / OpenCode / Antigravity のアカウントを接続できる。
 - インストール済み: `~/Applications/DeepAI-Code-0.3.56-x86_64.AppImage`（GUI、ログイン必要）
-- キー: `~/.config/opencode/deepai.key`、`DEEPAI_API_KEY`。
-- opencode のチャットプロバイダとしては登録しない。画像生成など用途別に呼ぶ。
+- キー: `~/.config/opencode/deepai.key`（600）、`DEEPAI_API_KEY`。
+  2026-12-05 に先頭の UTF-8 BOM を除去して正規化した。
+- 2026-12-05: GUI のログイン完了をユーザー確認。無料モデル（GLM 5.3 Flash、
+  GPT-6 Luna など）が使えることも確認。CLI からは検証できない。
+- API は `api-key` ヘッダの独自形式。`POST https://api.deepai.org/api/text2img` を
+  実行すると **402**（`APIs are only available for Pro members in good standing`）。
+  API 利用には DeepAI Pro が必要で、無料枠は **DeepAI Code の GUI 内**だけ。
+- 画像生成用の補助スクリプトを追加:
+  `~/.config/opencode/scripts/deepai-image.sh "<prompt>" [output.jpg]`。
+  Pro 未有効時は 402 を検出してヒントを出し、画像を保存しない（fail-closed）。
+- 運用方針（2026-12-05）: **無料枠のみ**。API は Pro 必須なので使わず、
+  GUI の無料モデルを人が中継する「ミートプロンプトプロキシ」方式にする。
+  `~/.config/opencode/scripts/deepai-relay.py` がプロンプトを
+  `~/.local/share/deepai-relay/` にバッチとして保存し、クリップボードへコピーして
+  GUI を開く。回答は `deepai-relay.py save <batch> <file|->` で同じバッチに追記する。
+  ネットワーク呼び出しはしない。バッチは後から検索・再利用できる。
+- `deepai-image.sh` は Pro 加入後の画像生成用で、無料運用では使わない。
+  402 を検出したら画像を保存せず終了する。
+- opencode のチャットプロバイダには登録しない。
 
 ## キー設定（AMD / Logfare）
 
 ### AMD Radeon Cloud Token Factory
 
-1. `https://developer.amd.com.cn/` にサインインする（中国サイトのみ）。
+1. `https://developer.amd.com.cn/` にサインインする（コンソールは中国サイト）。
 2. コンソールで **Token Factory** を開く。
 3. **Your API key** カードの **Show key** / **Copy** で `rc-` から始まるキーを取得する。
-4. Base URL は `https://developer.amd.com.cn/radeon/api/v1`。モデルは `DeepSeek-V4.1-Flash`、
-   `DeepSeek-V4-Flash`、`Qwen3.8-27B`。
-5. Token Factory は無料だが、毎分・同時接続・日次ポイント上限がある。上限は北京時間 00:00 にリセット。
+4. Base URL は `https://api.tokenlab.amd.com/v1`。コンソールの旧 URL
+   `https://developer.amd.com.cn/radeon/api/v1` は使わない。
+5. モデルは 10 件。主なものは `DeepSeek-V4.1-Flash`、`DeepSeek-V4-Flash`、
+   `Qwen3.8-27B`、`Gemma-4-31B-IT`、`Clef`、`d3` / `d3-flash`、`MiniCPM5-2B`、
+   `MiniCPM-V-4.7-1B` / `-35B-A3B`。
+6. Token Factory は無料だが、毎分・同時接続・日次ポイント上限がある。上限は北京時間 00:00 にリセット。
    本番利用は不可。
+7. 2026-12-05: キーを設定し、`/v1/models` と `chat/completions`（`DeepSeek-V4.1-Flash`）が
+   **200**。opencode からも `amd/deepseek-v4.1-flash` で応答を確認。
 
 ### Logfare
 
@@ -222,6 +340,9 @@ CLI: `qodercli` / `qoder`（`@qoder-ai/qodercli 1.1.105`）
 3. Base URL は `https://logfare.ai/v1`、モデルは `logfare/auto`。
 4. **全リクエストがログされ、PII 除去後に内部評価データへ使われ得る**。機密・個人情報を送らない。
    同意しない場合は `/consent` でオプトアウトする。
+5. 2026-12-05: キーを設定し、`GET /v1/models` と `POST /v1/chat/completions` が **200**。
+   opencode からも `logfare/auto` で応答を確認。以前の 401 は Discord 連携 / `/migrate`
+   待ちだったが、現在は解消している。
 
 ### 設定と確認
 
@@ -231,6 +352,11 @@ CLI: `qodercli` / `qoder`（`@qoder-ai/qodercli 1.1.105`）
 ```
 
 キーは会話に貼らず、スクリプトのプロンプトへ入力する。
+
+**注意**: キーファイルに末尾の空白や改行が残ると、`Authorization` ヘッダーが壊れて
+401 や curl のエラー 43 になる。`check-providers.sh` はキーから空白を除去し、
+ヘッダーを一時ファイル経由で渡す。手動で設定した場合は
+`tr -d '[:space:]'` で正規化する。
 
 `set-provider-keys.sh` は入力をエコーせず、以下へ書く。
 

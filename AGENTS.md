@@ -226,6 +226,10 @@
 - **低頻度 MCP は mcpfs のマウントから使う**（2026-12-05 導入）。firefox / playwright / exa / memory は
   DSH の MCP から外し、`~/.local/share/mcpfs/mnt` に読み取り専用 FS として常駐している。
   発見・スキーマ確認・実行・復旧・対象外は `~/.agents/references/mcp.md` を読む。
+- **`memory` MCP の参照起点はタスク冒頭に固定する**。ローカル環境・進行中プロジェクト・
+  ハーネス運用・引き継ぎ手順の正本は `memory` MCP にあり、mcpfs 経由では初回参照が抜けやすい。
+  これらに関わるタスクは作業開始時に `memory` MCP を参照し、構成や前提が変わったら更新する。
+  秘密値や長文設計は `memory` MCP に置かず、長文は `Policy_discussion_casualconversation` へ記録する。
 - **ツール・MCP・スキルは試用 → 効果測定 → 本導入かアーカイブで回す**（削除しない）。
   台帳は `~/.dsh/tool-catalog.md`。試用時に指標と期限を書き、期限が来たら active（本導入）か
   archived（除外、再取り込み可）に決める。

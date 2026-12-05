@@ -26,3 +26,10 @@ tags:
 - 共通ワークフロー自体の変更は `self-test.yml`（fixtures/hello の回帰テスト）で検証してからタグを動かす。
 - CIの変更は、まず共通ワークフロー側で対応できないか検討する。
 - 提供側 `Seduce0068/workflows` は public（2026-10-17公開）のため、public・private を問わずどのリポジトリからも参照できる。public リポジトリも委譲できる（例: OpenCodeRust）。
+
+## GitHub issue の運用
+
+- 個人リポジトリの issue はセッションをまたぐ作業追跡に使ってよい。
+- 作成条件: Issues 有効・重複なし・受け入れ条件と検証方法を書ける・完了しない作業・明示の起票依頼。
+- 秘密情報・一時的な進捗・複数プロジェクト横断タスクは起票しない。
+- 完了時は検証結果をコメントしてから close。`gh issue create` / `gh issue close` を使う。

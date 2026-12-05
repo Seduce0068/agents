@@ -218,5 +218,8 @@
 - 破壊的操作（履歴破棄・強制削除・上書き・外部送信・課金）は事前確認。読み取りは不要。
 - 秘密情報をクエリや本文に含めない。
 - 新しい MCP サーバの追加・有効化・`disabled` 解除はユーザー承認を得る。能力を減らす変更は確認不要。
+- **低頻度 MCP は mcpfs のマウントから使う**（2026-12-05 導入）。firefox / playwright / exa / memory は
+  DSH の MCP から外し、`~/.local/share/mcpfs/mnt` に読み取り専用 FS として常駐している。
+  発見・スキーマ確認・実行・復旧・対象外は `~/.agents/references/mcp.md` を読む。
 - **禁止**: DeepSeek API を Web 検索バックエンドとして使わない。
 - MCP の同期・ルーティング・`rustxng` の条件は `~/.agents/references/mcp.md` を読む。

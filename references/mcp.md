@@ -87,3 +87,30 @@ rust-script ~/.agents/bin/mcp-sync.rs --emit-dsh    # 生成のみ。適用は�
 - `.env` / `*.env` はエージェントの read / edit / bash 権限で拒否される。キー名だけを見たい場合も本文を出さない。
 - token 方式の cloudflared は ingress がダッシュボード管理。ローカルの `config.yml` に ingress を書いても効かない。
 - MCP サーバはセッション / ディレクトリ単位で起動する。同一サーバが複数プロセス常駐しうる。
+
+## mcpfs（低頻度 MCP の分離、2026-12-05）
+
+openai/mcpfs で MCP サーバーを読み取り専用 FS にマウントする。ツール定義を
+プロンプトに載せず、`ls` / `head` / 実行の 3 手で使う。73 ツール分をここへ移した。
+
+- マウント先: `~/.local/share/mcpfs/mnt`。名前空間は `firefox/` `playwright/` `exa/` `memory/`、
+  統合ビューは `tools/` `resources/` `skills/` `search`。
+- 常駐: systemd user unit `mcpfs-mount.service`（`~/.config/opencode/scripts/mcpfs-mount.sh`）。
+  落ちたら 15 秒後に再起動。`ExecStopPost` で FUSE をアンマウントする。
+- 発見: `ls ~/.local/share/mcpfs/mnt/tools`、`~/.local/share/mcpfs/mnt/search --tools '語'`
+- スキーマ: `head -40 ~/.local/share/mcpfs/mnt/tools/<name>`
+  （NAME / DESCRIPTION / INPUT SCHEMA / OUTPUT SCHEMA がコメントで読める。実行不要）
+- 実行: `~/.local/share/mcpfs/mnt/tools/<name> --opt value`。
+  JSON は引数か標準入力。`--pretty` で整形。
+- 復旧: `systemctl --user status mcpfs-mount` → `systemctl --user restart mcpfs-mount`。
+  落ちても直接 MCP には戻らない。戻すなら `~/.dsh/cordis.patch.yml` の `disabled: true` を外し、
+  `plugin_manager` で `@local/dsh-firefox-mcp` / `@local/dsh-playwright-mcp` を enabled にする。
+- 移せないもの: context7 / opencode_console（OAuth）、tavily（カスタムヘッダ
+  `X-Tavily-Access-Mode`）、github（認証）、rustxng（常駐がポート 29483 を使用）。
+- 落とし穴:
+  - `cordis.patch.yml` の変更は**再起動なしで反映される**（exa / memory で確認）。
+  - firefox はプロファイルの `cordis.patch.yml` とプラグイン bundle の**2 箇所**に定義がある。
+    効いているのはプラグイン側。プロファイル側だけ外しても消えない。
+  - mcpfs は `--settings` を受け付けない（`agy acp` の話ではなく mcpfs の話）。
+    モデル等の切り替えはサーバー側の設定で行う。
+  - mcpfs は developer demo。本番依存にしない。

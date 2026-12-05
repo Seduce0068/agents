@@ -221,5 +221,8 @@
 - **低頻度 MCP は mcpfs のマウントから使う**（2026-12-05 導入）。firefox / playwright / exa / memory は
   DSH の MCP から外し、`~/.local/share/mcpfs/mnt` に読み取り専用 FS として常駐している。
   発見・スキーマ確認・実行・復旧・対象外は `~/.agents/references/mcp.md` を読む。
+- **ツール・MCP・スキルは導入 → 効果測定 → アーカイブで回す**（削除しない）。
+  台帳は `~/.dsh/tool-catalog.md`。導入時に指標と期限を書き、期限が来たら active か archived に決める。
 - **禁止**: DeepSeek API を Web 検索バックエンドとして使わない。
 - MCP の同期・ルーティング・`rustxng` の条件は `~/.agents/references/mcp.md` を読む。
+- **ツールの導入・アーカイブ・再取り込み時に** `~/.agents/references/tool-lifecycle.md` を読む。

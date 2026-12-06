@@ -10,7 +10,7 @@ generated:
   by: dsh-agent
   at: "2026-11-28T15:38:27+09:00"
 verified:
-  at: "2026-11-28T15:50:41+09:00"
+  at: "2026-12-06T19:52:00+09:00"
 status: active
 ---
 
@@ -21,7 +21,7 @@ status: active
 | モデル ID | `opencode-go/iceman-contributor-free` |
 | 表示名 | Iceman Contributor Free |
 | プロバイダ | opencode-go |
-| 状態 | active |
+| 状態 | active（サブエージェントの既定モデル） |
 | 初回確認 | 2026-11-28 |
 
 ## 特性
@@ -59,3 +59,5 @@ status: active
 
 - 2026-11-28 15:38: 初期レコード作成。
 - 2026-11-28 15:50: 認証済み models API / usage API の値を追記。
+- 2026-12-06 19:52: 疎通 1 回に成功し、`beam-free` の 410 廃止を受けて
+  サブエージェント既定モデル（`defaultModel`）に採用。実測トークン量は未記録。

@@ -9,8 +9,8 @@ generated:
   by: dsh-agent
   at: "2026-11-28T15:38:27+09:00"
 verified:
-  at: "2026-11-28T15:50:41+09:00"
-status: active
+  at: "2026-12-06T19:52:00+09:00"
+status: deprecated
 ---
 
 ## 登録情報
@@ -20,8 +20,24 @@ status: active
 | モデル ID | `opencode-go/beam-free` |
 | 表示名 | Beam Free |
 | プロバイダ | opencode-go |
-| 状態 | active |
+| 状態 | deprecated（2026-12-06 廃止） |
+| 後継 | [beam-contributor](beam-contributor.md) |
 | 初回確認 | 2026-11-28 |
+
+## 廃止の記録
+
+2026-12-06 19:43、サブエージェントの既定モデルとして起動した子 6 件が
+すべて応答なしで即終了した。子セッションの `assistant/attempt` には次の応答が残っている。
+
+```text
+410: {"type":"ModelDeprecated","message":"Model beam-free has been deprecated.
+Use beam-contributor instead."}
+```
+
+同日、`opencode-go/beam-contributor` は `allowedModels` 未登録のため選択できず
+（設定エラーで拒否）、`opencode-go/iceman-contributor-free` と
+`opencode-go/deepseek-v4.1-flash` は疎通に成功した。既定モデルは
+`iceman-contributor-free` へ付け替えた。
 
 ## 特性
 

@@ -18,7 +18,8 @@
 | 調査 TODO | 未確認項目のリスト |
 | 更新履歴 | いつ何を更新したか |
 
-`status` は `active` / `candidate` / `archived` の 3 値。
+`status` は `active` / `candidate` / `deprecated` / `archived` の 4 値。
+`deprecated` はプロバイダが廃止を通知したモデルで、選択も既定指定も禁止する。
 未確認の値は推測で埋めず「未確認」と書く。
 
 ## ライフサイクル
@@ -53,6 +54,20 @@
 - 選択時に `verified.at` が古い、429 が出た、コスト変化が見えた場合は再調査する。
 - キャンペーン終了・無料化・クオータ緩和は新しいスナップショットで上書きし、
   古い値は更新履歴に残す。
+
+### 既定モデルの検証（全子無言失敗の防止）
+
+- サブエージェントの既定モデル（`subagent-model-selection-settings.defaultModel`）は
+  レジストリの active 表と一致させる。変更したら probe を 1 回通す。
+- probe は「モデル未指定の子を 1 件起動し、1 行返させる」だけでよい。
+  モデル指定ありで通しても、既定モデルの検証にはならない。
+- 子が `closing message` なしで即終了したら、まず既定モデルの廃止を疑う。
+  子セッションの `assistant/attempt` に `ModelDeprecated` などの `finish.reason` が残る。
+- 30 日超 `verified.at` が更新されていない既定モデルは、swarm 起動前に必ず probe する。
+
+2026-12-06、`beam-free` の廃止（410 `ModelDeprecated`）により、
+モデル未指定の子 6 件がすべて無言で即終了した。既定モデルを
+`iceman-contributor-free` へ付け替え、以降は上記の probe を先に行う。
 
 ### 退役（アーカイブ）
 

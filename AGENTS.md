@@ -113,6 +113,14 @@
   巨大文脈は `amd-long-context`、予備は `logfare-fallback`。3 回失敗したら親が処理する。
 - 調査・下書きは Gemini / Antigravity、GPU は Colab、画像は DeepAI GUI へ逃がす。
   **委譲先を選ぶ時に** `references/free-capacity-routing.md` を読む。
+- **高度な判断は agy に投げ、人間の判断を挟まない。** DSH / DeepAI / opencode はワーカー。
+  - 対象: 分類・選定・評価・設計・最適化・優先順位・採否など、判断の質が結果を左右するもの。
+  - 手順: agy に判断させ、その結論をそのまま成果物へ反映する。ユーザーへ選択肢を並べて
+    確認しない。判断根拠は agy の出力を引用して残す。
+  - 例外: 破壊的操作、秘密情報の外部送信、対外的な契約・法務、金銭の支出。
+    これらだけは事前確認する。判断材料が足りないときは agy に「何が足りないか」を聞く。
+  - agy の判断が事実と違う可能性は残る。**実測で反証できたら agy の結論を捨て、実測を優先**する。
+    反証した事実は agy に戻して再判断させる。
 - **設計・分解のオーケストレーターは Gemini を第一候補**にする。
 - **Claude 系は `agy`（Antigravity）経由で使う**。`claude-opus-5-5-*` / `claude-sonnet-5-5-*` を
   `~/.gemini/bin/agy -p "<prompt>" --model claude-opus-5-5-high` で呼ぶ。

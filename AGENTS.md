@@ -200,3 +200,5 @@
   **導入・アーカイブ・再取り込み時に** `~/.agents/references/tool-lifecycle.md` を読む。
 - **禁止**: DeepSeek API を Web 検索バックエンドとして使わない。
 - **MCP 操作時に** `~/.agents/references/mcp.md` を読む（同期・ルーティング・`rustxng` の条件）。
+- **NotebookLM に文書を入れる前・共有する前に** `~/.agents/references/notebooklm-policy.md` を読む。
+  クラウド保存なので、ローカルの `~/references` と同じ扱いをしない。

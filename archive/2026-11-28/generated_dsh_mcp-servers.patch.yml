@@ -30,7 +30,7 @@
       config:
         serverName: rustxng
         transport: stdio
-        command: /home/koppe/.local/bin/rustxng
+        command: /home/<user>/.local/bin/rustxng
         args:
           - mcp
         toolCallTimeoutMs: 60000

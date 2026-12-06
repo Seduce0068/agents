@@ -438,7 +438,7 @@
         "opencode": {
           "type": "local",
           "command": [
-            "/home/koppe/.local/bin/rustxng",
+            "/home/<user>/.local/bin/rustxng",
             "mcp",
             "--profile",
             "full"
@@ -452,7 +452,7 @@
         "dsh": {
           "serverName": "rustxng",
           "transport": "stdio",
-          "command": "/home/koppe/.local/bin/rustxng",
+          "command": "/home/<user>/.local/bin/rustxng",
           "args": [
             "mcp",
             "--profile",
@@ -481,7 +481,7 @@
             "--viewport",
             "1280x720",
             "--firefox-path",
-            "/home/koppe/downloads/firefox/firefox"
+            "/home/<user>/downloads/firefox/firefox"
           ],
           "timeout": {
             "catalog": 60000,
@@ -500,7 +500,7 @@
             "--viewport",
             "1280x720",
             "--firefox-path",
-            "/home/koppe/downloads/firefox/firefox"
+            "/home/<user>/downloads/firefox/firefox"
           ],
           "toolCallTimeoutMs": 120000,
           "failOnStartupError": false,

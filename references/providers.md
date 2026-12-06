@@ -117,6 +117,16 @@ status: draft
 `google/gemini-3.8-flash` と `google/gemini-flash-latest` は 2026-12-04 時点で高需要のため
 リトライが続いた。`google/gemini-2.5-flash-lite` と `google/gemini-3.6-flash` は動作確認済み。
 
+### ワーカーディスパッチ（worker-dispatch）
+
+- `~/.local/bin/worker-dispatch`（実体: `~/.config/opencode/scripts/worker-dispatch.rs`）は、
+  `opencode` と `dsh` の単発ワーカータスクを統一実行する CLI ラッパー（2026-12-06 追加）。
+- `--profile`（既定 `explore`: `opencode/deepseek-v4.1-flash-free`、`fast`: `nvidia/z-ai/glm-5.3-flash`、
+  `long`: `amd/deepseek-v4.1-flash`、`review`: `nvidia/moonshotai/kimi-k3.1-pro`、
+  `dsh`: `~/.config/opencode/scripts/dsh-task.sh`）で実行先を切り替える。
+- `--cwd`（作業ディレクトリ指定 / `DSH_CWD` 連携）、`--timeout`（既定 180 秒）、
+  `--max-lines`（既定 80 行超過時は `~/.local/share/worker-dispatch/logs/` へ退避）、`--stdin`、`--dry-run` に対応。
+
 ### 検証
 
 ```bash
@@ -185,9 +195,18 @@ opencode のスラッシュコマンド `/dsh <指示>` からも呼べる。
 
 ### プロバイダ
 
-`cordis.patch.yml` の `llm-pi-ai` に `opencode-go`、`console-nvidia`、`console-google`、
-`console-openrouter`、`ollama-cloud`、`nvidia`、`zai`、`orcarouter`、`google`、`amd`、
-`logfare` が定義済み。`amd` と `logfare` は `RADEON_API_KEY` / `LOGFARE_API_KEY` の設定で有効になる。
+`cordis.patch.yml` の `llm-pi-ai` に `opencode-go`、`opencode-go-responses`、`console-nvidia`、
+`console-google`、`console-openrouter`、`ollama-cloud`、`nvidia`、`zai`、`orcarouter`、`google`、
+`amd`、`logfare` が定義済み。`amd` と `logfare` は `RADEON_API_KEY` / `LOGFARE_API_KEY` の設定で有効になる。
+
+- **資格情報の統合（2026-12-06）**: `~/.dsh/plugins/dsh-credentials-merge/index.js` を
+  `isolate.credentials: merged` として組み込み、`opencode-console` 隔離スコープ（`OPENCODE_CONSOLE_TOKEN`）の
+  参照解決（`resolve` / `describe`）と既定ローカルストア（`~/.dsh/.credentials.yaml` / 環境変数）を統合した。
+  書き込み・record 操作はローカルストアへ委譲するため、`llm-pi-ai` で両系統のキーを併用できる。
+- **Responses API 分離（2026-12-06）**: `subq-savant-1.4-free` は `/chat/completions` のツール結果変換バグを
+  回避するため、`opencode-go`（`openai-completions`）から独立した `opencode-go-responses`
+  （`api: openai-responses`、`https://opencode.ai/inference/go/openai/v1`）へ分離し、
+  `web` プロファイルの既定モデル・subagent 許可モデルへ設定した。
 
 ## Antigravity
 
@@ -207,6 +226,11 @@ agy usage
 - `acp` サブコマンドで Agent Client Protocol の stdio サーバになる。
 - ラッパー: `~/.config/opencode/scripts/agy-task.sh "..."`（既定 `--mode plan`、
   編集許可は `AGY_MODE=accept-edits`）
+- 判定ルーター（2026-12-06 追加）: `~/.local/bin/agy-judge`（実体: `~/.config/opencode/scripts/agy-judge.rs`）。
+  `--profile`（`plan` / `design` → `gemini-4-neon-high`、`review` / `judge` → `claude-sonnet-5-5-high`、
+  `security` → `claude-opus-5-5-high`）でモデルを切り替え、`--schema` による JSON Schema 出力強制
+  （`judge` 既定の verdict スキーマあり）、`--batch`（1 行 1 プロンプトの NDJSON / `stream-json`）、
+  `--effort`、`--mode`、`--timeout`、`--dry-run` に対応する。
 - opencode のスラッシュコマンド `/agy <指示>` からも呼べる。
 
 ### 5 時間・週次枠を守る
@@ -362,7 +386,9 @@ CLI: `hf`（`huggingface_hub 2.2.0`）
 - API 利用は DeepAI Pro 以上。画像・動画・編集などが中心。
 - DeepAI Code（GUI）は GLM 5.3 Flash や GPT-6 Luna などの高速モデルを無料枠で使える。
   さらに ChatGPT / Claude / Cursor / Grok / OpenCode / Antigravity のアカウントを接続できる。
-- インストール済み: `~/Applications/DeepAI-Code-0.3.56-x86_64.AppImage`（GUI、ログイン必要）
+- インストール済み: `~/.deepai-code/bin/DeepAI-Code.AppImage` ->
+  `~/downloads/DeepAI-Code-0.3.58-x86_64.AppImage`（2026-12-06 symlink 更新、GUI、ログイン必要）。
+  バンドル CLI ラッパー `~/.deepai-code/bin/deepai` からも起動できる。
 - キー: `~/.config/opencode/deepai.key`（600）、`DEEPAI_API_KEY`。
   2026-12-05 に先頭の UTF-8 BOM を除去して正規化した。
 - 2026-12-05: GUI のログイン完了をユーザー確認。無料モデル（GLM 5.3 Flash、

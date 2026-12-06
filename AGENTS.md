@@ -70,6 +70,7 @@
   **検証の整合性を判断する時に** `~/.agents/references/verification-integrity.md` を読む。
 - 判断を AI に委任するときは、狙い・やらないこと・合格を先に書く。
   **委任を設計する時に** `~/.agents/references/qa-judgment-delegation.md` を読む。
+- **ポリシー判定・ガードレール設計時や `policy-guard` 使用時に** `~/.agents/references/lean-guardrails.md` を読む。
 - **検証前に** `~/.agents/references/verification.md` を読む（rag-poc の成果物パス失敗例と CI 名の事例を含む）。
 
 ## 4. Git 操作
@@ -132,6 +133,8 @@
   **Codex CLI も課金プラン必須**のため `subagent_codex` も使えない（2026-12-06 ユーザー確認）。
   `agy` のモデル一覧にも GPT 系は無い。**GPT 系は現状この環境に経路がない**。
 - **メインハーネスは DSH（web）**。opencode は無料モデルのリレーと補助に限定する。
+- **ハーネス連携・CLI ラップ・モデルプロキシ可否を確認する時に** `~/.agents/references/harness-tos-compliance.md` を読む
+  （OAuth 抽出・raw proxy 化・アカウント共有・非 HITL Web 自動化は禁止）。
 
 ## 8. 成果物の文書形式（OKF / markdownlint）
 

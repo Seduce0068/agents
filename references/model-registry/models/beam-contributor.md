@@ -24,6 +24,16 @@ status: candidate
 | 初回確認 | 2026-12-06 |
 | 由来 | `beam-free` の 410 応答が後継として明示 |
 
+ユーザー情報（2026-12-06）では、opencode-go の無料モデルは `subq-savant-1.4-free`、
+`iceman-contributor-free`、`beam-contributor` の 3 つである。
+
+ただし実行中セッションの pi-ai カタログは起動時スナップショットであり、次のエラーで
+選択できない。カタログは DSH の再起動で更新される。
+
+```text
+pi-ai provider "opencode-go" has no configured model "beam-contributor"
+```
+
 ## 特性
 
 | 観点 | 値 | 出典 | 信頼度 |

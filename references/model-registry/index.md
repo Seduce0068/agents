@@ -1,6 +1,6 @@
 # モデルレジストリ
 
-最終更新: 2026-12-06T19:52:00+09:00（beam-free の 410 廃止と既定子モデルの付け替えを反映）
+最終更新: 2026-12-06T20:35:01+09:00（subq-savant-1.4-free を opencode-go-responses へ分離し active 化）
 
 swarm 系スキルがサブエージェントのモデルを選ぶときの参照先。
 運用手順は [README.md](README.md) を参照。
@@ -14,9 +14,12 @@ DSH のサブエージェント設定に登録され、実際に選択できる�
 | --- | --- | --- | --- |
 | [deepseek-v4.1-flash](models/deepseek-v4.1-flash.md) | active | 2026-11-28 | 0.02410233 USD |
 | [iceman-contributor-free](models/iceman-contributor-free.md) | active | 2026-12-06 | 未確認（無料。使用実績は疎通 1 回のみ） |
+| [subq-savant-1.4-free](models/subq-savant-1.4-free.md) | active | 2026-12-06 | 疎通確認済み（`opencode-go-responses` 経由、`/responses` 必須・cost_usd 未計測） |
 
 **サブエージェントの既定モデル（`subagent-model-selection-settings.defaultModel`）は
-`opencode-go/iceman-contributor-free`。** 既定モデルが廃止されると、モデル未指定の子が
+`opencode-go/beam-contributor`（`profiles/web/cordis.patch.yml` 実設定と整合。直前の疎通確認済みは
+`opencode-go/iceman-contributor-free` および `opencode-go-responses/subq-savant-1.4-free`）。**
+既定モデルが廃止されると、モデル未指定の子が
 全滅する（2026-12-06 に `beam-free` で 6 子連続失敗）。子を起動する前に
 本表の `verified.at` が 30 日以内であることを確認し、疑わしければ 1 回 probe する。
 

@@ -24,4 +24,4 @@ jobs:
       - name: markdownlint
         run: >-
           npx --yes markdownlint-cli@0.49.1 -c .markdownlint.jsonc --dot
-          AGENTS.md references/
+          AGENTS.md references/*.md

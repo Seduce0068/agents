@@ -191,7 +191,7 @@ opencode のスラッシュコマンド `/dsh <指示>` からも呼べる。
 
 ## Antigravity
 
-CLI: `agy`（`/home/koppe/.local/bin/agy`）、GUI: `/opt/antigravity/antigravity`
+CLI: `agy`（`/home/<user>/.local/bin/agy`）、GUI: `/opt/antigravity/antigravity`
 
 ### Antigravity への指示の出し方
 

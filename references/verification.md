@@ -29,6 +29,9 @@ tags:
 
 ## 具体的な失敗例（rag-poc）
 
-テストで成果物パスを検証するときは、workspace 固有のディレクトリ名をハードコードせず `Path(__file__).resolve().parent` 等の基準パスと比較する。CI checkout のディレクトリ名はローカルと異なる。
+テストで成果物パスを検証するときは、workspace 固有のディレクトリ名をハードコードせず `Path(__file__).resolve().parent` 等の基準パスと比較する。CI checkout
+のディレクトリ名はローカルと異なる。
 
-2026-11-27 の rag-poc で `endswith("rag_poc/ragcore/...")` が CI の `/home/runner/work/rag-poc/rag-poc/...` に失敗した事例がある。同じセッションで `rust-gates.yml@v1` の input をハイフン区切りで渡し、`startup_failure` になった事例もある（詳細は [ci-delegation.md](ci-delegation.md)）。
+2026-11-27 の rag-poc で `endswith("rag_poc/ragcore/...")` が CI の `/home/runner/work/rag-poc/rag-poc/...`
+に失敗した事例がある。同じセッションで `rust-gates.yml@v1` の input をハイフン区切りで渡し、`startup_failure` になった事例もある（詳細は
+[ci-delegation.md](ci-delegation.md)）。

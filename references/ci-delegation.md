@@ -18,14 +18,17 @@ tags:
 
 ## 既知の失敗例
 
-- `rust-gates.yml@v1` の input は snake_case（`working_directory` / `extra_gates` / `clippy_args` 等）。`manifest-path` / `extra-gates` のようなハイフン区切りは未定義 input となり `startup_failure` になる（2026-11-27 rag-poc で実証）。呼び出し前に `on.workflow_call.inputs` と渡すキーを照合する。ローカルの YAML 構文チェックでは検出できない。
+- `rust-gates.yml@v1` の input は snake_case（`working_directory` / `extra_gates` / `clippy_args` 等）。`manifest-path` /
+  `extra-gates` のようなハイフン区切りは未定義 input となり `startup_failure` になる（2026-11-27 rag-poc で実証）。呼び出し前に `on.workflow_call.inputs`
+  と渡すキーを照合する。ローカルの YAML 構文チェックでは検出できない。
 
 ## 運用
 
 - 参照はタグ `v1` にピン留めする。互換を保つ更新はタグを付け替え、破壊的変更は `v2` を切る。
 - 共通ワークフロー自体の変更は `self-test.yml`（fixtures/hello の回帰テスト）で検証してからタグを動かす。
 - CIの変更は、まず共通ワークフロー側で対応できないか検討する。
-- 提供側 `Seduce0068/workflows` は public（2026-10-17公開）のため、public・private を問わずどのリポジトリからも参照できる。public リポジトリも委譲できる（例: OpenCodeRust）。
+- 提供側 `Seduce0068/workflows` は public（2026-10-17公開）のため、public・private を問わずどのリポジトリからも参照できる。public リポジトリも委譲できる（例:
+  OpenCodeRust）。
 
 ## GitHub issue の運用
 

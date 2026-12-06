@@ -17,7 +17,8 @@ tags:
 
 ## 依頼側（どのハーネスでも同じ）
 
-1. `tasks/<id>.md` を作り、frontmatter に `id / from / to / created / cwd / permissions(read-only|workspace-write) / status: pending` を書く。
+1. `tasks/<id>.md` を作り、frontmatter に `id / from / to / created / cwd / permissions(read-only|workspace-write) / status:
+   pending` を書く。
 2. 本文に目的・背景・受け入れ条件・検証方法・禁止事項・成果物パスを書く。
 3. ユーザーに「受領ハーネスに以下を貼ってください: このファイルを読んで実行して: <tasks/... の絶対パス>」と伝える。
 

@@ -311,8 +311,6 @@ colab stop -s gpu
 
 ## ZCode
 
-## ZCode
-
 CLI: `zcode`（`zcode-app-cli 4.0.0-51`）
 
 - 導入済み（`zcode-app-cli 4.0.0-51`、runtime `0.18.0`）。

@@ -71,5 +71,5 @@ status: approved
 | プロジェクトに `markdownlint-cli2` を devDependency 追加 | 承認不要 |
 | 新しい MCP サーバを opencode に追加 | **承認必要**（§16） |
 | Cloudflare の API トークンを発行 | **承認必要**（資格情報） |
-| `curl https://... | bash` で未確認スクリプトを実行 | **承認必要**（出所不明） |
+| `curl https://... \| bash` で未確認スクリプトを実行 | **承認必要**（出所不明） |
 | 既存 CLI を major 更新 | 承認不要。ただし破壊的変更を確認し、検証する |

@@ -43,14 +43,18 @@ tags:
 - 明示値は deployment デフォルトを上書きするため、エージェントが自主的に小さい値（例: 30）を指定すると、意図せず早期に上限へ達して自動継続が止まる。
 - このルールは `swarm-*` スキルに限らず、すべてのセッション・すべてのスキルで守る。
 - R1〜R6 はスキル内のプロトコル上のラウンドであり、`max_goal_rounds`（ゴールの自動継続ラウンド数）と 1:1 で対応しない。
-- `update_goal` の `complete` / `blocked` は、直接の人間ターンまたは `<goal_complete>` ラウンドでのみ実行できる。成果物確定後は次の goal_round を待って complete する（途中の自動ラウンドでは拒否される）。
-- swarm 連続実行（`swarm-*` と「任せる／繰り返せ」の指示）では、**次のゴールを `create_goal` で先に作成してから**現在のゴールを `complete` する。完了後に作ろうとすると `<goal_complete>` で実行が終了し、ループが止まる（2026-11-28 の実例）。
-- 未実行の作業（バックログ補充、次イテレーションの探索、レビュー指摘の反映など）が残っている間は complete しない。イテレーション単位の区切りは objective に明記し、ゴール全体の完了条件と混同しない（同日、ループが意図せず停止した原因）。
+- `update_goal` の `complete` / `blocked` は、直接の人間ターンまたは `<goal_complete>` ラウンドでのみ実行できる。成果物確定後は次の goal_round を待って complete
+  する（途中の自動ラウンドでは拒否される）。
+- swarm 連続実行（`swarm-*` と「任せる／繰り返せ」の指示）では、**次のゴールを `create_goal` で先に作成してから**現在のゴールを `complete` する。完了後に作ろうとすると
+  `<goal_complete>` で実行が終了し、ループが止まる（2026-11-28 の実例）。
+- 未実行の作業（バックログ補充、次イテレーションの探索、レビュー指摘の反映など）が残っている間は complete しない。イテレーション単位の区切りは objective
+  に明記し、ゴール全体の完了条件と混同しない（同日、ループが意図せず停止した原因）。
 
 ## キーワードの認知状況（2026-11-27 のレビューで確認）
 
 - **RAG**: `ai-selection` スキル（モデル・RAG・エージェントFW の選定）、および検証ループの rag-poc 失敗例（[verification.md](verification.md)）に記載がある。
-- **jev**: DSH 同梱 `@earendil-works/pi-ai` のビルトイン classifier モデル（`typesafe/jev-latest` 等）。ユーザーの `~/.config/opencode` 設定には記載がなく、毎ターンの固定プロンプトには含まれない。
+- **jev**: DSH 同梱 `@earendil-works/pi-ai` のビルトイン classifier モデル（`typesafe/jev-latest` 等）。ユーザーの `~/.config/opencode`
+  設定には記載がなく、毎ターンの固定プロンプトには含まれない。
 - **lean**: `loop` スキルの "lean long" や `modern-web-guidance` の英語表現としてのみ存在し、設定項目ではない。
 
 ## スキル一覧（抜粋）

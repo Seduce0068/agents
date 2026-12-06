@@ -108,6 +108,23 @@ AIがやってみせるまで、書いていないことに気づけない。
 | `/verify-maintain` | ハーネス更新と性質変更を分ける |
 | CI | 期待値を消す差分を検出したら fail にする |
 
+## `agy-judge` ルーティングと自律境界
+
+思考コスト（起動時固定トークン）を抑えつつ高知能モデルへ判断を委任するため、
+`~/.local/bin/agy-judge`（実体: `~/.config/opencode/scripts/agy-judge.rs`、
+従来の単発実行ラッパーは `~/.config/opencode/scripts/agy-task.sh`）で用途別にルーティングする。
+
+| プロファイル | モデル | effort | 用途・出力 |
+| --- | --- | --- | --- |
+| `plan` / `design` | `gemini-4-neon-high` | `high` | 設計・タスク分解・長文統合（`text`） |
+| `review` | `claude-sonnet-5-5-high` | `high` | 差分・テスト期待値の監査（`text`） |
+| `security` | `claude-opus-5-5-high` | `high` | 深いセキュリティ監査・難解バグの根本原因特定（`text`） |
+| `judge`（既定） | `claude-sonnet-5-5-high` | `high` | `--json-schema` 強制の機械判定（`verdict` 等を JSON で返却） |
+
+- 複数件の判定やバッチ評価を行う場合は `--batch`（`stream-json` 経由）で 1 セッションに束ねて起動コストを節約する。
+- 自律運用時の Git 境界: 通常ブランチへのコミット・プッシュは原則許可（`AGENTS.md` §4 準拠・都度確認不要）。
+- 破壊的操作（force push・履歴改変等）・秘密情報の外部送信・対外契約/法務・課金を伴う場合のみ `verdict: "escalate_to_human"` を返し、人間に判断を仰ぐ。
+
 ## チェックリスト
 
 - [ ] 判断を任せる前に、狙い・やらないこと・いつ・残すもの・合格を書いた。

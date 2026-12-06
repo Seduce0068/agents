@@ -113,7 +113,11 @@
   巨大文脈は `amd-long-context`、予備は `logfare-fallback`。3 回失敗したら親が処理する。
 - 調査・下書きは Gemini / Antigravity、GPU は Colab、画像は DeepAI GUI へ逃がす。
   **委譲先を選ぶ時に** `references/free-capacity-routing.md` を読む。
-- **設計・分解のオーケストレーターは Gemini を第一候補**にする。Claude / GPT の役割は未定。
+- **設計・分解のオーケストレーターは Gemini を第一候補**にする。
+- **Claude 系は `agy`（Antigravity）経由で使う**。`claude-opus-5-5-*` / `claude-sonnet-5-5-*` を
+  `~/.gemini/bin/agy -p "<prompt>" --model claude-opus-5-5-high` で呼ぶ。
+  **Claude Code CLI は課金プラン必須**のため `subagent_claude_code` は使えない（2026-12-06 確認）。
+  Codex CLI も ChatGPT アカウントでは動かない（OpenAI API キーが必要）。
 - **メインハーネスは DSH（web）**。opencode は無料モデルのリレーと補助に限定する。
 
 ## 8. 成果物の文書形式（OKF / markdownlint）

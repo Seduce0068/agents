@@ -2,16 +2,24 @@
 # エージェント設定の健全性チェック。正本（~/.agents）と各ハーネスの実ファイルの
 # ドリフトを検出する。読み取り専用で、ファイルは変更しない。
 #
-# 使い方: ~/.agents/bin/check.sh [--quiet]
+# 使い方: ~/.agents/bin/check.sh [--quiet] [--routes-only]
 set -euo pipefail
 
 AGENTS_HOME="${DSH_AGENTS_HOME:-$HOME/.agents}"
 QUIET=0
-[ "${1:-}" = "--quiet" ] && QUIET=1
+ROUTES_ONLY=0
+for arg in "$@"; do
+  case "$arg" in
+    --quiet) QUIET=1 ;;
+    --routes-only) ROUTES_ONLY=1 ;;
+    *) echo "usage: $0 [--quiet] [--routes-only]" >&2; exit 2 ;;
+  esac
+done
 
 say() { [ "$QUIET" -eq 1 ] || echo "$@"; }
 fail=0
 
+if [ "$ROUTES_ONLY" -eq 0 ]; then
 say "=== 1. 正本ファイルの存在 ==="
 for f in AGENTS.md mcp.json agents bin/agents-sync.rs bin/mcp-sync.rs; do
   if [ -e "$AGENTS_HOME/$f" ]; then
@@ -113,12 +121,6 @@ else
 fi
 
 say
-if [ "$fail" -eq 0 ]; then
-  say "結果: すべて一致（ドリフトなし）"
-else
-  say "結果: 差分または不正があります。上記を確認してください。"
-fi
-say
 say "=== 8. hooks 参照先の存在 ==="
 _hk_ok=1
 if [ -d "$AGENTS_HOME/.githooks" ]; then
@@ -152,14 +154,22 @@ print(bad)
 PYLOCK
 ) || _lock_ng=1
 if [ "${_lock_ng:-1}" = "0" ]; then say "  OK   skillPath すべて存在"; else say "  NG   skillPath 欠落あり"; fail=1; fi
+fi
 
 say
-say "=== 10. references 導線 ==="
-_ref_ng=0
-for f in $(grep -oE 'references/[A-Za-z0-9._-]+\.md' "$AGENTS_HOME/AGENTS.md" 2>/dev/null | sort -u); do
-  rel=${f#references/}
-  [ -f "$AGENTS_HOME/references/$rel" ] || { say "  NG   references/$rel（参照されているが無い）"; _ref_ng=1; }
-done
-[ "$_ref_ng" -eq 0 ] && say "  OK   参照先すべて存在" || fail=1
+say "=== 10. references 導線・サイズ上限 ==="
+if rust-script "$AGENTS_HOME/bin/check-routes.rs" --agents-home "$AGENTS_HOME" >/tmp/routes-check.log 2>&1; then
+  while IFS= read -r line; do say "  $line"; done < /tmp/routes-check.log
+else
+  while IFS= read -r line; do say "  $line"; done < /tmp/routes-check.log
+  fail=1
+fi
+
+say
+if [ "$fail" -eq 0 ]; then
+  say "結果: すべて一致（ドリフトなし）"
+else
+  say "結果: 差分または不正があります。上記を確認してください。"
+fi
 
 exit "$fail"

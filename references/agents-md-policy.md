@@ -17,27 +17,14 @@ tags:
 - ユーザーが「まず X を読め」と毎回教える状態、またはミスしてから検索する状態は、
   この設計の失敗とみなす。トリガー文言を見直す。
 
-## トリガー対応表
+## トリガー対応表（正本の一元化）
 
-| 作業種別 | 読む参照 |
-| --- | --- |
-| 設計・選定・方針提案の評価時 | `proposal-review.md` |
-| 検証前 | `verification.md` |
-| コミット前 | `secrets.md`（Betterleaks を実行） |
-| 公開前 | `public-sanitization.md` |
-| CI 変更時 | `ci-delegation.md` |
-| スキル設計時 | `skills-policy.md` |
-| 文書作成時 | `document-format.md` |
-| ADR 作成時 | `adr-scaffold.md` |
-| ツール・依存の追加時 | `dependencies.md` |
-| GUI 検証時 | `gui-verification.md` |
-| ブリッジ使用時 | `agent-bridge.md` |
-| 公開リポ commit/push・deploy・ガードレール設計時 | `lean-guardrails.md` |
-| MCP・公式 CLI 操作時 | `mcp.md` |
-| 横断意味検索（RAG）使用時 | `rag-usage.md` |
-| 定期自動実行の設計・棚卸し時 | `scheduled-automation.md` |
-| 割り込み・長いセッションの圧縮時 | `context-management.md` |
-| AGENTS.md 自体の変更時 | 本ファイル |
+全参照ファイル（`references/*.md` と `references/model-registry/README.md`）の 1 階層トリガー正本は
+`~/.agents/AGENTS.md` 冒頭の「作業別ルーティング表（1 階層）」に一元化する。このファイルに別表を持たない。
+
+- **決定論的検査**: 到達性（孤立・2 段ネスト）・リンク切れ・文字数/行数上限の検査は
+  `~/.agents/bin/check-routes.rs`（`~/.agents/bin/check.sh --routes-only` および
+  CI `.github/workflows/docs.yml`）で行う。
 
 ## 変更手順
 
@@ -55,12 +42,12 @@ tags:
 
 整理（短縮・参照分離・見出しの付け替え）は、次を確認してからコミットする。
 
-1. core の全トリガーが実在する参照ファイルを指す（`test -f` または `rg`）。
-2. 参照ファイルを追加・改名・削除した場合、core と他参照のリンクを同じコミットで更新する。
+1. `~/.agents/bin/check.sh --routes-only`（`bin/check-routes.rs`）を実行し、全トリガーが実在し孤立・2 段ネスト・リンク切れが 0 件であることを確認する。
+2. 参照ファイルを追加・改名・削除した場合、`AGENTS.md` のルーティング表と同じコミットで更新する。
 3. 旧パス・旧見出し・旧トリガー文言が残っていないか `rg` で検索する。
 4. 参照ファイル間のリンクが壊れていないか確認する。
 5. markdownlint と Betterleaks を実行する。
-6. core のトークン数を記録し、12,000 トークン（日本語で約 10,000 文字）を超える場合は
+6. core の行数（目安 200 行）とトークン数を記録し、12,000 トークン（日本語で約 10,000 文字）を超える場合は
    次の分離候補を報告する。測定は `wc -m` の文字数 × 1.2 で概算する。
 
 ## 短縮・分離の判断基準

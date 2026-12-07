@@ -341,8 +341,8 @@ else
   if have opencode; then
     run opencode mcp list >/dev/null 2>&1 || fail "opencode mcp list"
   fi
-  if [[ -x "$AGENTS_HOME/bin/check.sh" ]]; then
-    run "$AGENTS_HOME/bin/check.sh" --quiet || fail "agents check.sh"
+  if [[ -x "$AGENTS_HOME/bin/check.rs" ]]; then
+    run "$AGENTS_HOME/bin/check.rs" --quiet || fail "agents check.sh"
   fi
 fi
 
@@ -376,7 +376,7 @@ REPORT="$REPORT_DIR/$(date +%Y-%m-%d-%H%M%S).md"
   echo
   echo "- [ ] 不足している環境変数を秘密管理から設定する"
   echo "- [ ] \`opencode mcp list\` と \`dsh --profile web --dump-config\` を確認する"
-  echo "- [ ] \`~/.agents/bin/check.sh\` を通す"
+  echo "- [ ] \`~/.agents/bin/check.rs\` を通す"
   echo "- [ ] \`gh auth status\` / \`gcloud auth list\` を確認する"
   echo "- [ ] DSH の profile / plugin を復元する場合は dsh-config の README に従う"
   echo "- [ ] RAG を使う場合は Qdrant / llama-server / コーパスを用意する"

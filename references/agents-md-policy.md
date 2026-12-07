@@ -21,6 +21,7 @@ tags:
 
 | 作業種別 | 読む参照 |
 | --- | --- |
+| 設計・選定・方針提案の評価時 | `proposal-review.md` |
 | 検証前 | `verification.md` |
 | コミット前 | `secrets.md`（Betterleaks を実行） |
 | 公開前 | `public-sanitization.md` |

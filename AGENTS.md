@@ -6,6 +6,9 @@
 ## AGENTS.md の取り扱い（メタルール）
 
 - 毎ターン注入される常在ルール。作業種別に応じ下表から 1 階層で直接参照を開く（2 段ネストを増やさない）。
+- `AGENTS.md` は agy（Antigravity CLI）には適用されない（agy は `~/.gemini/GEMINI.md` を読む）。
+  常在ルールを変更したら `GEMINI.md` にも同じ変更を反映し、`bin/check-routes.rs --gemini-md ~/.gemini/GEMINI.md`
+  でリンクを検証する（GEMINI.md は git 管理外のため直接編集する）。
 - 参照・ツール・スキルを追加・改名・削除したら同じコミットで下表を更新し、`bin/check-routes.rs`
   （`bin/check.sh --routes-only`）で孤立・リンク切れ・サイズ上限を検証する。
 - 定着化すべき再現性のある事象は自律追記し、根拠を短く報告する（偶発事象は追記しない）。

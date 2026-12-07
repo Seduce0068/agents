@@ -118,6 +118,8 @@
   swarm 起動前と既定モデルの `verified.at` が 30 日超のときは、未指定の子 1 件で probe する。
   **既定モデルを疑うとき** `references/model-registry/README.md` を読む。
 - 終了時に委譲タスク・採用／却下した指摘を要約する。
+- **モデル選定のコスト優先（2026-12-07 確定）**: 学習利用・データ保持・ログ記録などのモデル別プライバシー区分は考慮せず、
+  安さ（コスト）を最優先して除外理由にしない（秘密情報の送信禁止とパブリックな外部サイトへの平文送信回避のみ維持）。
 - **容量節約の既定**: 探索は `free-explore`、第二意見は `nvidia-fast`、
   巨大文脈は `amd-long-context`、予備は `logfare-fallback`。3 回失敗したら親が処理する。
 - 調査・下書きは Gemini / Antigravity、GPU は Colab、画像は DeepAI GUI へ逃がす。

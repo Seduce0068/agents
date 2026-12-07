@@ -75,15 +75,20 @@ status: draft
     Console Models Docs でも *"Free-tier chat models require OpenCode; use paid models or Go from other clients."* と定義されているため、
     **純正 `opencode` CLI 経由で自身の内部開発ワークフローから Zen 無料モデルを呼ぶことは Allowed**。
   - **他クライアントからの無料チャットモデル API 直叩き（`HTTP 403` 要件）**:
-    Inference API Docs に *"Free-tier chat models are only available from within OpenCode; other clients receive HTTP 403, even with an API key. Use paid models or a Go subscription from other clients."*
+    Inference API Docs に
+    *"Free-tier chat models are only available from within OpenCode; other clients receive HTTP 403,
+    even with an API key. Use paid models or a Go subscription from other clients."*
     と明記されているとおり、公式 `opencode` 以外のクライアントからは API キーがあっても `HTTP 403` で拒否される。
     他クライアントからは有料モデルまたは OpenCode Go を使用し、クライアント識別子の偽装等による回避は行わない。
   - **禁止事項（Terms of Use #4, #5, #7, #10, #11, #14）**: 制限や課金を回避するための複数・大量アカウント運用（#4）、
     データ／出力の自動抽出（#5）、AI 生成物を人間作成と偽る行為（#6）、競合モデル開発への利用（#7）、
     未ログイン状態で動く常駐プロセスや過大負荷（#10）、スクレイピング（#11）、第三者への再提供・共有（#14）。
-  - **Zen 無料アカウント／モデル別のデータ扱い・プライバシー区分（Console Models Privacy / Terms of Use）**:
-    原則 *"All our models are hosted in the US and EU. Our providers follow a zero-retention policy and do not use your data for model training"*
-    だが、無課金アカウント経由の Content はサービス改善に利用され得るほか、無料・試用モデルごとに以下の例外区分が定められているため、秘密情報・機密データは入力しない。
+  - **Zen 無料アカウント／モデル別のデータ扱い・プライバシー区分（Console Models Privacy / Terms of Use、一次仕様メモ）**:
+    原則 *"All our models are hosted in the US and EU. Our providers follow a zero-retention policy
+    and do not use your data for model training"*
+    だが、無課金アカウント経由の Content はサービス改善に利用され得るほか、無料・試用モデルごとに以下の例外区分がある。
+    ※ **当環境の運用方針（2026-12-07 確定）**: 学習利用・データ保持・ログ記録を理由に安価／無料モデルを除外しない（安さ最優先。
+    考慮するのはパブリックな外部サイトへの平文送信回避と秘密情報・認証値の送信禁止のみ。詳細は `references/model-registry/README.md`）。
     - **無料期間中のモデル改善（学習）利用あり**:
       - `Iceman Free`（`iceman-free`）・`Tidepool Alpha Free`・`Seaglass Alpha Free`: 無料期間中、収集データは保持されモデル改善に使用され得る。
       - `Flint 40B Free`: 無料期間中、収集データはモデル改善に使用され得る（データ保持 30 日）。
@@ -103,7 +108,8 @@ status: draft
     （一部モデルパスではセッション情報が届くが、他アダプタで欠落するため
     [Discussion #5495](https://github.com/deepseek-ai/deepseek-harness/discussions/5495) で追跡中）。
   - このため、高並列・大量の探索や反復ワーカーでは **DSH ではなく純正 `opencode run` を優先**し、DSH は DSH 固有機能（スキル・権限）が必要な単発タスクに抑える。
-- **プライバシー注意（Go Docs Privacy）**: 一部の無料／割引モデル（`*-contributor*` 等）はプロンプトと応答をモデル学習・改善へ利用する条件があるため、機密情報を送らない。
+- **プライバシー仕様メモ（Go Docs Privacy）**: 一部の無料／割引モデル（`*-contributor*` 等）はプロンプトと応答をモデル学習・改善へ利用する条件がある
+  （当環境ではコスト最優先のためモデル除外理由にせず、秘密情報・認証値の送信禁止のみ適用）。
 
 ### 4. DeepSeek Harness（DSH）Terms of Use
 
@@ -136,7 +142,7 @@ status: draft
 | **Allowed** | 非 HITL 自動バッチや外部エージェントループに公式 Gemini API キーを使用する | Issue #2065 メンテナー推奨経路 |
 | **Caution** | DSH 経由で OpenCode Go を使う | `Discussion #5495`（一部パスでセッション欠落）。高並列探索は `opencode run` 優先 |
 | **Caution** | Antigravity 上で Claude モデルを選択する | Antigravity §8 により Anthropic Commercial Terms も同時適用 |
-| **Caution** | `*-contributor*` 系・Zen 無料例外モデル（学習/保持/NVIDIA 試用枠）・Telemetry 有効環境を使う | 学習・30日/不正監視保持・NVIDIA 製品改善ログ対象になり得るため機密・個人情報を入力しない |
+| **Allowed** | 学習利用・データ保持・ログ記録のある安価／無料モデル（`*-contributor*`・Zen 無料枠・NVIDIA 試用枠等）を通常開発で使う | 2026-12-07 ユーザー方針（コスト最優先・プライバシー区分で除外しない。秘密情報／認証値の送信禁止と公開サイトへの平文送信回避のみ適用） |
 | **Caution** | `agy` の消費者プラン向け FAQ 文言との整合 | サードパーティ製アプリへのバンドル・再配布・アカウントローテーションをしない |
 | **Prohibited** | Antigravity OAuth トークンの抽出・外部流用、公式ランタイムの改変・バイパス | Antigravity §6 / FAQ / #2065 |
 | **Prohibited** | クライアント偽装等により OpenCode Zen（Console）無料チャットモデルを公式クライアント外から呼び出す | Inference API / Console Models Docs（公式 OpenCode 必須・`HTTP 403` 回避は規約/仕様違反） |

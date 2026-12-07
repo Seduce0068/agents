@@ -23,7 +23,7 @@ tags:
 `~/.agents/AGENTS.md` 冒頭の「作業別ルーティング表（1 階層）」に一元化する。このファイルに別表を持たない。
 
 - **決定論的検査**: 到達性（孤立・2 段ネスト）・リンク切れ・文字数/行数上限の検査は
-  `~/.agents/bin/check-routes.rs`（`~/.agents/bin/check.sh --routes-only` および
+  `~/.agents/bin/check-routes.rs`（`~/.agents/bin/check.rs --routes-only` および
   CI `.github/workflows/docs.yml`）で行う。
 
 ## 変更手順
@@ -42,7 +42,7 @@ tags:
 
 整理（短縮・参照分離・見出しの付け替え）は、次を確認してからコミットする。
 
-1. `~/.agents/bin/check.sh --routes-only`（`bin/check-routes.rs`）を実行し、全トリガーが実在し孤立・2 段ネスト・リンク切れが 0 件であることを確認する。
+1. `~/.agents/bin/check.rs --routes-only`（`bin/check-routes.rs`）を実行し、全トリガーが実在し孤立・2 段ネスト・リンク切れが 0 件であることを確認する。
 2. 参照ファイルを追加・改名・削除した場合、`AGENTS.md` のルーティング表と同じコミットで更新する。
 3. 旧パス・旧見出し・旧トリガー文言が残っていないか `rg` で検索する。
 4. 参照ファイル間のリンクが壊れていないか確認する。

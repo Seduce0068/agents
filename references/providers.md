@@ -155,7 +155,7 @@ opencode models | grep -E '^(opencode|nvidia|google|amd|logfare)/'
 opencode run -m opencode/deepseek-v4.1-flash-free "Reply with exactly: FREE_OK"
 opencode run -m nvidia/moonshotai/kimi-k3.1-pro "Reply with exactly: NVIDIA_OK"
 opencode run -m google/gemini-2.5-flash-lite "Reply with exactly: GEMINI_OK"
-~/.config/opencode/scripts/check-providers.sh
+~/.config/opencode/scripts/check-providers.rs
 ```
 
 ## Gemini API のクレジット
@@ -258,7 +258,7 @@ agy usage
 
 - `--print` / `-p` で非対話実行。`--output-format json|stream-json` で機械可読。
 - `acp` サブコマンドで Agent Client Protocol の stdio サーバになる。
-- ラッパー: `~/.config/opencode/scripts/agy-task.sh "..."`（既定 `--mode plan`、
+- ラッパー: `~/.config/opencode/scripts/agy-task.rs "..."`（既定 `--mode plan`、
   編集許可は `AGY_MODE=accept-edits`）
 - 判定ルーター（2026-12-06 追加）: `~/.local/bin/agy-judge`（実体: `~/.config/opencode/scripts/agy-judge.rs`）。
   `--profile`（`plan` / `design` → `gemini-4-neon-high`、`review` / `judge` → `claude-sonnet-5-5-high`、
@@ -450,7 +450,7 @@ CLI: `hf`（`huggingface_hub 2.2.0`）
   実行すると **402**（`APIs are only available for Pro members in good standing`）。
   API 利用には DeepAI Pro が必要で、無料枠は **DeepAI Code の GUI 内**だけ。
 - 画像生成用の補助スクリプトを追加:
-  `~/.config/opencode/scripts/deepai-image.sh "<prompt>" [output.jpg]`。
+  `~/.config/opencode/scripts/deepai-image.rs "<prompt>" [output.jpg]`。
   Pro 未有効時は 402 を検出してヒントを出し、画像を保存しない（fail-closed）。
 - 運用方針（2026-12-05 / 12-07 強化）: **無料枠のみ**。API は Pro 必須なので使わず、
   GUI の無料モデルを人が中継する「ミートプロンプトプロキシ」方式にする。
@@ -458,7 +458,7 @@ CLI: `hf`（`huggingface_hub 2.2.0`）
   `~/.local/share/deepai-relay/` にバッチ保存し（`--stdin` 対応・送信前秘密値ガードは `exit 3` 遮断）、
   既定（`--copy-mode trigger`）で安全な 1 行トリガー（ファイル編集・外部送信禁止付き）をクリップボードへコピー＋デスクトップ通知して GUI を開く。
   未回答確認・トリガー再生成は `next` / `trigger`、回答回収は `deepai-relay.py save <batch> <file|->` で行う（バックグラウンド自動巡回での無人実行はしない）。
-- `deepai-image.sh` は Pro 加入後の画像生成用で、無料運用では使わない。
+- `deepai-image.rs` は Pro 加入後の画像生成用で、無料運用では使わない。
   402 を検出したら画像を保存せず終了する。
 - opencode のチャットプロバイダには登録しない。
 
@@ -493,18 +493,18 @@ CLI: `hf`（`huggingface_hub 2.2.0`）
 ### 設定と確認
 
 ```bash
-~/.config/opencode/scripts/set-provider-keys.sh
-~/.config/opencode/scripts/check-providers.sh
+~/.config/opencode/scripts/set-provider-keys.rs
+~/.config/opencode/scripts/check-providers.rs
 ```
 
 キーは会話に貼らず、スクリプトのプロンプトへ入力する。
 
 **注意**: キーファイルに末尾の空白や改行が残ると、`Authorization` ヘッダーが壊れて
-401 や curl のエラー 43 になる。`check-providers.sh` はキーから空白を除去し、
+401 や curl のエラー 43 になる。`check-providers.rs` はキーから空白を除去し、
 ヘッダーを一時ファイル経由で渡す。手動で設定した場合は
 `tr -d '[:space:]'` で正規化する。
 
-`set-provider-keys.sh` は入力をエコーせず、以下へ書く。
+`set-provider-keys.rs` は入力をエコーせず、以下へ書く。
 
 | 対象 | 書き込み先 |
 | --- | --- |

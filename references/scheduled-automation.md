@@ -66,8 +66,8 @@ status: stable
 | --- | --- | --- |
 | `dsh-agent-pull.timer` | 10 分ごと | `~/.local/share/agent-pull/pull.sh` |
 | `dsh-x-ingest.timer` | 毎日 `19:10` | `~/.local/bin/x-ingest run` |
-| `dsh-update.timer` | 毎日 `03:00` | `~/.local/bin/dsh-update.sh` |
-| `dsh-plugin-update.timer` | 毎日 `03:30` | `~/.local/bin/dsh-plugin-update.sh` |
+| `dsh-update.timer` | 毎日 `03:00` | `~/.config/opencode/scripts/dsh-update.rs` |
+| `dsh-plugin-update.timer` | 毎日 `03:30` | `~/.config/opencode/scripts/dsh-plugin-update.rs` |
 | `dsh-backup-offsite.timer` | 毎日 `04:00` | `~/document/deepseek-harness/default-workspace/passkey-gateway/scripts/backup-offsite.sh` |
 | `dsh-backup-r2.timer` | 毎日 `04:40` | `~/.dsh/scripts/backup-r2.sh` |
 

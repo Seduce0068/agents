@@ -106,7 +106,7 @@ openai/mcpfs で MCP サーバーを読み取り専用 FS にマウントする�
 
 - マウント先: `~/.local/share/mcpfs/mnt`。名前空間は `firefox/` `playwright/` `exa/` `memory/`、
   統合ビューは `tools/` `resources/` `skills/` `search`。
-- 常駐: systemd user unit `mcpfs-mount.service`（`~/.config/opencode/scripts/mcpfs-mount.sh`）。
+- 常駐: systemd user unit `mcpfs-mount.service`（`~/.config/opencode/scripts/mcpfs-mount.rs`）。
   落ちたら 15 秒後に再起動。`ExecStartPre` / `ExecStopPost` で `fusermount3 -uz` により stale FUSE マウントを解除する。
   また起動前にリモート HTTP エンドポイント（`exa` / `memory`）の疎通を確認し、到達不能サーバーをスキップして他サーバーの巻き添え停止を防ぐ。
 - 発見: `ls ~/.local/share/mcpfs/mnt/tools`、`~/.local/share/mcpfs/mnt/search --tools '語'`

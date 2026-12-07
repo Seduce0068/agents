@@ -112,7 +112,7 @@ AIがやってみせるまで、書いていないことに気づけない。
 
 思考コスト（起動時固定トークン）を抑えつつ高知能モデルへ判断を委任するため、
 `~/.local/bin/agy-judge`（実体: `~/.config/opencode/scripts/agy-judge.rs`、
-従来の単発実行ラッパーは `~/.config/opencode/scripts/agy-task.sh`）で用途別にルーティングする。
+従来の単発実行ラッパーは `~/.config/opencode/scripts/agy-task.rs`）で用途別にルーティングする。
 
 | プロファイル | モデル | effort | 用途・出力 |
 | --- | --- | --- | --- |

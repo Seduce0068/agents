@@ -15,7 +15,7 @@
 | `harness/<name>/` | ハーネス固有の上書き（例: `opencode/agents.json`） | 生成器が読む |
 | `bin/agents-sync.rs` | サブエージェント定義の同期・検証 | 手動実行 |
 | `bin/mcp-sync.rs` | MCP 設定の同期・検証 | 手動実行 |
-| `bin/check.sh` | 全体のドリフト検査（読み取り専用） | 定期点検 |
+| `bin/check.rs` | 全体のドリフト検査（読み取り専用） | 定期点検 |
 | `generated/` | 生成物（各ハーネスに貼る断片） | 参照用 |
 | `hooks/hooks.json` | Codex 系フック設定（ハーネス固有・参考） | Codex |
 
@@ -77,7 +77,7 @@ DSH 側は `--emit-dsh` の出力を各プロファイルの `cordis.patch.yml` 
 ## 全体検査
 
 ```bash
-~/.agents/bin/check.sh          # 正本・スキル形式・エージェント同期・MCP同期・markdownlint
+~/.agents/bin/check.rs          # 正本・スキル形式・エージェント同期・MCP同期・markdownlint
 ```
 
 ## 新環境のセットアップ（ワンシェル）

@@ -122,8 +122,9 @@
 - 調査・下書きは Gemini / Antigravity、GPU は Colab、画像は DeepAI GUI へ逃がす。
   **委譲先を選ぶ時に** `references/free-capacity-routing.md` を読む。
 - **親コックピット自動委譲（`agy` 等）**: 独立した広域探索・下調べ・並列読み取り・レビューは、
-  指示を待たず `~/.local/bin/worker-dispatch`（通常は既定 `--profile auto`、DSH 経路や負荷分散時は
-  `--profile dsh-free`）へ自動委譲する。詳細は `references/agent-bridge.md` と `references/free-capacity-routing.md`。
+  指示を待たず `~/.local/bin/worker-dispatch`（既定 `--profile auto` で OpenCode 無料系と `dsh-free` の
+  `subq`/`iceman` へ自動 4 系統分散、DSH 固有権限強制時は `--profile dsh-free`、無効化は `--no-dsh-auto`）へ委譲する。
+  詳細は `references/agent-bridge.md` と `references/free-capacity-routing.md`。
 - **高度な判断は agy に投げ、人間の判断を挟まない。** DSH / DeepAI / opencode はワーカー。
   - 対象: 分類・選定・評価・設計・最適化・優先順位・採否など、判断の質が結果を左右するもの。
   - 手順: agy に判断させ、その結論をそのまま成果物へ反映する。ユーザーへ選択肢を並べて

@@ -41,12 +41,14 @@ tags:
 
 - 日常のオーケストレーションでは、**`agy` チャットを単一ユーザー管理下の高知能な親コックピット**として設計・統合・最終判断を担わせ、
   独立した広域探索・下調べ・単発実装は `~/.local/bin/worker-dispatch` 経由で隔離ワーカーへ委譲するパターンを優先する。
-- `worker-dispatch` は既定 `--profile auto` でプロンプト規模やレビュー/監査語・`--inline-only` に応じてルートを自動判定し、
-  最大 3 回まで無料ワーカー間でフォールバックする（送信前に秘密値パターンを検出すると `exit 3` で遮断）。
-- `worker-dispatch` は `opencode run --archived` 系プロファイル（`explore` / `fast` / `long` / `review`）を既定とし、
-  OpenCode Go の既知セッション欠落問題（[Discussion #5495](https://github.com/deepseek-ai/deepseek-harness/discussions/5495)）を回避するため、
-  高並列・反復探索には `opencode run` 側を優先して使う。DSH 固有のスキルや権限プロファイルが要る場合は、
-  無料枠を使う `--profile dsh-free`（`subq` → `iceman` → `nvidia`）を優先し、Go 枠の `--profile dsh` は必要な単発タスクに絞る。
+- `worker-dispatch` は既定 `--profile auto` でプロンプト規模やレビュー/監査語・`--inline-only` に応じてルートを
+  自動判定し、既定の探索ルートでは OpenCode 無料系（`explore` / `fast`）と `dsh-free`（`subq` / `iceman`）を
+  4 スロットラウンドロビンで負荷分散しつつ最大 3 回フォールバックする（秘密値検知時は `exit 3` で遮断）。
+- `worker-dispatch` は `opencode run --archived` 系を軸にしつつ、`--profile auto` の探索時は無料の `dsh-free`
+  （`subq` / `iceman`）も併用してプロバイダ負荷を逃がす。Go 枠を消費しない DSH 強制は `--profile dsh-free`
+  （`subq` → `iceman` → `nvidia`）を優先し、Go 枠の `--profile dsh` は必要な単発タスクに絞る。
+  OpenCode Go セッション欠落問題（[Discussion #5495](https://github.com/deepseek-ai/deepseek-harness/discussions/5495)）を
+  避けるため、高並列・反復探索で DSH を避けたい場合は `--no-dsh-auto` または `--profile explore` を使う。
 - 規約境界（[harness-tos-compliance.md](harness-tos-compliance.md)）を厳守し、`agy` を外部ループの **raw model proxy** として扱わない。
   OAuth トークン抽出・アカウントローテーション・`gemini.google.com` への非 HITL 自動アクセスは禁止し、未改変の公式 CLI インターフェースのみを使う。
 

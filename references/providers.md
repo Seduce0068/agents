@@ -121,9 +121,10 @@ status: draft
 
 - `~/.local/bin/worker-dispatch`（実体: `~/.config/opencode/scripts/worker-dispatch.rs`）は、
   `opencode` と `dsh` の単発ワーカータスクを統一実行する CLI ラッパー（2026-12-06 追加・12-07 強化）。
-- 既定の `--profile auto` では、プロンプト内容とフラグからルートを決定論的に選択し（`--inline-only` → `summarize`、
-  100KB 超 → `long`、先頭 2,000B 内のレビュー/監査語 → `review`、それ以外 → `explore`）、最大 3 段の自動フォールバックを行う。
-  `auto` / `explore` / `fast` / `long` / `review` のフォールバック先には `dsh`（Go 枠）と `logfare` を含めない。
+- 既定の `--profile auto` では、プロンプト内容とフラグからルートを選択する（`--inline-only` → `summarize`、
+  100KB 超 → `long`、先頭 2,000B 内のレビュー/監査語 → `review`、既定の `explore` は 4 スロットラウンドロビンで
+  `explore` / `dsh-free:subq` / `fast` / `dsh-free:iceman` へ自動負荷分散し、最大 3 段フォールバック）。
+  `auto` / `explore` / `fast` / `long` / `review` には Go 枠 `dsh`・`dsh-free:nvidia`・`logfare` を含めない。
 - 明示プロファイル:
   - `explore`: `opencode/deepseek-v4.1-flash-free`（`-> fast -> long`）
   - `fast`: `nvidia/z-ai/glm-5.3-flash`（`-> explore -> long`）
@@ -137,9 +138,12 @@ status: draft
   - `gemini-pro`: `gemini-4-hydrogen` → `gemini-4-neon` → `gemini-3.6-flash`（Gemini API 経由）
   - `colab-llm`: `colab-llm chat`（Colab GPU ローカル Ollama、`-> explore -> fast`、`--colab-model` 指定可）
 - 主なフラグ: `--cwd`、`--timeout`（既定 180 秒）、`--attempt-timeout`、`--max-attempts <1..=3>`、
-  `--fallback` / `--no-fallback`、`--allow-gemini-fallback`（または `WORKER_DISPATCH_GEMINI_FALLBACK=1` で `auto`/`explore`/`fast`/`long`/`review` の 3 次先を `gemini-api` へ変更）、
-  `--inline-only`、`--dsh-patch`、`--gemini-model`、`--colab-model`、`--no-archived`（既定で `opencode run --archived` を付与）、
-  `--max-lines`（既定 80 行超過時は `~/.local/share/worker-dispatch/logs/` へ退避）、`--stdin`、`--dry-run`、`-v`/`--verbose`。
+  `--fallback` / `--no-fallback`、`--dsh-auto` / `--no-dsh-auto`（`WORKER_DISPATCH_AUTO_DSH=0` で
+  `auto` 探索の `dsh-free` 負荷分散を無効化可、`WORKER_DISPATCH_STATE_DIR` でカウンタ保存先変更可）、
+  `--allow-gemini-fallback`（または `WORKER_DISPATCH_GEMINI_FALLBACK=1` で 3 次先を `gemini-api` へ変更）、
+  `--inline-only`、`--dsh-patch`、`--gemini-model`、`--colab-model`、`--no-archived`
+  （既定で `opencode run --archived` を付与）、`--max-lines`（既定 80 行超過時は
+  `~/.local/share/worker-dispatch/logs/` へ退避）、`--stdin`、`--dry-run`、`-v`/`--verbose`。
 - 実行時はプロンプトを `stdin` 経由で子プロセスへ渡し、送信前に秘密値パターン（PEM / `sk-*` / `AIza*` / `gh*` / `AKIA*` / `xox*` / `nvapi-*` / 主要キー環境変数代入）を検知した場合は `exit 3` で遮断する。
 
 ### 検証

@@ -22,7 +22,7 @@
     "airunway-aks-setup": {
       "installedAt": "2026-12-01T13:48:38.860Z",
       "skillFolderHash": "f1188c99d276aada84992b4e60387f2ad5814dd8",
-      "skillPath": ".github/plugins/azure-skills/skills/airunway-aks-setup/SKILL.md",
+      "skillPath": "skills/airunway-aks-setup/SKILL.md",
       "source": "microsoft/azure-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/microsoft/azure-skills.git",
@@ -31,200 +31,11 @@
     "appinsights-instrumentation": {
       "installedAt": "2026-12-01T13:48:39.086Z",
       "skillFolderHash": "2bb1307f9a0f22a26c6efbd8c795caf353be9d72",
-      "skillPath": ".github/plugins/azure-skills/skills/appinsights-instrumentation/SKILL.md",
+      "skillPath": "skills/appinsights-instrumentation/SKILL.md",
       "source": "microsoft/azure-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/microsoft/azure-skills.git",
       "updatedAt": "2026-12-01T13:48:39.086Z"
-    },
-    "azure-ai": {
-      "installedAt": "2026-11-23T15:53:26.640Z",
-      "skillFolderHash": "236e04dad43fc4cdfec57be00f611d07682ffe70",
-      "skillPath": ".github/plugins/azure-skills/skills/azure-ai/SKILL.md",
-      "source": "microsoft/azure-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/microsoft/azure-skills.git",
-      "updatedAt": "2026-12-01T13:48:39.290Z"
-    },
-    "azure-aigateway": {
-      "installedAt": "2026-11-23T15:53:27.242Z",
-      "skillFolderHash": "8529348e07a31f48a46f0345a34fcaae9b27e7d0",
-      "skillPath": ".github/plugins/azure-skills/skills/azure-aigateway/SKILL.md",
-      "source": "microsoft/azure-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/microsoft/azure-skills.git",
-      "updatedAt": "2026-12-01T13:48:39.399Z"
-    },
-    "azure-app-onboard": {
-      "installedAt": "2026-11-23T15:53:27.838Z",
-      "skillFolderHash": "542df5e34db46f05ec9a75c1f7e3c1c01fecf50c",
-      "skillPath": ".github/plugins/azure-skills/skills/azure-app-onboard/SKILL.md",
-      "source": "microsoft/azure-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/microsoft/azure-skills.git",
-      "updatedAt": "2026-12-01T13:48:39.503Z"
-    },
-    "azure-app-onboard-prereq": {
-      "installedAt": "2026-11-23T15:53:28.431Z",
-      "skillFolderHash": "202f052c0def392749a47f0dba02247d01d47b6e",
-      "skillPath": ".github/plugins/azure-skills/skills/azure-app-onboard-prereq/SKILL.md",
-      "source": "microsoft/azure-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/microsoft/azure-skills.git",
-      "updatedAt": "2026-12-01T13:48:39.787Z"
-    },
-    "azure-cloud-migrate": {
-      "installedAt": "2026-11-23T15:53:29.130Z",
-      "skillFolderHash": "376d66c200eebe003aaca28b54bb3372f43058c4",
-      "skillPath": ".github/plugins/azure-skills/skills/azure-cloud-migrate/SKILL.md",
-      "source": "microsoft/azure-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/microsoft/azure-skills.git",
-      "updatedAt": "2026-12-01T13:48:39.998Z"
-    },
-    "azure-compliance": {
-      "installedAt": "2026-11-23T15:53:29.633Z",
-      "skillFolderHash": "83ec452ff0bb131e41363be040ad22251d7bcb5a",
-      "skillPath": ".github/plugins/azure-skills/skills/azure-compliance/SKILL.md",
-      "source": "microsoft/azure-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/microsoft/azure-skills.git",
-      "updatedAt": "2026-12-01T13:48:40.169Z"
-    },
-    "azure-compute": {
-      "installedAt": "2026-11-23T15:53:29.919Z",
-      "skillFolderHash": "eac48d13e7b19366050bd7a176c7b5189ad34cdb",
-      "skillPath": ".github/plugins/azure-skills/skills/azure-compute/SKILL.md",
-      "source": "microsoft/azure-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/microsoft/azure-skills.git",
-      "updatedAt": "2026-12-01T13:48:40.271Z"
-    },
-    "azure-deploy": {
-      "installedAt": "2026-11-23T15:53:30.112Z",
-      "skillFolderHash": "782b021717e199423ed37720a6ba5436b2951aa7",
-      "skillPath": ".github/plugins/azure-skills/skills/azure-deploy/SKILL.md",
-      "source": "microsoft/azure-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/microsoft/azure-skills.git",
-      "updatedAt": "2026-12-01T13:48:40.356Z"
-    },
-    "azure-diagnostics": {
-      "installedAt": "2026-11-23T15:53:30.559Z",
-      "skillFolderHash": "8125278b1d1e010f686c157307ee86502fd92474",
-      "skillPath": ".github/plugins/azure-skills/skills/azure-diagnostics/SKILL.md",
-      "source": "microsoft/azure-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/microsoft/azure-skills.git",
-      "updatedAt": "2026-12-01T13:48:40.489Z"
-    },
-    "azure-enterprise-infra-planner": {
-      "installedAt": "2026-11-23T15:53:31.480Z",
-      "skillFolderHash": "6a82cbd081dc48dd74d5f726e2c032f8092fa3e4",
-      "skillPath": ".github/plugins/azure-skills/skills/azure-enterprise-infra-planner/SKILL.md",
-      "source": "microsoft/azure-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/microsoft/azure-skills.git",
-      "updatedAt": "2026-12-01T13:48:40.699Z"
-    },
-    "azure-kubernetes": {
-      "installedAt": "2026-11-23T15:53:31.710Z",
-      "skillFolderHash": "587eba8258d3f18087c0b9683e3bf3a98e2d4286",
-      "skillPath": ".github/plugins/azure-skills/skills/azure-kubernetes/SKILL.md",
-      "source": "microsoft/azure-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/microsoft/azure-skills.git",
-      "updatedAt": "2026-12-01T13:48:40.803Z"
-    },
-    "azure-kusto": {
-      "installedAt": "2026-11-23T15:53:32.011Z",
-      "skillFolderHash": "8a2191fbf1dd17fc72fc3cc0429977215e2b55fb",
-      "skillPath": ".github/plugins/azure-skills/skills/azure-kusto/SKILL.md",
-      "source": "microsoft/azure-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/microsoft/azure-skills.git",
-      "updatedAt": "2026-12-01T13:48:40.935Z"
-    },
-    "azure-messaging": {
-      "installedAt": "2026-11-23T15:53:32.231Z",
-      "skillFolderHash": "ea4f43fba357f1cdffec81e0db9415da05dea16a",
-      "skillPath": ".github/plugins/azure-skills/skills/azure-messaging/SKILL.md",
-      "source": "microsoft/azure-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/microsoft/azure-skills.git",
-      "updatedAt": "2026-12-01T13:48:40.996Z"
-    },
-    "azure-prepare": {
-      "installedAt": "2026-11-23T15:53:32.454Z",
-      "skillFolderHash": "2f48d18245c823b3348b9b727af771bcab453812",
-      "skillPath": ".github/plugins/azure-skills/skills/azure-prepare/SKILL.md",
-      "source": "microsoft/azure-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/microsoft/azure-skills.git",
-      "updatedAt": "2026-12-01T13:48:41.107Z"
-    },
-    "azure-quotas": {
-      "installedAt": "2026-11-23T15:53:33.115Z",
-      "skillFolderHash": "9abe51b3cbdf48bcb9783700021c78063c0b020b",
-      "skillPath": ".github/plugins/azure-skills/skills/azure-quotas/SKILL.md",
-      "source": "microsoft/azure-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/microsoft/azure-skills.git",
-      "updatedAt": "2026-12-01T13:48:41.182Z"
-    },
-    "azure-reliability": {
-      "installedAt": "2026-11-23T15:53:35.989Z",
-      "skillFolderHash": "9330ac7bb6e8dbe5748219ac467ed066d8baa476",
-      "skillPath": ".github/plugins/azure-skills/skills/azure-reliability/SKILL.md",
-      "source": "microsoft/azure-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/microsoft/azure-skills.git",
-      "updatedAt": "2026-12-01T13:48:41.254Z"
-    },
-    "azure-resource-lookup": {
-      "installedAt": "2026-11-23T15:53:36.330Z",
-      "skillFolderHash": "ba9b018e96ff88bd68d6bfd120eac1f281e4248e",
-      "skillPath": ".github/plugins/azure-skills/skills/azure-resource-lookup/SKILL.md",
-      "source": "microsoft/azure-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/microsoft/azure-skills.git",
-      "updatedAt": "2026-12-01T13:48:41.312Z"
-    },
-    "azure-resource-visualizer": {
-      "installedAt": "2026-11-23T15:53:36.613Z",
-      "skillFolderHash": "766da0d5907e804ef1bb1245e306e3f99b598f92",
-      "skillPath": ".github/plugins/azure-skills/skills/azure-resource-visualizer/SKILL.md",
-      "source": "microsoft/azure-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/microsoft/azure-skills.git",
-      "updatedAt": "2026-12-01T13:48:41.371Z"
-    },
-    "azure-storage": {
-      "installedAt": "2026-11-23T15:53:38.832Z",
-      "skillFolderHash": "4c077fa32d77e27b1c1b105d532af6945bb7604f",
-      "skillPath": ".github/plugins/azure-skills/skills/azure-storage/SKILL.md",
-      "source": "microsoft/azure-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/microsoft/azure-skills.git",
-      "updatedAt": "2026-12-01T13:48:41.439Z"
-    },
-    "azure-upgrade": {
-      "installedAt": "2026-11-23T15:53:39.193Z",
-      "skillFolderHash": "a6d9570e0e6d239a624592fd6eb667e20bb7e02d",
-      "skillPath": ".github/plugins/azure-skills/skills/azure-upgrade/SKILL.md",
-      "source": "microsoft/azure-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/microsoft/azure-skills.git",
-      "updatedAt": "2026-12-01T13:48:41.523Z"
-    },
-    "azure-validate": {
-      "installedAt": "2026-11-23T15:53:39.691Z",
-      "skillFolderHash": "1d5f9d7413a5e38ece4fa37da60e196ae0bce69d",
-      "skillPath": ".github/plugins/azure-skills/skills/azure-validate/SKILL.md",
-      "source": "microsoft/azure-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/microsoft/azure-skills.git",
-      "updatedAt": "2026-12-01T13:48:41.586Z"
     },
     "build-with-exa": {
       "commit": "53c2b03941c619606d9d4c2d619bce5c3d15a380",
@@ -239,7 +50,7 @@
     "discover-azure-skills": {
       "installedAt": "2026-12-01T13:48:41.647Z",
       "skillFolderHash": "544369f4e39325131d74fff56709b16958d32756",
-      "skillPath": ".github/plugins/azure-skills/skills/discover-azure-skills/SKILL.md",
+      "skillPath": "skills/discover-azure-skills/SKILL.md",
       "source": "microsoft/azure-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/microsoft/azure-skills.git",
@@ -248,7 +59,7 @@
     "entra-agent-id": {
       "installedAt": "2026-12-01T13:48:41.729Z",
       "skillFolderHash": "2757439372801955542e909dc218f74914811203",
-      "skillPath": ".github/plugins/azure-skills/skills/entra-agent-id/SKILL.md",
+      "skillPath": "skills/entra-agent-id/SKILL.md",
       "source": "microsoft/azure-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/microsoft/azure-skills.git",
@@ -257,7 +68,7 @@
     "entra-app-registration": {
       "installedAt": "2026-12-01T13:48:41.839Z",
       "skillFolderHash": "051071c18ecb38347076f857819987e3ec37685e",
-      "skillPath": ".github/plugins/azure-skills/skills/entra-app-registration/SKILL.md",
+      "skillPath": "skills/entra-app-registration/SKILL.md",
       "source": "microsoft/azure-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/microsoft/azure-skills.git",
@@ -276,7 +87,7 @@
     "microsoft-foundry": {
       "installedAt": "2026-11-23T15:53:43.206Z",
       "skillFolderHash": "52a30bf4312752fc39bd64677d3b51287f7552dc",
-      "skillPath": ".github/plugins/azure-skills/skills/microsoft-foundry/SKILL.md",
+      "skillPath": "skills/microsoft-foundry/SKILL.md",
       "source": "microsoft/azure-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/microsoft/azure-skills.git",
@@ -294,7 +105,7 @@
     "python-appservice-deploy": {
       "installedAt": "2026-12-01T13:48:41.987Z",
       "skillFolderHash": "d61bfe18822238c761fd574c14bd10df0eb8a7b5",
-      "skillPath": ".github/plugins/azure-skills/skills/python-appservice-deploy/SKILL.md",
+      "skillPath": "skills/python-appservice-deploy/SKILL.md",
       "source": "microsoft/azure-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/microsoft/azure-skills.git",
@@ -306,7 +117,7 @@
       "installedAt": "2026-11-20T14:19:04.001Z",
       "pluginName": "mattpocock-skills",
       "skillFolderHash": "667dbdd00c09d0e2189e082986e6a4d61a67c2a6",
-      "skillPath": "skills/engineering/tdd/SKILL.md",
+      "skillPath": "skills/tdd/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
@@ -316,7 +127,7 @@
       "source": "tavily-ai/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/tavily-ai/skills.git",
-      "skillPath": "skills/core/tavily-search/SKILL.md",
+      "skillPath": "skills/tavily-search/SKILL.md",
       "skillFolderHash": "e149aea1333b2a9a3e89770b921bce5e02206116",
       "installedAt": "2026-12-06T04:44:58.376Z",
       "updatedAt": "2026-12-06T04:44:58.376Z"
@@ -325,7 +136,7 @@
       "source": "tavily-ai/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/tavily-ai/skills.git",
-      "skillPath": "skills/developers/tavily-sdk/SKILL.md",
+      "skillPath": "skills/tavily-sdk/SKILL.md",
       "skillFolderHash": "5a05ee77ef821f159fcd8567e98f066e251af5f8",
       "installedAt": "2026-12-06T04:44:58.377Z",
       "updatedAt": "2026-12-06T04:44:58.377Z"
@@ -334,7 +145,7 @@
       "source": "tavily-ai/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/tavily-ai/skills.git",
-      "skillPath": "skills/tasks/tavily-entity/SKILL.md",
+      "skillPath": "skills/tavily-entity/SKILL.md",
       "skillFolderHash": "c33a7d320c8cb5e7ef8040f427bb8bc670446f20",
       "installedAt": "2026-12-06T04:44:58.378Z",
       "updatedAt": "2026-12-06T04:44:58.378Z"
@@ -343,7 +154,7 @@
       "source": "tavily-ai/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/tavily-ai/skills.git",
-      "skillPath": "skills/tasks/tavily-list/SKILL.md",
+      "skillPath": "skills/tavily-list/SKILL.md",
       "skillFolderHash": "27f698e073ba5c91441bef890f68c1a44f04bad2",
       "installedAt": "2026-12-06T04:44:58.378Z",
       "updatedAt": "2026-12-06T04:44:58.378Z"
@@ -352,7 +163,7 @@
       "source": "tavily-ai/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/tavily-ai/skills.git",
-      "skillPath": "skills/tasks/tavily-monitor/SKILL.md",
+      "skillPath": "skills/tavily-monitor/SKILL.md",
       "skillFolderHash": "3f34fe263204bc045f6638694464247baf53a43e",
       "installedAt": "2026-12-06T04:44:58.378Z",
       "updatedAt": "2026-12-06T04:44:58.378Z"
@@ -361,7 +172,7 @@
       "source": "tavily-ai/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/tavily-ai/skills.git",
-      "skillPath": "skills/tasks/tavily-research/SKILL.md",
+      "skillPath": "skills/tavily-research/SKILL.md",
       "skillFolderHash": "53b72b1c2255a82538e355d912ad4c42c2622e36",
       "installedAt": "2026-12-06T04:44:58.379Z",
       "updatedAt": "2026-12-06T04:44:58.379Z"

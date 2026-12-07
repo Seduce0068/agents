@@ -7,7 +7,7 @@
 ## 構成
 
 | パス | 内容 | 読み手 |
-|---|---|---|
+| --- | --- | --- |
 | `AGENTS.md` | 全ハーネス共通の指示（言語・安全・環境・検証・ブリッジ・文書形式・Rust・MCP原則） | DSH: 自動 / opencode: `instructions` 設定 |
 | `skills/<name>/SKILL.md` | Agent Skills 標準のスキル | DSH / opencode: 自動 |
 | `agents/<name>.md` | サブエージェント定義（中立形式: `name` / `description` / `access` + 本文） | 生成器経由で各ハーネスへ |

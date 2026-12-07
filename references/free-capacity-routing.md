@@ -44,7 +44,7 @@ Claude の役割と GPT の採否は未定。
   `auto` 探索や通常フォールバック先には入らない。
 - Go 枠を消費せずに DSH headless だけを強制するときは `worker-dispatch --profile dsh-free`
   （`subq` → `iceman` → `nvidia` の順で自動フォールバック）または
-  `DSH_PATCH=subq|iceman|nvidia dsh-task.sh` を使う。
+  `DSH_PATCH=subq|iceman|nvidia dsh-task.rs` を使う。
 - Go 枠消費モデルを使う場合の使い分け: 短〜中期の探索・コード読解・文書処理・平日日中
   （JST 10–13 / 15–19 時）は低単価かつピーク倍率なしの `opencode-go/hy4-flash`（`DSH_PATCH=hy4`）、
   本格的なコード実装や 10 ターン超の長尺エージェント作業は `opencode-go/deepseek-v4.1-flash` を使う。
@@ -67,7 +67,7 @@ Claude の役割と GPT の採否は未定。
 - Logfare auto は read を呼ばず、内容を捏造した。本文渡し専用にする。
 - AMD は `DeepSeek-V4.1-Flash` が capacity で retry になることがあった。
 - `agy -p` は 1 回で約 22k トークン入力を使う。短文の連発に使わない。
-- DSH headless は `~/.config/opencode/scripts/dsh-task.sh` で呼ぶ。
+- DSH headless は `~/.config/opencode/scripts/dsh-task.rs` で呼ぶ。
   `DSH_PROFILE` / `DSH_JSON` / `DSH_TIMEOUT` を取る。headless の agent preset は
   未活性なので、レビューは opencode の無料ワーカーへ。
 - DSH の `trial` は 2026-12-05 時点で 120 秒応答なし。`agentrouter` は

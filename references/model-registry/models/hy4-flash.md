@@ -62,7 +62,7 @@ status: candidate
 
 - **opencode**: `opencode-go/hy4-flash` として選択可。
 - **DSH headless**: `~/.dsh/cordis.patch.yml` 登録および `~/.dsh/patches/model-hy4.yml` 作成済み。
-  `DSH_PATCH=hy4`（`dsh-task.sh`）および `worker-dispatch --profile dsh --dsh-patch hy4` で疎通確認済み。
+  `DSH_PATCH=hy4`（`dsh-task.rs`）および `worker-dispatch --profile dsh --dsh-patch hy4` で疎通確認済み。
 - **DSH web**: `~/.dsh/cordis.patch.yml` に定義済み。次回 `dsh web` 再起動後に GUI から `allowedModels` へ追加すると選択可能になる。
 
 ## 調査 TODO

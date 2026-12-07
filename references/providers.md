@@ -132,8 +132,8 @@ status: draft
   - `review`: `nvidia/moonshotai/kimi-k3.1-pro`（`-> fast -> explore`）
   - `summarize`: 本文直渡し要約専用（`explore -> fast -> logfare`）
   - `logfare`: `logfare/auto`（`-> explore -> fast`）
-  - `dsh`: `~/.config/opencode/scripts/dsh-task.sh`（既定は自動フォールバック無効、`--dsh-patch` 併用可）
-  - `dsh-free`: `dsh-task.sh` の無料パッチ 3 段（`subq` → `iceman` → `nvidia`）
+  - `dsh`: `~/.config/opencode/scripts/dsh-task.rs`（既定は自動フォールバック無効、`--dsh-patch` 併用可）
+  - `dsh-free`: `dsh-task.rs` の無料パッチ 3 段（`subq` → `iceman` → `nvidia`）
   - `gemini-api`: `gemini-proxy.py run --route api`（Tier 1 GCP クレジット枠、`-> explore -> fast`、`--gemini-model` 指定可）
   - `gemini-pro`: `gemini-4-hydrogen` → `gemini-4-neon` → `gemini-3.6-flash`（Gemini API 経由）
   - `colab-llm`: `colab-llm chat`（Colab GPU ローカル Ollama、`-> explore -> fast`、`--colab-model` 指定可）
@@ -194,14 +194,14 @@ dsh --profile headless --session-id <id> "continue"
 dsh --profile headless --permission-mode workspace-write "fix the failing test"
 
 # ラッパー
-~/.config/opencode/scripts/dsh-task.sh "run the tests"
+~/.config/opencode/scripts/dsh-task.rs "run the tests"
 ```
 
 opencode のスラッシュコマンド `/dsh <指示>` からも呼べる。
 
 ### 委譲先としての DSH
 
-- `dsh-task.sh` は `DSH_PROFILE`（既定 `headless`）、
+- `dsh-task.rs` は `DSH_PROFILE`（既定 `headless`）、
   `DSH_PATCH`（パスまたは `subq` / `iceman` / `nvidia` / `hy4` / `amd` / `logfare` 等のショートネーム）、
   `DSH_JSON=1`、`DSH_TIMEOUT`（既定 300 秒）、`DSH_CWD`、`DSH_SESSION_ID`、`DSH_PERMISSION_MODE`、
   `DSH_APPROVAL_POLICY`（`ask` / `never`）、`DSH_DRY_RUN=1` を取る。プロンプトは `dsh ... -` へ stdin で渡す。

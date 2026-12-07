@@ -221,6 +221,8 @@ fn render_dsh_presets(agents: &[Agent]) -> String {
         out.push_str(&format!("              edit: {edit}\n"));
         out.push_str("          - id: tool-fs-search\n");
         out.push_str("            name: '@deepseek-ai/dsh-tool-fs-search'\n");
+        out.push_str("            config:\n");
+        out.push_str("              sampleOverCapGlobResults: true\n");
         out.push_str("          - id: skill-filesystem\n");
         out.push_str("            name: '@deepseek-ai/dsh-skill-filesystem'\n");
         out.push_str("          - id: tool-skill\n");
@@ -312,7 +314,9 @@ fn main() -> ExitCode {
         for h in &homes {
             let path = h.join("cordis.patch.yml");
             match fs::read_to_string(&path) {
-                Ok(existing) if existing == expected => {
+                // 実ファイルは生成ブロックの後ろに手動管理の追記を持つため、
+                // 完全一致ではなく「生成ブロックが先頭に一致するか」を検査する。
+                Ok(existing) if existing.starts_with(&expected) => {
                     println!("OK   {}", path.display());
                 }
                 Ok(_) => {

@@ -144,7 +144,9 @@ status: draft
   `--inline-only`、`--dsh-patch`、`--gemini-model`、`--colab-model`、`--no-archived`
   （既定で `opencode run --archived` を付与）、`--max-lines`（既定 80 行超過時は
   `~/.local/share/worker-dispatch/logs/` へ退避）、`--stdin`、`--dry-run`、`-v`/`--verbose`。
-- 実行時はプロンプトを `stdin` 経由で子プロセスへ渡し、送信前に秘密値パターン（PEM / `sk-*` / `AIza*` / `gh*` / `AKIA*` / `xox*` / `nvapi-*` / 主要キー環境変数代入）を検知した場合は `exit 3` で遮断する。
+- 実行時はプロンプトを `stdin` 経由で子プロセスへ渡し、送信前に秘密値パターン
+  （PEM / `sk-*` / `AIza*` / `gh*` / `AKIA*` / `xox*` / `nvapi-*` / 主要キー環境変数代入）を
+  検知した場合は `exit 3` で遮断する。
 
 ### 検証
 
@@ -169,7 +171,8 @@ opencode run -m google/gemini-2.5-flash-lite "Reply with exactly: GEMINI_OK"
 - 2026-12-07: Google AI Pro 特典による GCP クレジット（約 1,500 クレジット、Tier 1）前提で運用可能。
   `~/.config/opencode/scripts/gemini-proxy.py`（`~/.local/bin/gemini-proxy`）は
   `secrets/gemini.key` を環境変数より優先（シェル上の無効な 39 文字 `GEMINI_API_KEY` 回避）、既定モデル順を
-  `gemini-2.5-flash-lite` → `gemini-3.6-flash` → `gemini-4-hydrogen` → `gemini-3.8-flash` に更新し、`--stdin` に対応した（`GEMINI_API_OK` 1.57s 実測）。
+  `gemini-2.5-flash-lite` → `gemini-3.6-flash` → `gemini-4-hydrogen` → `gemini-3.8-flash` に更新し、
+  `--stdin` に対応した（`GEMINI_API_OK` 1.57s 実測）。
   `worker-dispatch --profile gemini-api` / `gemini-pro` / `--allow-gemini-fallback` から自動分散へ組み込み済み。
 
 ## DSH（DeepSeek Harness）
@@ -198,7 +201,8 @@ opencode のスラッシュコマンド `/dsh <指示>` からも呼べる。
 
 ### 委譲先としての DSH
 
-- `dsh-task.sh` は `DSH_PROFILE`（既定 `headless`）、`DSH_PATCH`（パスまたは `subq` / `iceman` / `nvidia` / `hy4` / `amd` / `logfare` 等のショートネーム）、
+- `dsh-task.sh` は `DSH_PROFILE`（既定 `headless`）、
+  `DSH_PATCH`（パスまたは `subq` / `iceman` / `nvidia` / `hy4` / `amd` / `logfare` 等のショートネーム）、
   `DSH_JSON=1`、`DSH_TIMEOUT`（既定 300 秒）、`DSH_CWD`、`DSH_SESSION_ID`、`DSH_PERMISSION_MODE`、
   `DSH_APPROVAL_POLICY`（`ask` / `never`）、`DSH_DRY_RUN=1` を取る。プロンプトは `dsh ... -` へ stdin で渡す。
 - 認証キーはファイル全体 `source` をせず、`RADEON_API_KEY` / `LOGFARE_API_KEY` / `NVIDIA_API_KEY` / `ZAI_API_KEY` /
@@ -333,7 +337,9 @@ colab stop -s gpu
   ローカル専用エンドポイント `http://127.0.0.1:11435/v1`（OpenAI 互換・外部非公開）として接続する。
 - トランスポート（`--transport auto|ssh|exec`、既定 `auto`）:
   - `ssh`: `~/.ssh/colab_llm_ed25519` と公式 `colab --auth=adc ssh --proxy-mode` による OpenSSH ローカルポートフォワード（`127.0.0.1:11435`）。
-    ADC に `colaboratory` スコープが無い等（`HTTP 403`）の場合は、上の `gcloud auth application-default login --scopes=...colaboratory` で再認証するか `exec` を使用する。
+    ADC に `colaboratory` スコープが無い等（`HTTP 403`）の場合は、
+    上の `gcloud auth application-default login --scopes=...colaboratory` で再認証するか
+    `exec` を使用する。
   - `exec`（`auto` での自動フォールバック先）: 公式 `colab --auth=adc exec` 経由でリクエストを中継するローカル専用 HTTP/1.1 ブリッジ（`_bridge`、ngrok 等の外部トンネル不使用）。
 - アイドル自動停止（`--idle-stop-min 30`、最終利用から経過で自動 `colab stop`）と送信前秘密値ガード（`exit 3`）を備える。
 - 2026-12-07 実測（T4 15,360 MiB / `qwen2.5-coder:7b` / `exec` ブリッジ）: `start` 時に VRAM ウォームアップ（HTTP 200）、

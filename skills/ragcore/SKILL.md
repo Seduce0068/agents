@@ -36,8 +36,12 @@ export RAG_ALLOW_REMOTE_ENDPOINTS=1
 export RAG_ALLOWED_ENDPOINT_HOSTS=opencode.ai
 ```
 
-- Go エンドポイントで実測できたモデル: `gemini-embedding-2`（3072）、`qwen3-embedding-8b`（4096、約 4.2s/呼び出し）、`text-embedding-3-small`（1536）。`bge-m3` は OpenCode Go の対象外。
-- NVIDIA NIM を使う場合も同じ cloud 設定で可（`RAG_CLOUD_BASE_URL=https://integrate.api.nvidia.com/v1`、`RAG_CLOUD_EMBED_MODEL=nvidia/nemotron-3.5-embed-1b`、`RAG_CLOUD_INPUT_TYPE_QUERY=query` / `RAG_CLOUD_INPUT_TYPE_PASSAGE=passage` が必須）。
+- Go エンドポイントで実測できたモデル: `gemini-embedding-2`（3072）、
+  `qwen3-embedding-8b`（4096、約 4.2s/呼び出し）、`text-embedding-3-small`（1536）。
+  `bge-m3` は OpenCode Go の対象外。
+- NVIDIA NIM を使う場合も同じ cloud 設定で可（`RAG_CLOUD_BASE_URL=https://integrate.api.nvidia.com/v1`、
+  `RAG_CLOUD_EMBED_MODEL=nvidia/nemotron-3.5-embed-1b`、`RAG_CLOUD_INPUT_TYPE_QUERY=query` /
+  `RAG_CLOUD_INPUT_TYPE_PASSAGE=passage` が必須）。
 - チャット回答（`answer_error`）は別途 `LLAMA_CHAT_URL` が必要。検索・投入は埋め込みだけで動く。
 
 ## 注意

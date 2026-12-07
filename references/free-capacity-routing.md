@@ -38,6 +38,7 @@ Claude の役割と GPT の採否は未定。
 - `~/.local/bin/worker-dispatch`（既定 `--profile auto`）はこの順番と最大 3 回フォールバックを自動実行する（`--inline-only` 指定で `summarize` ルート、100KB 超で `long`、先頭 2,000B のレビュー/監査語で `review`、既定は `explore`）。
 - `logfare/auto` は `--inline-only` / `--profile summarize` / `--profile logfare` 指定時のみ選択され、`auto` の通常フォールバック先には入らない。
 - Go 枠を消費せずに DSH headless を呼ぶときは `worker-dispatch --profile dsh-free`（`subq` → `iceman` → `nvidia` の順で自動フォールバック）または `DSH_PATCH=subq|iceman|nvidia dsh-task.sh` を使う。
+- Go 枠消費モデルを使う場合の使い分け: 短〜中期の探索・コード読解・文書処理・平日日中（JST 10–13 / 15–19 時）は低単価かつピーク倍率なしの `opencode-go/hy4-flash`（`DSH_PATCH=hy4`）、本格的なコード実装や 10 ターン超の長尺エージェント作業は `opencode-go/deepseek-v4.1-flash` を使う。
 
 ## 窓口の逃がし先
 

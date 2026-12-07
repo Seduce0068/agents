@@ -185,7 +185,7 @@ opencode のスラッシュコマンド `/dsh <指示>` からも呼べる。
 
 ### 委譲先としての DSH
 
-- `dsh-task.sh` は `DSH_PROFILE`（既定 `headless`）、`DSH_PATCH`（パスまたは `subq` / `iceman` / `nvidia` / `amd` / `logfare` 等のショートネーム）、
+- `dsh-task.sh` は `DSH_PROFILE`（既定 `headless`）、`DSH_PATCH`（パスまたは `subq` / `iceman` / `nvidia` / `hy4` / `amd` / `logfare` 等のショートネーム）、
   `DSH_JSON=1`、`DSH_TIMEOUT`（既定 300 秒）、`DSH_CWD`、`DSH_SESSION_ID`、`DSH_PERMISSION_MODE`、
   `DSH_APPROVAL_POLICY`（`ask` / `never`）、`DSH_DRY_RUN=1` を取る。プロンプトは `dsh ... -` へ stdin で渡す。
 - 認証キーはファイル全体 `source` をせず、`RADEON_API_KEY` / `LOGFARE_API_KEY` / `NVIDIA_API_KEY` / `ZAI_API_KEY` /
@@ -200,9 +200,10 @@ opencode のスラッシュコマンド `/dsh <指示>` からも呼べる。
   未活性。レビューは opencode 側の `nvidia-reviewer` などに任せる。
 - 使い分け: DSH のセッション・スキル・権限・監査ログが要るときだけ DSH（無料モデルで足りる場合は `--profile dsh-free`）。
   量産の要約・探索は `worker-dispatch`（`opencode run` 系無料ワーカー）へ逃がす。
-- **AMD / Logfare / 無料モデルパッチは登録済み**。`~/.dsh/.credentials.yaml` の `refs` に
+- **AMD / Logfare / 無料モデル / Go 省コストパッチは登録済み**。`~/.dsh/.credentials.yaml` の `refs` に
   `RADEON_API_KEY` / `LOGFARE_API_KEY` を保存し、headless 用パッチとして `~/.dsh/patches/` に
-  `model-amd.yml`、`model-logfare.yml`、`model-subq-free.yml`、`model-iceman-free.yml`、`model-nvidia.yml` を配置済み。
+  `model-amd.yml`、`model-logfare.yml`、`model-subq-free.yml`、`model-iceman-free.yml`、`model-nvidia.yml`、`model-hy4.yml`
+  （`opencode-go/hy4-flash`、Go 枠・低単価・ピーク倍率なし・DSH headless 疎通 14.33s）を配置済み。
   （`model-amd.yml` / `model-logfare.yml` は `isolate.credentials: default` に切り替え、その他は `cordis.patch.yml` の `merged` 資格情報を維持）。
 - 実測: AMD は 19〜90 秒（capacity 変動）、Logfare は 2 分 12 秒。
   Logfare はツールを呼ばずに内容を捏造することがあるので、本文渡しの要約だけ。

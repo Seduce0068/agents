@@ -93,6 +93,9 @@
 
 - `description`（`Use when ...` 維持）を見て自動選択し `skill` ツールで適用（再読込しない、
   プロジェクト・ユーザー指示優先、決定論的検証の代替不可）。外部送信・課金・破壊的操作は事前確認。
+- 説明文に合致する場合はユーザーの明示指示を待たずに自動選択する（例: `ragcore`（根拠検索）、
+  `gemini-decision`（閉じた分類・採点）、`policy-guard`（高リスク操作の事前検査）、
+  `cloudflare-audit`、`pc-cli`）。決定論的に回せるものは timer 側で自動実行する。
 - 追加・変更・削除はユーザー承認を得る（正本 `~/.agents/skills`）。
 - 複数スキル依頼時は `swarm-unlimited`（DSH）または `swarm-opencode`（opencode）でゴールを立て適用
   （`swarm-limited` は明示指示時のみ）。R6 完了後は「続き」を待たず次タスクへ進む。

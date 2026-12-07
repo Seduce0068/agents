@@ -120,12 +120,23 @@ status: draft
 ### ワーカーディスパッチ（worker-dispatch）
 
 - `~/.local/bin/worker-dispatch`（実体: `~/.config/opencode/scripts/worker-dispatch.rs`）は、
-  `opencode` と `dsh` の単発ワーカータスクを統一実行する CLI ラッパー（2026-12-06 追加）。
-- `--profile`（既定 `explore`: `opencode/deepseek-v4.1-flash-free`、`fast`: `nvidia/z-ai/glm-5.3-flash`、
-  `long`: `amd/deepseek-v4.1-flash`、`review`: `nvidia/moonshotai/kimi-k3.1-pro`、
-  `dsh`: `~/.config/opencode/scripts/dsh-task.sh`）で実行先を切り替える。
-- `--cwd`（作業ディレクトリ指定 / `DSH_CWD` 連携）、`--timeout`（既定 180 秒）、
-  `--max-lines`（既定 80 行超過時は `~/.local/share/worker-dispatch/logs/` へ退避）、`--stdin`、`--dry-run` に対応。
+  `opencode` と `dsh` の単発ワーカータスクを統一実行する CLI ラッパー（2026-12-06 追加・12-07 強化）。
+- 既定の `--profile auto` では、プロンプト内容とフラグからルートを決定論的に選択し（`--inline-only` → `summarize`、
+  100KB 超 → `long`、先頭 2,000B 内のレビュー/監査語 → `review`、それ以外 → `explore`）、最大 3 段の自動フォールバックを行う。
+  `auto` / `explore` / `fast` / `long` / `review` のフォールバック先には `dsh`（Go 枠）と `logfare` を含めない。
+- 明示プロファイル:
+  - `explore`: `opencode/deepseek-v4.1-flash-free`（`-> fast -> long`）
+  - `fast`: `nvidia/z-ai/glm-5.3-flash`（`-> explore -> long`）
+  - `long`: `amd/deepseek-v4.1-flash`（`-> explore -> fast`）
+  - `review`: `nvidia/moonshotai/kimi-k3.1-pro`（`-> fast -> explore`）
+  - `summarize`: 本文直渡し要約専用（`explore -> fast -> logfare`）
+  - `logfare`: `logfare/auto`（`-> explore -> fast`）
+  - `dsh`: `~/.config/opencode/scripts/dsh-task.sh`（既定は自動フォールバック無効、`--dsh-patch` 併用可）
+  - `dsh-free`: `dsh-task.sh` の無料パッチ 3 段（`subq` → `iceman` → `nvidia`）
+- 主なフラグ: `--cwd`、`--timeout`（既定 180 秒）、`--attempt-timeout`、`--max-attempts <1..=3>`、
+  `--fallback` / `--no-fallback`、`--inline-only`、`--dsh-patch`、`--no-archived`（既定で `opencode run --archived` を付与）、
+  `--max-lines`（既定 80 行超過時は `~/.local/share/worker-dispatch/logs/` へ退避）、`--stdin`、`--dry-run`、`-v`/`--verbose`。
+- 実行時はプロンプトを `stdin` 経由で子プロセスへ渡し、送信前に秘密値パターン（PEM / `sk-*` / `AIza*` / `gh*` / `AKIA*` / `xox*` / `nvapi-*` / 主要キー環境変数代入）を検知した場合は `exit 3` で遮断する。
 
 ### 検証
 
@@ -174,20 +185,25 @@ opencode のスラッシュコマンド `/dsh <指示>` からも呼べる。
 
 ### 委譲先としての DSH
 
-- `dsh-task.sh` は `DSH_PROFILE`（既定 `headless`）、`DSH_JSON=1`、
-  `DSH_TIMEOUT`（既定 300 秒）を取る。stdin からもプロンプトを読める。
-- headless は `opencode-go/deepseek-v4.1-flash` を使うため **Go 枠を消費する**。
-  実測は 10〜12 秒。
+- `dsh-task.sh` は `DSH_PROFILE`（既定 `headless`）、`DSH_PATCH`（パスまたは `subq` / `iceman` / `nvidia` / `amd` / `logfare` 等のショートネーム）、
+  `DSH_JSON=1`、`DSH_TIMEOUT`（既定 300 秒）、`DSH_CWD`、`DSH_SESSION_ID`、`DSH_PERMISSION_MODE`、
+  `DSH_APPROVAL_POLICY`（`ask` / `never`）、`DSH_DRY_RUN=1` を取る。プロンプトは `dsh ... -` へ stdin で渡す。
+- 認証キーはファイル全体 `source` をせず、`RADEON_API_KEY` / `LOGFARE_API_KEY` / `NVIDIA_API_KEY` / `ZAI_API_KEY` /
+  `OPENCODE_CONSOLE_TOKEN` のみを `~/.dsh/.env` や `~/.config/opencode/dsh.env` 等から安全に抽出して渡す。
+- headless の既定モデル自体は `opencode-go/deepseek-v4.1-flash` のため **Go 枠を消費する**（実測 10〜12 秒）。
+  Go 枠を使わずに DSH headless を呼ぶ場合は、`DSH_PATCH=subq|iceman|nvidia` または
+  `worker-dispatch --profile dsh-free` を使用する（`~/.dsh/patches/model-subq-free.yml` /
+  `model-iceman-free.yml` / `model-nvidia.yml`）。`subq` は `opencode-go-responses/subq-savant-1.4-free` 経由で疎通済み（16 秒）。
 - `trial` は `deepseek-official/deepseek-flash`。2026-12-05 は 120 秒で応答なし。
 - `agentrouter` は `gpt-5.6-sol` だが headless アプリではなく、タスク引数を受けない。
 - headless では agent preset（arch / ops / security / test）が `agentPresets` 待ちで
   未活性。レビューは opencode 側の `nvidia-reviewer` などに任せる。
-- 使い分け: DSH のセッション・スキル・権限・監査ログが要るときだけ DSH。
-  量産の要約・探索は無料ワーカーへ。
-- **AMD / Logfare は登録済み**。`~/.dsh/.credentials.yaml` の `refs` に
-  `RADEON_API_KEY` / `LOGFARE_API_KEY` を保存し、headless 用のパッチは
-  `~/.dsh/patches/model-amd.yml` / `model-logfare.yml`。headless は credentials を
-  `opencode-console` に隔離するため、パッチで `default` に戻している。
+- 使い分け: DSH のセッション・スキル・権限・監査ログが要るときだけ DSH（無料モデルで足りる場合は `--profile dsh-free`）。
+  量産の要約・探索は `worker-dispatch`（`opencode run` 系無料ワーカー）へ逃がす。
+- **AMD / Logfare / 無料モデルパッチは登録済み**。`~/.dsh/.credentials.yaml` の `refs` に
+  `RADEON_API_KEY` / `LOGFARE_API_KEY` を保存し、headless 用パッチとして `~/.dsh/patches/` に
+  `model-amd.yml`、`model-logfare.yml`、`model-subq-free.yml`、`model-iceman-free.yml`、`model-nvidia.yml` を配置済み。
+  （`model-amd.yml` / `model-logfare.yml` は `isolate.credentials: default` に切り替え、その他は `cordis.patch.yml` の `merged` 資格情報を維持）。
 - 実測: AMD は 19〜90 秒（capacity 変動）、Logfare は 2 分 12 秒。
   Logfare はツールを呼ばずに内容を捏造することがあるので、本文渡しの要約だけ。
 - DSH web の `subagent-codex` / `subagent-claude-code` は 0.2.3-alpha.2 のままで、

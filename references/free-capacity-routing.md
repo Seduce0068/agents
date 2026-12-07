@@ -35,6 +35,9 @@ Claude の役割と GPT の採否は未定。
 - 秘密情報はどの無料ワーカーにも渡さない。
 - `logfare-fallback` は read ツールを呼ばないことがある。ファイルを読ませず、
   本文をプロンプトへ貼る。
+- `~/.local/bin/worker-dispatch`（既定 `--profile auto`）はこの順番と最大 3 回フォールバックを自動実行する（`--inline-only` 指定で `summarize` ルート、100KB 超で `long`、先頭 2,000B のレビュー/監査語で `review`、既定は `explore`）。
+- `logfare/auto` は `--inline-only` / `--profile summarize` / `--profile logfare` 指定時のみ選択され、`auto` の通常フォールバック先には入らない。
+- Go 枠を消費せずに DSH headless を呼ぶときは `worker-dispatch --profile dsh-free`（`subq` → `iceman` → `nvidia` の順で自動フォールバック）または `DSH_PATCH=subq|iceman|nvidia dsh-task.sh` を使う。
 
 ## 窓口の逃がし先
 

@@ -133,8 +133,12 @@ status: draft
   - `logfare`: `logfare/auto`（`-> explore -> fast`）
   - `dsh`: `~/.config/opencode/scripts/dsh-task.sh`（既定は自動フォールバック無効、`--dsh-patch` 併用可）
   - `dsh-free`: `dsh-task.sh` の無料パッチ 3 段（`subq` → `iceman` → `nvidia`）
+  - `gemini-api`: `gemini-proxy.py run --route api`（Tier 1 GCP クレジット枠、`-> explore -> fast`、`--gemini-model` 指定可）
+  - `gemini-pro`: `gemini-4-hydrogen` → `gemini-4-neon` → `gemini-3.6-flash`（Gemini API 経由）
+  - `colab-llm`: `colab-llm chat`（Colab GPU ローカル Ollama、`-> explore -> fast`、`--colab-model` 指定可）
 - 主なフラグ: `--cwd`、`--timeout`（既定 180 秒）、`--attempt-timeout`、`--max-attempts <1..=3>`、
-  `--fallback` / `--no-fallback`、`--inline-only`、`--dsh-patch`、`--no-archived`（既定で `opencode run --archived` を付与）、
+  `--fallback` / `--no-fallback`、`--allow-gemini-fallback`（または `WORKER_DISPATCH_GEMINI_FALLBACK=1` で `auto`/`explore`/`fast`/`long`/`review` の 3 次先を `gemini-api` へ変更）、
+  `--inline-only`、`--dsh-patch`、`--gemini-model`、`--colab-model`、`--no-archived`（既定で `opencode run --archived` を付与）、
   `--max-lines`（既定 80 行超過時は `~/.local/share/worker-dispatch/logs/` へ退避）、`--stdin`、`--dry-run`、`-v`/`--verbose`。
 - 実行時はプロンプトを `stdin` 経由で子プロセスへ渡し、送信前に秘密値パターン（PEM / `sk-*` / `AIza*` / `gh*` / `AKIA*` / `xox*` / `nvapi-*` / 主要キー環境変数代入）を検知した場合は `exit 3` で遮断する。
 
@@ -158,6 +162,11 @@ opencode run -m google/gemini-2.5-flash-lite "Reply with exactly: GEMINI_OK"
   有料枠・クレジットから引かれる。キー単体から所属プロジェクトは判定できないため、残高は
   Cloud コンソールで確認する。
 - 無料枠の上限・対象モデルは変わる。高頻度・長文は有料枠か別プロバイダへ逃がす。
+- 2026-12-07: Google AI Pro 特典による GCP クレジット（約 1,500 クレジット、Tier 1）前提で運用可能。
+  `~/.config/opencode/scripts/gemini-proxy.py`（`~/.local/bin/gemini-proxy`）は
+  `secrets/gemini.key` を環境変数より優先（シェル上の無効な 39 文字 `GEMINI_API_KEY` 回避）、既定モデル順を
+  `gemini-2.5-flash-lite` → `gemini-3.6-flash` → `gemini-4-hydrogen` → `gemini-3.8-flash` に更新し、`--stdin` に対応した（`GEMINI_API_OK` 1.57s 実測）。
+  `worker-dispatch --profile gemini-api` / `gemini-pro` / `--allow-gemini-fallback` から自動分散へ組み込み済み。
 
 ## DSH（DeepSeek Harness）
 
@@ -313,6 +322,20 @@ colab stop -s gpu
   ```
 
 - GPU は T4 / L4 / G4 / H100 / A100、TPU は v5e1 / v6e1。entitlement に依存する。
+
+### Colab GPU ローカル LLM（`colab-llm`）
+
+- `~/.local/bin/colab-llm`（実体: `~/.config/opencode/scripts/colab-llm.rs`）で、Colab GPU VM 上に Ollama（`127.0.0.1:11434`）を構築し、
+  ローカル専用エンドポイント `http://127.0.0.1:11435/v1`（OpenAI 互換・外部非公開）として接続する。
+- トランスポート（`--transport auto|ssh|exec`、既定 `auto`）:
+  - `ssh`: `~/.ssh/colab_llm_ed25519` と公式 `colab --auth=adc ssh --proxy-mode` による OpenSSH ローカルポートフォワード（`127.0.0.1:11435`）。
+    ADC に `colaboratory` スコープが無い等（`HTTP 403`）の場合は、上の `gcloud auth application-default login --scopes=...colaboratory` で再認証するか `exec` を使用する。
+  - `exec`（`auto` での自動フォールバック先）: 公式 `colab --auth=adc exec` 経由でリクエストを中継するローカル専用 HTTP/1.1 ブリッジ（`_bridge`、ngrok 等の外部トンネル不使用）。
+- アイドル自動停止（`--idle-stop-min 30`、最終利用から経過で自動 `colab stop`）と送信前秘密値ガード（`exit 3`）を備える。
+- 2026-12-07 実測（T4 15,360 MiB / `qwen2.5-coder:7b` / `exec` ブリッジ）: `start` 時に VRAM ウォームアップ（HTTP 200）、
+  `colab-llm chat` が 2.99s（`COLAB_LLM_OK`）、`worker-dispatch --profile colab-llm` が 12.33s（`WD_COLAB_OK`）で成功し、
+  `colab-llm stop` 後に `Active assignments: 0` を確認済み（残量 199.76 → 199.61 units）。
+- `opencode.jsonc` に `colab-llm` プロバイダ（`http://127.0.0.1:11435/v1`）を登録済み。使用後は必ず `colab-llm stop` で VM を解放する。
 - 使い終わったら必ず `colab stop -s <name>`。`colab run` は自動で停止する。
 - Colab 上の `agy` を CLI から使う場合、**同じランタイムで人間が一度サインインした後**に
   `agy -p "..."` を実行する。認証はランタイムが消えると失われる。

@@ -116,6 +116,7 @@ status: draft
 | **Allowed** | `agy` 対話チャットを親とし、人間監督下で `~/.local/bin/worker-dispatch`（`opencode run` 等）を駆動する | Antigravity §4 / #2065・OpenCode Go Docs |
 | **Allowed** | 単一ユーザーのローカル環境で、公式・未改変 `agy -p` / `agy acp` をツール／サブエージェントとして呼ぶ | Antigravity §6 / #2065（認証は `agy` 本体に委譲） |
 | **Allowed** | 純正 `opencode run`（`-m opencode/*-free` 含む）を自身の内部スクリプト／作業で実行する | OpenCode CLI Docs（Automation）・Console Models・Terms of Use（内部利用限定） |
+| **Allowed** | 正の compute unit 残高がある Colab で公式 `colab --auth=adc exec` / `colab ssh --proxy-mode` ローカルポートフォワードを対話的計算・実験に使う | [Google Colab FAQ](https://research.google.com/colaboratory/faq.html)（有料残高時は SSH 制限解除・外部公開禁止） |
 | **Caution** | 他クライアントや独自 HTTP スクリプトから OpenCode 無料チャットモデルを直叩きする | Console Models Docs（無料枠は OpenCode 必須、他クライアントは有料または Go のみ） |
 | **Allowed** | 非 HITL 自動バッチや外部エージェントループに公式 Gemini API キーを使用する | Issue #2065 メンテナー推奨経路 |
 | **Caution** | DSH 経由で OpenCode Go を使う | `Discussion #5495`（一部パスでセッション欠落）。高並列探索は `opencode run` 優先 |
@@ -127,6 +128,7 @@ status: draft
 | **Prohibited** | アカウント共有・プーリング・リセール・制限回避の複数アカウント／自動ローテーション | Antigravity §6 / FAQ・OpenCode Terms |
 | **Prohibited** | `gemini.google.com` への非 HITL 自動アクセス・スクレイピング | 公式未認可・Google 規約違反リスク |
 | **Prohibited** | 競合モデル学習目的アクセス、データ自動抽出、高リスク自動意思決定への流用 | Anthropic D.4・OpenCode Terms・DSH Terms |
+| **Prohibited** | Colab ランタイム上での外部 Web サービス公開、リモートプロキシ接続（ngrok / cloudflared 等）、複数アカウントによる制限回避 | [Google Colab FAQ](https://research.google.com/colaboratory/faq.html)（有料プラン含む全 managed runtime で禁止） |
 
 ## 実務ルーティングへの適用
 

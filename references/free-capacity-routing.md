@@ -48,7 +48,8 @@ Claude の役割と GPT の採否は未定。
 | ローカルコード | Antigravity CLI（`gemini-proxy.py run --route antigravity --cwd ...`） |
 | GPU・ノートブック | Colab の `agy`（AI Pro の compute units） |
 | 画像・GUI 無料枠 | DeepAI Code（`deepai-relay.py`、人手リレー） |
-| 短いテキスト処理 | Gemini API（`gemini-proxy.py run --route api`） |
+| 短いテキスト処理 | Gemini API（`gemini-proxy.py run --route api` / `worker-dispatch --profile gemini-api`、Tier 1 GCP クレジット） |
+| Colab GPU ローカル LLM | `colab-llm start` + `worker-dispatch --profile colab-llm`（使用後は `colab-llm stop`） |
 
 ## 実測メモ
 

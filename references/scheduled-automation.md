@@ -1,0 +1,81 @@
+---
+type: Reference
+title: "定期自動実行インベントリと使い分け基準"
+description: "systemd user timers・crontab・Antigravity automation sidecar・schedule ツールの構成一覧と新規追加ルール"
+tags:
+  - automation
+  - systemd
+  - cron
+  - sidecar
+  - harness
+generated:
+  by: agy
+  at: "2026-12-07T13:27:11+09:00"
+verified:
+  - by: agy
+    at: "2026-12-07T13:27:11+09:00"
+status: stable
+---
+
+## 実行手段の使い分け
+
+| 手段 | 対象タスク | トークン消費 | 設定場所・定義元 |
+| --- | --- | --- | --- |
+| **systemd user timer** | 決定論的・非対話の監視、復旧、バックアップ、集計 | 0 | `~/.config/systemd/user/*.timer` |
+| **crontab** | 軽量な読み取り専用スナップショット（レガシー維持分） | 0 | `crontab -l` |
+| **Antigravity `/automation`** | AI 判断・要約・会話生成を伴う定期タスク | 会話分消費 | `~/.gemini/config/sidecars/<id>/sidecar.json` |
+| **`schedule` ツール** | セッション内の一時的な待機・定期ポーリング（`sleep` 禁止） | セッション内 | 会話内の `schedule` ツール呼び出し |
+
+- Antigravity `/automation` を作る場合は `access_grants` を最小権限で定義し、テスト実行で
+  権限確認後にダッシュボードで手動有効化する（`~/.gemini/antigravity-cli/builtin/skills/automation/SKILL.md` 参照）。
+- 2026-12-07 時点で `~/.gemini/config/sidecars/` は未登録（0 件）であり、稼働中の定期実行は OS 層（systemd user timers 26 本＋crontab 1 本）に集約されている。
+
+## 稼働中の定期実行インベントリ（2026-12-07 確認）
+
+### 1. 監視・復旧・利用状況記録
+
+| タイマー / ジョブ | 周期 | 実行対象 |
+| --- | --- | --- |
+| `dsh-token-export.timer` | 10 秒ごと | `~/document/deepseek-harness/default-workspace/passkey-gateway/scripts/dsh-token-export.sh` |
+| `dsh-gate-guard.timer` | 15 秒ごと | `~/document/deepseek-harness/default-workspace/passkey-gateway/scripts/gate-guard.sh` |
+| `dsh-passkey-watchdog.timer` | 2 分ごと | `~/document/deepseek-harness/default-workspace/passkey-gateway/scripts/watchdog.sh` |
+| `antigravity-cli-daemon-reload.timer` | 15 分ごと | `~/.local/bin/agy-daemon-reload.rs` |
+| `dsh-agy-usage.timer` | 6 時間ごと (`00,06,12,18:00`) | `~/.config/opencode/scripts/agy-usage-log.py` |
+| `dsh-health-report.timer` | 毎日 `07:30` | `~/.dsh/scripts/health-report.sh` |
+| crontab (`opencode-tab-monitor`) | 10 分ごと | `~/.local/bin/opencode-tab-monitor` |
+
+### 2. 品質ゲート・セキュリティ・棚卸し
+
+| タイマー | 周期 | 実行対象 |
+| --- | --- | --- |
+| `dsh-config-audit.timer` | 毎日 `08:30` | `~/document/deepseek-harness/default-workspace/passkey-gateway/scripts/config-audit.sh` |
+| `dsh-behavioral-evals.timer` | 毎週日曜 `08:00` | `~/.dsh/scripts/behavioral-evals.sh`（`agy` 5 ケース回帰評価） |
+| `dsh-backup-verify.timer` | 毎週月曜 `05:00` | `~/document/deepseek-harness/default-workspace/passkey-gateway/scripts/verify-backup.sh` |
+| `dsh-security-scan.timer` | 毎週月曜 `06:00` | `~/document/deepseek-harness/default-workspace/passkey-gateway/scripts/security-scan-home.sh` |
+| `dsh-selftest.timer` | 毎週月曜 `06:40` | `~/document/deepseek-harness/default-workspace/passkey-gateway/scripts/selftest.sh` |
+| `ai-env-signal-weekly.timer` | 毎週月曜 `08:00` | `~/document/deepseek-harness/default-workspace/passkey-gateway/scripts/ai-env-signal-scan.py` |
+| `dsh-ai-env-signals.timer` | 毎週月曜 `08:10` | `~/document/deepseek-harness/default-workspace/passkey-gateway/tools/ai-env/target/release/ai-env signals` |
+| `security-review-weekly.timer` | 毎週月曜 `09:00` | `~/document/deepseek-harness/default-workspace/passkey-gateway/scripts/security-review-weekly.py` |
+| `dsh-github-inventory.timer` | 毎週月曜 `09:00` | `~/document/deepseek-harness/default-workspace/passkey-gateway/scripts/github-inventory.sh` |
+| `dsh-advisory-check.timer` | 毎月 1 日 `07:00` | `~/document/deepseek-harness/default-workspace/passkey-gateway/scripts/advisory-check.sh` |
+| `ai-env-review-monthly.timer` | 毎月第 1 月曜 `10:00` | `~/document/deepseek-harness/default-workspace/passkey-gateway/scripts/ai-env-inventory.py` |
+
+### 3. バックアップ・更新・同期・収集
+
+| タイマー | 周期 | 実行対象 |
+| --- | --- | --- |
+| `dsh-agent-pull.timer` | 10 分ごと | `~/.local/share/agent-pull/pull.sh` |
+| `dsh-x-ingest.timer` | 毎日 `19:10` | `~/.local/bin/x-ingest run` |
+| `dsh-update.timer` | 毎日 `03:00` | `~/.local/bin/dsh-update.sh` |
+| `dsh-plugin-update.timer` | 毎日 `03:30` | `~/.local/bin/dsh-plugin-update.sh` |
+| `dsh-backup-offsite.timer` | 毎日 `04:00` | `~/document/deepseek-harness/default-workspace/passkey-gateway/scripts/backup-offsite.sh` |
+| `dsh-backup-r2.timer` | 毎日 `04:40` | `~/.dsh/scripts/backup-r2.sh` |
+
+- 上記以外に OS・パッケージ標準のユーザータイマー 3 本（`launchpadlib-cache-clean.timer`、`drkonqi-coredump-cleanup.timer`、`drkonqi-sentry-postman.timer`）が存在する。
+
+## 新規追加時のルールと既知の整理候補
+
+1. **重複確認**: 新規作成前に `systemctl --user list-timers --all` と本ファイルを確認し、既存の周期処理と役割が重複しないようにする。
+2. **監視接続**: 常駐ユニットや重要タイマーを増やした場合は `~/.dsh/scripts/health-report.sh` の死活監視対象に含める。
+3. **ログ肥大化防止**: 標準出力のログ追記を行う場合はローテーションまたは `journald` 上限（500MB 目安）に収まる設計とする。
+4. **整理候補メモ（現状維持）**: `ai-env-signal-weekly.timer` と `dsh-ai-env-signals.timer` が月曜 08:00 台に並存している。ユニットの完全削除はユーザー承認が必要なため、整理する場合は確認の上で片側を退役させる。

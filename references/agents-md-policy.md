@@ -32,6 +32,11 @@ tags:
 | ツール・依存の追加時 | `dependencies.md` |
 | GUI 検証時 | `gui-verification.md` |
 | ブリッジ使用時 | `agent-bridge.md` |
+| 公開リポ commit/push・deploy・ガードレール設計時 | `lean-guardrails.md` |
+| MCP・公式 CLI 操作時 | `mcp.md` |
+| 横断意味検索（RAG）使用時 | `rag-usage.md` |
+| 定期自動実行の設計・棚卸し時 | `scheduled-automation.md` |
+| 割り込み・長いセッションの圧縮時 | `context-management.md` |
 | AGENTS.md 自体の変更時 | 本ファイル |
 
 ## 変更手順

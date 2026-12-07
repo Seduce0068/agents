@@ -108,6 +108,22 @@ lake env lean CheckAxioms.lean
 ~/.local/bin/policy-guard --action commitPush --repo . --public --author-anonymous
 ```
 
+### Antigravity `PreToolUse` フックによる自動強制
+
+Antigravity では `~/.gemini/config/hooks.json` から `agy-policy-hook`（`agy-policy-hook.rs` を
+std のみでネイティブビルドし `~/.local/bin/agy-policy-hook` へ配置）を `run_command` 実行前に
+自動起動し、`policy-guard-lean` と連携させている。
+
+- **自動検査する 6 境界**:
+  1. `forcePush`（`git push -f` / `--force` / `--force-with-lease` / `+ref`）→ `force_ask`
+  2. `historyRewrite`（`git reset --hard` / `filter-repo` / `filter-branch` / `rebase -i` / `tag -f`）→ `force_ask`
+  3. `destructiveDelete`（`/tmp/` 配下以外に及ぶ `rm -r` / `-rf`）→ `force_ask`
+  4. `externalPublish`（`cargo publish` / `npm publish`（`--dry-run` 除く） /
+     `twine upload` / `gh repo create --public` 等）→ `force_ask`
+  5. `git commit` 時のステージ差分に対する `betterleaks` スキャン → 検出時 `deny`
+  6. 公開リポへの非 force `git push` 追加行の `/home/<user>` パス検査 → 混入時 `force_ask`
+- 上記に該当しない通常コマンドは数ミリ秒で `{"decision":"allow"}` を返す。
+
 ## 関連
 
 - [qa-judgment-delegation.md](qa-judgment-delegation.md) — `agy-judge` による判断委任と自律境界

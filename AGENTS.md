@@ -73,7 +73,8 @@
   **検証の整合性を判断する時に** `~/.agents/references/verification-integrity.md` を読む。
 - 判断を AI に委任するときは、狙い・やらないこと・合格を先に書く。
   **委任を設計する時に** `~/.agents/references/qa-judgment-delegation.md` を読む。
-- **ポリシー判定・ガードレール設計時や `policy-guard` 使用時に** `~/.agents/references/lean-guardrails.md` を読む。
+- **公開リポの commit/push・deploy・ガードレール設計時は** `~/.agents/references/lean-guardrails.md` を読み
+  `~/.local/bin/policy-guard` を通す（Antigravity は `PreToolUse` フックで高リスクコマンドを自動検査）。
 - **検証前に** `~/.agents/references/verification.md` を読む（rag-poc の成果物パス失敗例と CI 名の事例を含む）。
 
 ## 4. Git 操作
@@ -229,3 +230,6 @@
 - **MCP 操作時に** `~/.agents/references/mcp.md` を読む（同期・ルーティング・`rustxng` の条件）。
 - **NotebookLM に文書を入れる前・共有する前に** `~/.agents/references/notebooklm-policy.md` を読む。
   クラウド保存なので、ローカルの `~/references` と同じ扱いをしない。
+- 定型・一括操作は Web UI/MCP より公式 CLI（`~/.agents/references/mcp.md`）、大量の二値/選択/採点分類は出力トークン 0 の `~/.local/bin/gemini-decision`（`gemini-decision-1`）を優先する。
+- ローカル知識の横断意味検索は `~/.local/bin/ragcore`（`~/.agents/references/rag-usage.md`）、過去セッション検索は `~/.config/opencode/scripts/session-search.py`（`~/.agents/references/agent-memory.md`）を使う。
+- 定期自動実行の設計・棚卸し時は `~/.agents/references/scheduled-automation.md` を読む。

@@ -52,10 +52,12 @@ tags:
 
 ## キーワードの認知状況（2026-11-27 のレビューで確認）
 
-- **RAG**: `ai-selection` スキル（モデル・RAG・エージェントFW の選定）、および検証ループの rag-poc 失敗例（[verification.md](verification.md)）に記載がある。
+- **RAG**: `ai-selection` スキル（モデル・RAG・エージェントFW の選定）、`ragcore` 実運用手順（[rag-usage.md](rag-usage.md)）、および検証ループの rag-poc 失敗例（[verification.md](verification.md)）に記載がある。
 - **jev**: DSH 同梱 `@earendil-works/pi-ai` のビルトイン classifier モデル（`typesafe/jev-latest` 等）。ユーザーの `~/.config/opencode`
   設定には記載がなく、毎ターンの固定プロンプトには含まれない。
-- **lean**: `loop` スキルの "lean long" や `modern-web-guidance` の英語表現としてのみ存在し、設定項目ではない。
+- **lean**: Lean 4 定理証明ガードレール `policy-guard`（[lean-guardrails.md](lean-guardrails.md)）および
+  Antigravity `PreToolUse` フック（`~/.local/bin/agy-policy-hook`）として実運用している
+  （`loop` スキル等の一般英語表現 "lean" とは別）。
 
 ## スキル一覧（抜粋）
 

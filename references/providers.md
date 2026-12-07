@@ -406,6 +406,9 @@ CLI: `hf`（`huggingface_hub 2.2.0`）
 - インストール済み: `~/.deepai-code/bin/DeepAI-Code.AppImage` ->
   `~/downloads/DeepAI-Code-0.3.58-x86_64.AppImage`（2026-12-06 symlink 更新、GUI、ログイン必要）。
   バンドル CLI ラッパー `~/.deepai-code/bin/deepai` からも起動できる。
+  なお `org.deepai.code.desktop` は `NoDisplay=true`（URI ハンドラ専用）のため、
+  メニュー表示用に `~/.local/share/applications/deepai-code-launcher.desktop`、
+  `PATH` 入口として `~/.local/bin/deepai` と `~/.local/bin/deepai-relay` を配置した（2026-12-07）。
 - キー: `~/.config/opencode/deepai.key`（600）、`DEEPAI_API_KEY`。
   2026-12-05 に先頭の UTF-8 BOM を除去して正規化した。
 - 2026-12-05: GUI のログイン完了をユーザー確認。無料モデル（GLM 5.3 Flash、
@@ -416,12 +419,12 @@ CLI: `hf`（`huggingface_hub 2.2.0`）
 - 画像生成用の補助スクリプトを追加:
   `~/.config/opencode/scripts/deepai-image.sh "<prompt>" [output.jpg]`。
   Pro 未有効時は 402 を検出してヒントを出し、画像を保存しない（fail-closed）。
-- 運用方針（2026-12-05）: **無料枠のみ**。API は Pro 必須なので使わず、
+- 運用方針（2026-12-05 / 12-07 強化）: **無料枠のみ**。API は Pro 必須なので使わず、
   GUI の無料モデルを人が中継する「ミートプロンプトプロキシ」方式にする。
-  `~/.config/opencode/scripts/deepai-relay.py` がプロンプトを
-  `~/.local/share/deepai-relay/` にバッチとして保存し、クリップボードへコピーして
-  GUI を開く。回答は `deepai-relay.py save <batch> <file|->` で同じバッチに追記する。
-  ネットワーク呼び出しはしない。バッチは後から検索・再利用できる。
+  `~/.config/opencode/scripts/deepai-relay.py`（`~/.local/bin/deepai-relay`）がプロンプトを
+  `~/.local/share/deepai-relay/` にバッチ保存し（`--stdin` 対応・送信前秘密値ガードは `exit 3` 遮断）、
+  既定（`--copy-mode trigger`）で安全な 1 行トリガー（ファイル編集・外部送信禁止付き）をクリップボードへコピー＋デスクトップ通知して GUI を開く。
+  未回答確認・トリガー再生成は `next` / `trigger`、回答回収は `deepai-relay.py save <batch> <file|->` で行う（バックグラウンド自動巡回での無人実行はしない）。
 - `deepai-image.sh` は Pro 加入後の画像生成用で、無料運用では使わない。
   402 を検出したら画像を保存せず終了する。
 - opencode のチャットプロバイダには登録しない。

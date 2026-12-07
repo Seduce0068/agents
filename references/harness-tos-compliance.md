@@ -63,13 +63,22 @@ status: draft
 
 - **一次資料**:
   - [OpenCode Go Docs](https://opencode.ai/docs/console/go/)
+  - [OpenCode CLI Docs](https://opencode.ai/docs/cli/)（`Automation` / `opencode run`）
+  - [OpenCode Console Models](https://opencode.ai/docs/console/models)（無料モデルのクライアント条件とプライバシー）
   - [OpenCode Legal](https://opencode.ai/legal)
-    （Legal インデックス上は Terms of Use `Effective date: Nov 25, 2026` 表示。
-    遷移先 [Terms of Use](https://opencode.ai/legal/terms-of-service) 本文冒頭は `Effective date: Aug 15, 2026` 表記）
+    （Legal インデックスおよび [Terms of Use](https://opencode.ai/legal/terms-of-service) 本文とも `Effective date: Nov 25, 2026` 表記）
   - [DeepSeek Harness Discussion #5495](https://github.com/deepseek-ai/deepseek-harness/discussions/5495)
-- **利用範囲・禁止事項（Terms of Use）**:
-  - 「自身の内部利用（own internal use）」限定であり、第三者の代理・第三者向け提供は不可。
-  - 制限や課金を回避するための複数・大量アカウント運用、データ／出力の自動抽出、AI 生成物を人間作成と偽る行為、スクレイピング等は禁止。
+- **利用範囲・無料モデルの CLI 境界（CLI Docs / Console Models / Terms of Use）**:
+  - 「自身の内部利用（own internal use）」限定であり、第三者の代理・第三者向け提供（#14）は不可。
+  - **純正 `opencode` CLI（`opencode run -m opencode/*-free`）**: CLI Docs の *Automation* 節でスクリプト・CI・自動化向けに明示設計されており、
+    Console Models Docs でも *"Free-tier chat models require OpenCode; use paid models or Go from other clients."* と定義されているため、
+    **純正 `opencode` CLI 経由で自身の内部開発ワークフローから無料モデルを呼ぶことは Allowed**。
+  - **他クライアントからの無料チャットモデル API 直叩き**: 非対応・規約境界外（他クライアントからは有料モデルまたは OpenCode Go を使用）。
+  - **禁止事項（Terms of Use #4, #5, #7, #10, #11, #14）**: 制限や課金を回避するための複数・大量アカウント運用（#4）、
+    データ／出力の自動抽出（#5）、AI 生成物を人間作成と偽る行為（#6）、競合モデル開発への利用（#7）、
+    未ログイン状態で動く常駐プロセスや過大負荷（#10）、スクレイピング（#11）、第三者への再提供・共有（#14）。
+  - **無料アカウント／無料モデルのデータ扱い**: 無料アカウント経由の Content はサービス改善に利用され得るほか、
+    一部無料モデル（`iceman-free`、`subq-savant-1.4-free` 等の保持・不正監視含む）は学習・改善・確認対象となるため、秘密情報・機密データは入力しない。
 - **Go クライアント要件（Go Docs）**:
   - OpenCode および同等のコーディングエージェントトラフィックを想定し、不正トラフィック監視がある。
   - クライアントは (1) 典型的なコーディングエージェントトラフィックを送り、(2) 汎用ライブラリ名ではなく独自 User-Agent（例: `my-coding-agent/1.0`）を名乗り、
@@ -106,7 +115,8 @@ status: draft
 | --- | --- | --- |
 | **Allowed** | `agy` 対話チャットを親とし、人間監督下で `~/.local/bin/worker-dispatch`（`opencode run` 等）を駆動する | Antigravity §4 / #2065・OpenCode Go Docs |
 | **Allowed** | 単一ユーザーのローカル環境で、公式・未改変 `agy -p` / `agy acp` をツール／サブエージェントとして呼ぶ | Antigravity §6 / #2065（認証は `agy` 本体に委譲） |
-| **Allowed** | 純正 `opencode run` でセッションヘッダを保ったまま探索・レビュー・実装を実行する | OpenCode Go Docs / Terms of Use（内部利用限定） |
+| **Allowed** | 純正 `opencode run`（`-m opencode/*-free` 含む）を自身の内部スクリプト／作業で実行する | OpenCode CLI Docs（Automation）・Console Models・Terms of Use（内部利用限定） |
+| **Caution** | 他クライアントや独自 HTTP スクリプトから OpenCode 無料チャットモデルを直叩きする | Console Models Docs（無料枠は OpenCode 必須、他クライアントは有料または Go のみ） |
 | **Allowed** | 非 HITL 自動バッチや外部エージェントループに公式 Gemini API キーを使用する | Issue #2065 メンテナー推奨経路 |
 | **Caution** | DSH 経由で OpenCode Go を使う | `Discussion #5495`（一部パスでセッション欠落）。高並列探索は `opencode run` 優先 |
 | **Caution** | Antigravity 上で Claude モデルを選択する | Antigravity §8 により Anthropic Commercial Terms も同時適用 |

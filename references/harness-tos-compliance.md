@@ -64,21 +64,36 @@ status: draft
 - **一次資料**:
   - [OpenCode Go Docs](https://opencode.ai/docs/console/go/)
   - [OpenCode CLI Docs](https://opencode.ai/docs/cli/)（`Automation` / `opencode run`）
-  - [OpenCode Console Models](https://opencode.ai/docs/console/models)（無料モデルのクライアント条件とプライバシー）
+  - [OpenCode Console Models](https://opencode.ai/docs/console/models)（旧 `docs/zen/` 統合先：Zen 無料モデルのクライアント条件とプライバシー）
+  - [OpenCode Inference API（Authentication）](https://opencode.ai/docs/console/api/inference)（無料チャットモデルの `HTTP 403` 要件）
   - [OpenCode Legal](https://opencode.ai/legal)
     （Legal インデックスおよび [Terms of Use](https://opencode.ai/legal/terms-of-service) 本文とも `Effective date: Nov 25, 2026` 表記）
   - [DeepSeek Harness Discussion #5495](https://github.com/deepseek-ai/deepseek-harness/discussions/5495)
-- **利用範囲・無料モデルの CLI 境界（CLI Docs / Console Models / Terms of Use）**:
+- **利用範囲・Zen（現 Console models）無料モデルの CLI 境界（CLI Docs / Console Models / Inference API / Terms of Use）**:
   - 「自身の内部利用（own internal use）」限定であり、第三者の代理・第三者向け提供（#14）は不可。
   - **純正 `opencode` CLI（`opencode run -m opencode/*-free`）**: CLI Docs の *Automation* 節でスクリプト・CI・自動化向けに明示設計されており、
     Console Models Docs でも *"Free-tier chat models require OpenCode; use paid models or Go from other clients."* と定義されているため、
-    **純正 `opencode` CLI 経由で自身の内部開発ワークフローから無料モデルを呼ぶことは Allowed**。
-  - **他クライアントからの無料チャットモデル API 直叩き**: 非対応・規約境界外（他クライアントからは有料モデルまたは OpenCode Go を使用）。
+    **純正 `opencode` CLI 経由で自身の内部開発ワークフローから Zen 無料モデルを呼ぶことは Allowed**。
+  - **他クライアントからの無料チャットモデル API 直叩き（`HTTP 403` 要件）**:
+    Inference API Docs に *"Free-tier chat models are only available from within OpenCode; other clients receive HTTP 403, even with an API key. Use paid models or a Go subscription from other clients."*
+    と明記されているとおり、公式 `opencode` 以外のクライアントからは API キーがあっても `HTTP 403` で拒否される。
+    他クライアントからは有料モデルまたは OpenCode Go を使用し、クライアント識別子の偽装等による回避は行わない。
   - **禁止事項（Terms of Use #4, #5, #7, #10, #11, #14）**: 制限や課金を回避するための複数・大量アカウント運用（#4）、
     データ／出力の自動抽出（#5）、AI 生成物を人間作成と偽る行為（#6）、競合モデル開発への利用（#7）、
     未ログイン状態で動く常駐プロセスや過大負荷（#10）、スクレイピング（#11）、第三者への再提供・共有（#14）。
-  - **無料アカウント／無料モデルのデータ扱い**: 無料アカウント経由の Content はサービス改善に利用され得るほか、
-    一部無料モデル（`iceman-free`、`subq-savant-1.4-free` 等の保持・不正監視含む）は学習・改善・確認対象となるため、秘密情報・機密データは入力しない。
+  - **Zen 無料アカウント／モデル別のデータ扱い・プライバシー区分（Console Models Privacy / Terms of Use）**:
+    原則 *"All our models are hosted in the US and EU. Our providers follow a zero-retention policy and do not use your data for model training"*
+    だが、無課金アカウント経由の Content はサービス改善に利用され得るほか、無料・試用モデルごとに以下の例外区分が定められているため、秘密情報・機密データは入力しない。
+    - **無料期間中のモデル改善（学習）利用あり**:
+      - `Iceman Free`（`iceman-free`）・`Tidepool Alpha Free`・`Seaglass Alpha Free`: 無料期間中、収集データは保持されモデル改善に使用され得る。
+      - `Flint 40B Free`: 無料期間中、収集データはモデル改善に使用され得る（データ保持 30 日）。
+      - `Big Pickle`: 無料期間中、収集データはモデル改善に使用され得る。
+    - **学習利用なし・保持あり**:
+      - `SubQ Savant 1.4 Free`（`subq-savant-1.4-free`）: モデル学習には使われないが、不正利用検知のためリクエストが保持されプロバイダによりレビューされ得る（モデル固有の日次リクエスト上限あり）。
+      - `Tinsel Alpha Free`: モデル学習には使われないが、データは 30 日間保持される。
+    - **NVIDIA 試用枠（Trial use only）**:
+      - `Nemotron 3.5 Lightning Free`・`Nemotron 3.5 Super VL Free`（NVIDIA free endpoints）: 試用専用（個人情報・機密データの送信禁止）。
+        利用内容はセキュリティ目的および NVIDIA の製品・サービス改善のためにログ記録される。
 - **Go クライアント要件（Go Docs）**:
   - OpenCode および同等のコーディングエージェントトラフィックを想定し、不正トラフィック監視がある。
   - クライアントは (1) 典型的なコーディングエージェントトラフィックを送り、(2) 汎用ライブラリ名ではなく独自 User-Agent（例: `my-coding-agent/1.0`）を名乗り、
@@ -117,13 +132,14 @@ status: draft
 | **Allowed** | 単一ユーザーのローカル環境で、公式・未改変 `agy -p` / `agy acp` をツール／サブエージェントとして呼ぶ | Antigravity §6 / #2065（認証は `agy` 本体に委譲） |
 | **Allowed** | 純正 `opencode run`（`-m opencode/*-free` 含む）を自身の内部スクリプト／作業で実行する | OpenCode CLI Docs（Automation）・Console Models・Terms of Use（内部利用限定） |
 | **Allowed** | 正の compute unit 残高がある Colab で公式 `colab --auth=adc exec` / `colab ssh --proxy-mode` ローカルポートフォワードを対話的計算・実験に使う | [Google Colab FAQ](https://research.google.com/colaboratory/faq.html)（有料残高時は SSH 制限解除・外部公開禁止） |
-| **Caution** | 他クライアントや独自 HTTP スクリプトから OpenCode 無料チャットモデルを直叩きする | Console Models Docs（無料枠は OpenCode 必須、他クライアントは有料または Go のみ） |
+| **Caution** | 他クライアントや独自 HTTP スクリプトから OpenCode 無料チャットモデルを直叩きする | Inference API / Console Models Docs（`HTTP 403` で拒否、他クライアントは有料または Go のみ） |
 | **Allowed** | 非 HITL 自動バッチや外部エージェントループに公式 Gemini API キーを使用する | Issue #2065 メンテナー推奨経路 |
 | **Caution** | DSH 経由で OpenCode Go を使う | `Discussion #5495`（一部パスでセッション欠落）。高並列探索は `opencode run` 優先 |
 | **Caution** | Antigravity 上で Claude モデルを選択する | Antigravity §8 により Anthropic Commercial Terms も同時適用 |
-| **Caution** | `*-contributor*` 系無料モデルや Telemetry 有効状態の環境を使う | 学習利用・人手レビュー対象になり得るため機密・秘密値を入力しない |
+| **Caution** | `*-contributor*` 系・Zen 無料例外モデル（学習/保持/NVIDIA 試用枠）・Telemetry 有効環境を使う | 学習・30日/不正監視保持・NVIDIA 製品改善ログ対象になり得るため機密・個人情報を入力しない |
 | **Caution** | `agy` の消費者プラン向け FAQ 文言との整合 | サードパーティ製アプリへのバンドル・再配布・アカウントローテーションをしない |
 | **Prohibited** | Antigravity OAuth トークンの抽出・外部流用、公式ランタイムの改変・バイパス | Antigravity §6 / FAQ / #2065 |
+| **Prohibited** | クライアント偽装等により OpenCode Zen（Console）無料チャットモデルを公式クライアント外から呼び出す | Inference API / Console Models Docs（公式 OpenCode 必須・`HTTP 403` 回避は規約/仕様違反） |
 | **Prohibited** | `agy` を外部ループや推論バックエンド向けの raw model proxy として転用する | Antigravity §6 / #2065 |
 | **Prohibited** | アカウント共有・プーリング・リセール・制限回避の複数アカウント／自動ローテーション | Antigravity §6 / FAQ・OpenCode Terms |
 | **Prohibited** | `gemini.google.com` への非 HITL 自動アクセス・スクレイピング | 公式未認可・Google 規約違反リスク |

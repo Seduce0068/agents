@@ -81,6 +81,17 @@ rust-script ~/.agents/bin/mcp-sync.rs --emit-dsh    # 生成のみ。適用は�
   Exa Agent のみ OAuth、残りを fnox + age へ。詳細は
   `<workspace>/docs/auth-keyless-oauth-2026-12-04.md`。
 
+## アプリ内エージェント（Gemini / Muse）と Custom MCP（2026-12-07）
+
+- Gemini アプリ・Muse の Task には自前の仮想マシンが付属し、`gh` などの CLI ツールを
+  実行できる。Custom MCP は `@` で明示的に呼ぶまで自動では使われない（公式仕様）。
+- これが `pc-bridge-gw` の `/cli/*` と `~/.local/bin/pc-cli` による CLI ラップの理由:
+  CLI ツールなら、アプリ自身の記憶（Gemini の Saved Info / メモリ等）に手順を保存しておく
+  ことで、MCP の `@` 呼び出しなしに指示なしで使える。
+- トークンは記憶に書かない。VM の秘密環境変数（例 `PC_CLI_TOKEN`）か実行時に渡す。
+- 記憶の保持期間: 公式ヘルプは「最長 18 か月」、Gemini Apps Privacy Hub は
+  「削除するまで保存」と記述が矛盾している（自動失効を断定しない）。
+
 ## 落とし穴
 
 - YAML の `!!js` にバッククォート式を裸で書かない。`!!js '`...`'` と単一引用で囲む。

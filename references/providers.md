@@ -241,6 +241,15 @@ opencode のスラッシュコマンド `/dsh <指示>` からも呼べる。
   回避するため、`opencode-go`（`openai-completions`）から独立した `opencode-go-responses`
   （`api: openai-responses`、`https://opencode.ai/inference/go/openai/v1`）へ分離し、
   `web` プロファイルの既定モデル・subagent 許可モデルへ設定した。
+- **Google の 3 経路（2026-12-08）**: `google`（直接 Gemini API、`GOOGLE_API_KEY`）と
+  `console-google`（Console の管理カタログを `/inference/anthropic` 経由で利用、`OPENCODE_CONSOLE_TOKEN`）と
+  `console-google-byok`（Console BYOK 接続を `/inference/custom/<conn_id>` 経由で利用、同じく Console トークン）は別物。
+  BYOK 側でモデルを有効にしても管理カタログ側の有効化にはならず、`console-google` は 402/403
+  （DSH では「クォータを使い切りました」と表示）になることがある。
+  BYOK 接続を DSH から使う場合は `api: google-generative-ai`、`baseURL: https://opencode.ai/inference/custom/<conn_id>`、
+  モデル ID は Console の表示どおりに設定する（ゲートウェイのパスは `/models/<id>:generateContent`）。
+  モデル一覧の `GET .../models` はゲートウェイでサポートされないため `list_models` を使う。
+  詳細は Mnemon Document「2026-12-08 Gemini Neon の経路切り分けと Console BYOK 接続」。
 
 ## Antigravity
 

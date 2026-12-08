@@ -250,7 +250,8 @@ CLI: `agy`（`/home/<user>/.local/bin/agy`）、GUI: `/opt/antigravity/antigravi
 
 ```bash
 agy -p "review the diff in this repo" --output-format text
-agy -p "plan the change" --model gemini-4-neon-high
+agy -p "fix the failing test" --model gemini-4-neon-medium   # 既定
+agy -p "design the migration" --model gemini-4-neon-high     # 深い推論のみ
 agy --mode plan -p "..."
 agy models
 agy usage
@@ -269,12 +270,20 @@ agy usage
 
 ### 5 時間・週次枠を守る
 
-- 枠は「5 時間」と「週次」の二重。重い Neon High を数回回すと週次が大きく減る、
-  という報告がある（具体的な % は公式未公開）。
+- 枠は「5 時間」と「週次」の二重。`agy usage --json` で残量を取得できる。
+- 週次枠の実測（2026-12-08、同一の短いプロンプト 1 回ずつ）: Neon Medium −0.06 pt、
+  Neon High −0.06 pt、Orchestrator (Neon) −1.0 pt。Orchestrator は短いタスクでは
+  固定オーバーヘッドが支配的で、単独 Neon の約 16 倍を消費した。
+- 既定は `gemini-4-neon-medium`。深い推論が要るときだけ `-high`
+  （Intelligence Index は medium 55 / high 60、出力トークンは約 1.2 倍、
+  xhigh は単純タスクで過剰思考の恐れがあり Google も非推奨）。
+- Orchestrator (Neon) は公式には「Neon が計画・Hydrogen が実行」でクォータが
+  長持ちするとされるが、短いタスクの実測は上記のとおり不利。
+  長い多段タスクで効果を測ってから使う。
 - プロジェクト直下に `.antigravityignore` を置く。`agy` 1.5.24 のバイナリに
   文字列があり、機能として存在する。テンプレート:
   `~/.config/opencode/templates/antigravityignore`。
-- 軽い確認・定型作業は Hydrogen / Low、設計・監査だけ Neon / High。
+- 軽い確認・定型作業は Hydrogen / Low、通常の作業は Neon / Medium、設計・監査は Neon / High。
 - 1 タスク 1 スレッド。長くても 150k トークン前で切り、別件は `/btw`。
 - `agy --agent` のカスタムエージェントは消費が重いという報告がある
   （4 倍という数字は未検証）。薄い `AGENTS.md` ＋ Skills でデフォルトを使う。
@@ -283,6 +292,8 @@ agy usage
   `gemini-proxy.py relay-dir` で `HANDOFF.md` / `in` / `out` を作り、
   `gemini-proxy.py relay --surface task` でバッチ化する。
 - 記事: `29meat_ai` の 2128851836249534940（引用 2128848104590020983）。
+- 参考: [Gemini 4 Neon in Google Antigravity](https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/)、
+  [Gemini 4 Neon effort levels](https://www.orcarouter.ai/blog/gemini-4-neon-effort-levels)（2026-11 の実測）。
   `.antigravityignore` と `useG1Credits` はローカルで確認済み。
 
 ## Google Colab CLI と Colab 上の Antigravity CLI

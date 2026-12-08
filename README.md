@@ -169,7 +169,7 @@ PY
 3. **Phase 3（2026-11-14 実施）**: サブエージェント定義を `agents/` に中立形式で集約し、
    `bin/agents-sync.rs` で opencode の agents を生成（往復一致を確認）。MCP を `mcp.json` に
    単一ソース化し `bin/mcp-sync.rs` で両ハーネスを検証（15 サーバ）。DSH の agent-preset
-   パッチ生成も実装し、`--dump-config` で本文の完全一致を確認。`bin/check.sh` で統合検査。
+   パッチ生成も実装し、`--dump-config` で本文の完全一致を確認。`bin/check.rs` で統合検査。
 
 ## 変更履歴
 
@@ -180,5 +180,5 @@ PY
 - 2026-11-13: Phase 2。`AGENTS.md` を共通コア（28KB）と opencode 固有（9.5KB）に分割。
   合計 37.5KB（旧 44.5KB）。
 - 2026-11-14: Phase 3。サブエージェント正本 `agents/`（5体）、MCP 単一ソース `mcp.json`
-  （15サーバ）、生成・検証 `bin/`（agents-sync.rs / mcp-sync.rs / check.sh）を追加。
+  （15サーバ）、生成・検証 `bin/`（agents-sync.rs / mcp-sync.rs / check.rs）を追加。
   opencode の agents を生成物へ置換（markdownlint 0 issues）。

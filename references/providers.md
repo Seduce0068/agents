@@ -174,6 +174,12 @@ opencode run -m google/gemini-2.5-flash-lite "Reply with exactly: GEMINI_OK"
   `gemini-2.5-flash-lite` → `gemini-3.6-flash` → `gemini-4-hydrogen` → `gemini-3.8-flash` に更新し、
   `--stdin` に対応した（`GEMINI_API_OK` 1.57s 実測）。
   `worker-dispatch --profile gemini-api` / `gemini-pro` / `--allow-gemini-fallback` から自動分散へ組み込み済み。
+- **Prepay の落とし穴（2026-12-08）**: 前払い残高と GCP/プロモーションクレジットは別勘定。クレジットは
+  前払い残高を補充せず、利用料の計上時に**対象料金だけ**を相殺する。公式には $5 以上の前払い残高が
+  クレジット引き当ての前提（[公式ブログ](https://blog.google/innovation-and-ai/technology/developers-tools/google-cloud-credits-gdp-ai-studio/)）。
+  前払いが 0 以下になるとクレジットの引き当ても止まり、券が残ったまま 402 `prepayment credits are depleted` になる。
+  再開にはマイナス解消後も $5 相当以上が残る額を入れる。詳細は Mnemon Document
+  「Gemini API Prepay と Google Cloud クレジットの引き当て仕組み（2026-12-08）」。
 
 ## DSH（DeepSeek Harness）
 

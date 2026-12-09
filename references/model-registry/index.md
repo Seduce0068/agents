@@ -1,6 +1,6 @@
 # モデルレジストリ
 
-最終更新: 2026-12-07T09:45:51+09:00（`opencode-go/hy4-flash` を candidate 登録し `deepseek-v4.1-flash` との使い分けを反映）
+最終更新: 2026-12-10T00:35:00+09:00（`opencode-go/muse-ember-1.1-free` を candidate 登録）
 
 swarm 系スキルがサブエージェントのモデルを選ぶときの参照先。
 運用手順は [README.md](README.md) を参照。
@@ -47,6 +47,7 @@ DSH のサブエージェント設定に登録され、実際に選択できる�
 | [console-nvidia/nemotron-3.5-lightning-30b-a3b](models/console-nvidia-nemotron-3.5-lightning.md) | active | 2026-11-30 | 未確認（NIM 無料条件は未検証） |
 | [opencode-go/step-5](models/step-5.md) | candidate | 2026-12-01 | 1 / 2.7 USD per 1M（公式カタログ値、実測なし） |
 | [opencode-go/hy4-flash](models/hy4-flash.md) | candidate | 2026-12-07 | 0.07 / 0.281 USD per 1M（公式・ピーク倍率なし・DSH headless 疎通済み 14.33s） |
+| [opencode-go/muse-ember-1.1-free](models/muse-ember-1.1-free.md) | candidate | 2026-12-10 | 0 / 0 USD per 1M（上流公式・期間限定。DSH 未登録・未疎通） |
 
 `list_subagent_models` の provider は `console-google` / `console-nvidia` で、
 DSH の GUI（プラグイン → サブエージェント → エージェントが選択可能なモデル）から

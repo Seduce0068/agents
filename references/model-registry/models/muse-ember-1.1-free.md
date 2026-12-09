@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: "muse-ember-1.1-free"
-description: "opencodeGO 上流カタログに追加された Meta Muse Ember 1.1 Free。DSH 側は未登録・未疎通のため candidate"
+description: "opencodeGO 上流カタログに追加された Meta Muse Ember 1.1 Free。DSH 登録・probe 済み"
 tags:
   - model
   - opencode-go
@@ -11,21 +11,21 @@ generated:
   by: dsh-agent
   at: "2026-12-10T00:35:00+09:00"
 verified:
-  at: "2026-12-10T00:56:00+09:00"
-status: candidate
+  at: "2026-12-10T01:23:32+09:00"
+status: active
 ---
 
 ## 登録情報
 
 | 項目 | 値 |
 | --- | --- |
-| モデル ID | `opencode-go/muse-ember-1.1-free`（予定。DSH 未登録） |
+| モデル ID | `opencode-go-responses/muse-ember-1.1-free` |
 | Canonical ID | `meta/muse-ember-1.1` |
 | 表示名 | Muse Ember 1.1 Free |
-| プロバイダ | opencode-go |
-| 状態 | candidate（上流 API と Console Go 画面で存在確認。`list_subagent_models` と `cordis.patch.yml` には未反映） |
+| プロバイダ | `opencode-go-responses`（`api: openai-responses`） |
+| 状態 | active（DSH `allowedModels` と `agent-default-model` に設定済み。明示指定・既定の双方で probe 成功） |
 | 初回確認 | 2026-12-10 |
-| 最終検証 | 2026-12-10T00:56:00+09:00 |
+| 最終検証 | 2026-12-10T01:23:32+09:00 |
 
 ## 特性
 
@@ -42,7 +42,7 @@ status: candidate
 | 学習利用 / ZDR | `training: false` / `zdr: false` / `limited_regions: true` | models API | 公式 |
 | 応答速度 | 未計測 | - | 未確認 |
 | Go サブスク枠 | Console の Go タブに `Muse Ember 1.1 Free` が `New` / `Limited time` 付きで表示。usage / cost は `∞` 表示 | Console 画面（ユーザー提示画像） | 確認済み |
-| DSH 疎通 | 未実施（このセッションの `list_subagent_models` に存在しない） | 実測 | 確認済み（未登録） |
+| DSH 疎通 | `list_subagent_models` に表示。明示指定 probe で `MUSE_EMBER_PROBE_OK`、モデル未指定（既定モデル）probe で `DEFAULT_MODEL_PROBE_OK` を確認 | DSH 実測（2026-12-10） | 実測 |
 
 ## コスト / クオータ（スナップショット）
 
@@ -59,21 +59,28 @@ status: candidate
 - **上流 OpenCode Go**: `muse-ember-1.1-free` が models API に存在する。
 - **Console Go 画面**: Go タブに `Muse Ember 1.1 Free` が表示され、
   `New` / `Limited time` バッジ、usage / cost `∞` を確認。
-- **DSH このセッション**: `list_subagent_models` の `opencode-go` は
-  `beam-contributor` / `deepseek-v4.1-flash` / `iceman-contributor-free` / `hy4-flash` のみ。
-- **DSH 設定**: `~/.dsh/cordis.patch.yml` の `opencode-go` / `opencode-go-responses` の
-  `models` 配列に未登録。
-- **モデルレジストリ**: 2026-12-10 に candidate として登録。active へは昇格させない。
+- **DSH このセッション**: `list_subagent_models` の `opencode-go-responses` に
+  `muse-ember-1.1-free` が表示される。
+- **DSH 設定**: `~/.dsh/cordis.patch.yml` の `opencode-go-responses.models` に登録し、
+  `~/.dsh/profiles/web/cordis.patch.yml` の `allowedModels` に追加済み。
+- **既定モデル**: 同 profile の `agent-default-model` が
+  `opencode-go-responses/muse-ember-1.1-free` になっている。
+- **初期登録エラー**: 初期値は `input: ["text", "image/jpeg", ...]` で、
+  DSH schema の `"text" | "image"` に反して 01:10:53 に `ValidationError` が出た。
+  `input: ["text", "image"]` に修正後、01:17 の再起動でエラーは解消した。
+- **モデルレジストリ**: 2026-12-10 に candidate として登録し、probe 成功後に active へ昇格。
 
 ## 調査 TODO
 
-- [ ] DSH GUI で `muse-ember-1.1-free` を `opencode-go` または `opencode-go-responses` へ追加する。
-- [ ] `/responses` 推奨ルートでツール呼び出しを含む probe を 1 件通す。
 - [ ] 実リクエストの `cost_usd`、429 有無、期間限定終了日を記録する。
-- [ ] 使い分けが確認できたら `active` へ昇格する。
+- [ ] 長時間・大量の subagent 実行で 429 や品質低下がないか確認する。
 
 ## 更新履歴
 
 - 2026-12-10 00:35: 上流 models API のメタデータと、DSH 側の未登録事実を記録し candidate として作成。
 - 2026-12-10 00:56: ユーザー提示の Console Go 画面で `New` / `Limited time` / usage・cost `∞` を確認し、
   Go サブスク枠で提供されている事実を追記。DSH 側未登録のため status は candidate を維持。
+- 2026-12-10 01:10:53: 登録直後の `input` 値が DSH schema に反し `ValidationError`。
+- 2026-12-10 01:16–01:17: `input` を `["text", "image"]` へ修正し、DSH web service を再起動。
+  以後、同一の validation error は発生していない。
+- 2026-12-10 01:23: 明示指定 probe と既定モデル probe の成功を確認し、active へ昇格。

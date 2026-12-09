@@ -1,6 +1,6 @@
 # モデルレジストリ
 
-最終更新: 2026-12-10T00:35:00+09:00（`opencode-go/muse-ember-1.1-free` を candidate 登録）
+最終更新: 2026-12-10T01:23:32+09:00（`opencode-go-responses/muse-ember-1.1-free` を active へ昇格）
 
 swarm 系スキルがサブエージェントのモデルを選ぶときの参照先。
 運用手順は [README.md](README.md) を参照。
@@ -14,11 +14,12 @@ DSH のサブエージェント設定に登録され、実際に選択できる�
 | --- | --- | --- | --- |
 | [deepseek-v4.1-flash](models/deepseek-v4.1-flash.md) | active | 2026-11-28 | 0.02410233 USD |
 | [iceman-contributor-free](models/iceman-contributor-free.md) | active | 2026-12-06 | 未確認（無料。使用実績は疎通 1 回のみ） |
+| [muse-ember-1.1-free](models/muse-ember-1.1-free.md) | active | 2026-12-10 | 未確認（上流公式価格 0 USD。期間限定。DSH probe 成功） |
 | [subq-savant-1.4-free](models/subq-savant-1.4-free.md) | active | 2026-12-06 | 疎通確認済み（`opencode-go-responses` 経由、`/responses` 必須・cost_usd 未計測） |
 
-**サブエージェントの既定モデル（`subagent-model-selection-settings.defaultModel`）は
-`opencode-go/beam-contributor`（`profiles/web/cordis.patch.yml` 実設定と整合。直前の疎通確認済みは
-`opencode-go/iceman-contributor-free` および `opencode-go-responses/subq-savant-1.4-free`）。**
+**エージェント既定モデル（`agent-default-model`）は
+`opencode-go-responses/muse-ember-1.1-free`（`profiles/web/cordis.patch.yml` 実設定と整合。
+2026-12-10 にモデル未指定の probe で成功を確認済み）。**
 既定モデルが廃止されると、モデル未指定の子が
 全滅する（2026-12-06 に `beam-free` で 6 子連続失敗）。子を起動する前に
 本表の `verified.at` が 30 日以内であることを確認し、疑わしければ 1 回 probe する。
@@ -47,7 +48,6 @@ DSH のサブエージェント設定に登録され、実際に選択できる�
 | [console-nvidia/nemotron-3.5-lightning-30b-a3b](models/console-nvidia-nemotron-3.5-lightning.md) | active | 2026-11-30 | 未確認（NIM 無料条件は未検証） |
 | [opencode-go/step-5](models/step-5.md) | candidate | 2026-12-01 | 1 / 2.7 USD per 1M（公式カタログ値、実測なし） |
 | [opencode-go/hy4-flash](models/hy4-flash.md) | candidate | 2026-12-07 | 0.07 / 0.281 USD per 1M（公式・ピーク倍率なし・DSH headless 疎通済み 14.33s） |
-| [opencode-go/muse-ember-1.1-free](models/muse-ember-1.1-free.md) | candidate | 2026-12-10 | 0 / 0 USD per 1M（上流公式・Console Go 画面で確認。期間限定。DSH 未登録・未疎通） |
 
 `list_subagent_models` の provider は `console-google` / `console-nvidia` で、
 DSH の GUI（プラグイン → サブエージェント → エージェントが選択可能なモデル）から

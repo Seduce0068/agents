@@ -26,6 +26,7 @@
 | CLI/MCP・知識/セッション検索時 | `~/.agents/references/mcp.md`, `~/.agents/references/rag-usage.md`, `~/.agents/references/agent-memory.md` |
 | Rust・スクリプト実装時 | `~/.agents/references/scripting-rust.md` |
 | 品質ゲート・定期自動実行設計時 | `~/.agents/references/harness-codebase-quality.md`, `~/.agents/references/scheduled-automation.md` |
+| ルール・スキル eval・AST codemod 設計時 | `~/.agents/references/harness-codebase-quality.md`, `~/.agents/references/skills-policy.md` |
 
 <metadata>
 

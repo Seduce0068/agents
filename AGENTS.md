@@ -27,6 +27,7 @@
 | ツール・ライブラリ・依存追加時 | `references/dependencies.md` |
 | 変更後の標準検証・テスト整合性判断時 | `references/verification.md`, `references/verification-integrity.md` |
 | 品質ゲート設計・定期自動実行の設計/棚卸し時 | `references/harness-codebase-quality.md`, `references/scheduled-automation.md` |
+| ルール・スキル eval・AST codemod 設計時 | `references/harness-codebase-quality.md`, `references/skills-policy.md` |
 | AI への判断委任設計時 | `references/qa-judgment-delegation.md` |
 | 公開リポ commit/push・deploy・ガードレール設計時 | `references/lean-guardrails.md` |
 | コミット前（Betterleaks）・公開前サニタイズ時 | `references/secrets.md`, `references/public-sanitization.md` |

@@ -80,3 +80,38 @@ status: draft
   - Skill / Playbook / Principle の分離
 - 移植する場合も、**このリポジトリの lint・テスト・CI に接続できる形**に変換する。
   文章を増やすだけの移植はしない。
+
+## rule / skill eval（2026-12-09 採用）
+
+出典: lauren (@poteto) の [software factory 投稿](https://x.com/poteto/status/2130046873268334977)。
+判定は**条件付きで使える**。商品や思想として導入するのではなく、既存ハーネスへのチェックリストとして扱う。
+
+### 採用する順序
+
+1. CI gate / test gate を必須条件として維持する。
+2. Betterleaks / policy-guard を deterministic gate として維持する。
+3. rules / skills は eval 結果が出るまで常設ルールへ昇格させない。
+4. 死にコード・古い API は、ゲートが緑の状態で削除する。
+5. codemod は AST / syntax tree ベースに限定し、find-and-replace の一括置換は使わない。
+6. Orca / Hermes / Freehand は追加導入対象ではなく、DSH の補助・比較対象として扱う。
+
+### eval プロトコル
+
+ルールまたはスキルを追加・変更する前に、1 repo で before / after を測る。
+
+| 指標 | 定義 | 未計測時の扱い |
+| --- | --- | --- |
+| CI 成功率 | must-pass gate の成功率（可能なら直近 10 PR） | サンプル不足と明記 |
+| revert 件数 | 直近 30 commit の revert / 再修正数 | 0 件でも母数を併記 |
+| token 使用量 | 同一タスクの入力・出力token、または compaction 回数 | 計測器が無ければ未計測 |
+| human intervention | 承認・手修正・やり直しの回数 | 記録が無ければ未計測 |
+| eval 結果 | ルール／スキル有効・無効の判別結果 | 判別不能なら採用しない |
+
+合格条件は、既存の期待値を弱めない、セキュリティ gate を無効化しない、revert と手修正が増えない、
+CI 成功率が下がらないこと。いずれかを満たさない場合は採用せず、退避した設定へ戻す。
+
+### 判断の境界
+
+- 判断を deterministic な型・lint・test・CI へ移せるものは、散文ルールにせずゲートへ実装する。
+- どうしても agent 判断が残る場合だけ rules / skills を使い、eval で効果を確認する。
+- テストを通すための期待値変更・skip・一括 snapshot 更新は eval の不合格扱いにする。

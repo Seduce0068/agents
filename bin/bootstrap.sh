@@ -187,6 +187,9 @@ else
 fi
 
 phase "3. Rust / rust-script"
+if [[ -d "$HOME/.cargo/bin" && ":$PATH:" != *":$HOME/.cargo/bin:"* ]]; then
+  export PATH="$HOME/.cargo/bin:$PATH"
+fi
 if [[ "$SKIP_RUST" -eq 1 || "$PROFILE" != "full" ]]; then
   log "skip（full プロファイルで導入）"
 else
@@ -199,6 +202,7 @@ else
       log "rustup を導入します"
       if [[ "$APPLY" -eq 1 ]]; then
         curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+        export PATH="$HOME/.cargo/bin:$PATH"
       else
         log "[dry-run] rustup installer"
       fi
@@ -301,10 +305,26 @@ phase "7. MCP / agents sync"
 if [[ "$SKIP_SYNC" -eq 1 ]]; then
   log "skip"
 elif ! have rust-script; then
-  fail "rust-script がないため mcp-sync / agents-sync を実行できません"
+  if [[ "$PROFILE" == "minimal" || "$SKIP_RUST" -eq 1 ]]; then
+    log "SKIP rust-script 未導入のため mcp-sync / agents-sync をスキップしました（同期するには --profile full または rust-script 導入後に再実行）"
+  else
+    fail "rust-script がないため mcp-sync / agents-sync を実行できません"
+  fi
+  if [[ -f "$AGENTS_HOME/bin/link-skills.py" ]]; then
+    run python3 "$AGENTS_HOME/bin/link-skills.py"
+  fi
 else
-  run rust-script "$AGENTS_HOME/bin/mcp-sync.rs" --check || fail "mcp-sync --check"
-  run rust-script "$AGENTS_HOME/bin/mcp-sync.rs" --apply
+  if [[ ! -f "$AGENTS_HOME/mcp.json" ]]; then
+    if [[ -f "$AGENTS_HOME/mcp.example.json" ]]; then
+      log "SKIP $AGENTS_HOME/mcp.json が未配置のため mcp-sync をスキップしました"
+      log "  初期配置: cp \"$AGENTS_HOME/mcp.example.json\" \"$AGENTS_HOME/mcp.json\""
+    else
+      log "SKIP $AGENTS_HOME/mcp.json が見つからないため mcp-sync をスキップしました"
+    fi
+  else
+    run rust-script "$AGENTS_HOME/bin/mcp-sync.rs" --check || fail "mcp-sync --check"
+    run rust-script "$AGENTS_HOME/bin/mcp-sync.rs" --apply
+  fi
   run rust-script "$AGENTS_HOME/bin/agents-sync.rs" --check || fail "agents-sync --check"
   run rust-script "$AGENTS_HOME/bin/agents-sync.rs" --apply
   if [[ -f "$AGENTS_HOME/bin/link-skills.py" ]]; then
@@ -313,19 +333,26 @@ else
 fi
 
 phase "8. Secret checklist"
-if [[ -f "$AGENTS_HOME/mcp.json" ]]; then
+if [[ ! -f "$AGENTS_HOME/mcp.json" ]]; then
+  if [[ -f "$AGENTS_HOME/mcp.example.json" ]]; then
+    log "SKIP $AGENTS_HOME/mcp.json が未配置のため秘密チェックをスキップしました"
+    log "  初期配置: cp \"$AGENTS_HOME/mcp.example.json\" \"$AGENTS_HOME/mcp.json\""
+  else
+    log "SKIP $AGENTS_HOME/mcp.json が見つからないため秘密チェックをスキップしました"
+  fi
+else
   while IFS= read -r name; do
     [[ -n "$name" ]] || continue
     if ! printenv "$name" >/dev/null 2>&1; then
       MISSING_SECRETS+=("$name")
     fi
   done < <(grep -oE '\{env:[A-Z0-9_]+\}' "$AGENTS_HOME/mcp.json" | sed 's/{env://; s/}//' | sort -u)
-fi
-if [[ ${#MISSING_SECRETS[@]} -eq 0 ]]; then
-  log "env 参照の不足なし"
-else
-  log "不足している環境変数（値は表示しない）:"
-  for name in "${MISSING_SECRETS[@]}"; do log "  - $name"; done
+  if [[ ${#MISSING_SECRETS[@]} -eq 0 ]]; then
+    log "env 参照の不足なし"
+  else
+    log "不足している環境変数（値は表示しない）:"
+    for name in "${MISSING_SECRETS[@]}"; do log "  - $name"; done
+  fi
 fi
 
 phase "9. Validate"
@@ -335,14 +362,27 @@ else
   for cmd in git curl jq rg node npm; do
     if have "$cmd"; then log "OK   $cmd"; else fail "$cmd がない"; fi
   done
-  for cmd in dsh opencode rust-script; do
+  for cmd in dsh opencode; do
     if have "$cmd"; then log "OK   $cmd: $("$cmd" --version 2>/dev/null | head -1)"; else fail "$cmd がない"; fi
   done
+  if have rust-script; then
+    log "OK   rust-script: $(rust-script --version 2>/dev/null | head -1)"
+  elif [[ "$PROFILE" == "minimal" || "$SKIP_RUST" -eq 1 ]]; then
+    log "SKIP rust-script 未導入（--profile minimal / --skip-rust のため対象外）"
+  else
+    fail "rust-script がない"
+  fi
   if have opencode; then
     run opencode mcp list >/dev/null 2>&1 || fail "opencode mcp list"
   fi
   if [[ -x "$AGENTS_HOME/bin/check.rs" ]]; then
-    run "$AGENTS_HOME/bin/check.rs" --quiet || fail "agents check.sh"
+    if have rust-script; then
+      run "$AGENTS_HOME/bin/check.rs" --quiet || fail "agents check.rs"
+    elif [[ "$PROFILE" == "minimal" || "$SKIP_RUST" -eq 1 ]]; then
+      log "SKIP check.rs（rust-script 未導入のためスキップ）"
+    else
+      fail "rust-script がないため check.rs を実行できません"
+    fi
   fi
 fi
 
@@ -374,6 +414,9 @@ REPORT="$REPORT_DIR/$(date +%Y-%m-%d-%H%M%S).md"
   echo
   echo "## Next steps"
   echo
+  if [[ ! -f "$AGENTS_HOME/mcp.json" && -f "$AGENTS_HOME/mcp.example.json" ]]; then
+    echo "- [ ] \`cp $AGENTS_HOME/mcp.example.json $AGENTS_HOME/mcp.json\` で MCP 正本を初期配置する"
+  fi
   echo "- [ ] 不足している環境変数を秘密管理から設定する"
   echo "- [ ] \`opencode mcp list\` と \`dsh --profile web --dump-config\` を確認する"
   echo "- [ ] \`~/.agents/bin/check.rs\` を通す"

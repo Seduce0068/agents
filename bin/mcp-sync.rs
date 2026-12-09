@@ -22,7 +22,11 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 fn home() -> PathBuf {
-    PathBuf::from(env::var("HOME").expect("HOME is required"))
+    env::var_os("HOME")
+        .filter(|v| !v.is_empty())
+        .or_else(|| env::var_os("USERPROFILE").filter(|v| !v.is_empty()))
+        .map(PathBuf::from)
+        .expect("HOME or USERPROFILE is required")
 }
 
 fn agents_root() -> PathBuf {

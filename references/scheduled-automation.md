@@ -69,6 +69,7 @@ status: stable
 | `dsh-update.timer` | 毎日 `03:00` | `~/.config/opencode/scripts/dsh-update.rs` |
 | `dsh-plugin-update.timer` | 毎日 `03:30` | `~/.config/opencode/scripts/dsh-plugin-update.rs` |
 | `auto-update-user.timer` | 毎日 `02:45` | `~/.local/share/auto-update/auto-update-user.rs` |
+| `auto-update-system.timer` | 毎日 `02:10` | `/usr/local/sbin/auto-update-system` |
 | `repo-deps-update.timer` | 毎日 `04:20` | `~/.local/share/repo-deps-auto/repo-deps-update --apply` |
 | `dsh-backup-offsite.timer` | 毎日 `04:00` | `~/document/deepseek-harness/default-workspace/passkey-gateway/scripts/backup-offsite.sh` |
 | `dsh-backup-r2.timer` | 毎日 `04:40` | `~/.dsh/scripts/backup-r2.sh` |

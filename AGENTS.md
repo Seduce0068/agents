@@ -38,7 +38,7 @@
 | agy での反復修正・会話再開・出力ズレ修正時 | `references/antigravity-iteration.md` |
 | 文書・ADR・公用文作成時 | `references/document-format.md`, `references/adr-scaffold.md`, `references/public-writing.md` |
 | Rust・スクリプト・userscript 実装時 | `references/scripting-rust.md` |
-| 環境前提確認・GUI 検証時 | `references/gui-verification.md` |
+| 環境前提確認・GUI 検証・非対話 sudo（`sudo -n`）／root 権限操作時 | `references/gui-verification.md` |
 | 割り込み退避・長尺セッション分割/圧縮時 | `references/context-management.md` |
 | 記憶・ナレッジ検索（ragcore/過去ログ/Obsidian）時 | `references/agent-memory.md`, `references/rag-usage.md`, `references/knowledge-management.md` |
 | MCP 操作/同期・Skill vs MCP 責務判断時 | `references/mcp.md`, `references/skills-over-mcp.md` |

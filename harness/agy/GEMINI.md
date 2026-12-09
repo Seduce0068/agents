@@ -20,6 +20,7 @@
 | 委譲・負荷分散・プロバイダ選定時 | `~/.agents/references/free-capacity-routing.md`, `~/.agents/references/agent-bridge.md` |
 | 設計・技術選定・提案評価時 | `~/.agents/references/proposal-review.md`, `~/.agents/references/agent-framing.md` |
 | 変更後の検証・テスト整合性判断時 | `~/.agents/references/verification.md`, `~/.agents/references/verification-integrity.md` |
+| 非対話 sudo（`sudo -n`）・root 権限操作時 | `~/.agents/references/gui-verification.md` |
 | コミット前（Betterleaks）・公開前 | `~/.agents/references/secrets.md`, `~/.agents/references/public-sanitization.md` |
 | 公開リポ操作・ガードレール設計時 | `~/.agents/references/lean-guardrails.md` |
 | CLI/MCP・知識/セッション検索時 | `~/.agents/references/mcp.md`, `~/.agents/references/rag-usage.md`, `~/.agents/references/agent-memory.md` |

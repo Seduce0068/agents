@@ -27,6 +27,7 @@
 | Rust・スクリプト実装時 | `~/.agents/references/scripting-rust.md` |
 | 品質ゲート・定期自動実行設計時 | `~/.agents/references/harness-codebase-quality.md`, `~/.agents/references/scheduled-automation.md` |
 | ルール・スキル eval・AST codemod 設計時 | `~/.agents/references/harness-codebase-quality.md`, `~/.agents/references/skills-policy.md` |
+| 現行スキルで対応できない専門作業・退避スキル復活時 | `~/.agents/archive/skills/index.md` |
 
 <metadata>
 

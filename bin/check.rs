@@ -21,7 +21,11 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 
 fn home() -> PathBuf {
-    env::var_os("HOME").map(PathBuf::from).unwrap_or_default()
+    env::var_os("HOME")
+        .filter(|v| !v.is_empty())
+        .or_else(|| env::var_os("USERPROFILE").filter(|v| !v.is_empty()))
+        .map(PathBuf::from)
+        .unwrap_or_default()
 }
 
 struct Reporter {
@@ -66,14 +70,25 @@ fn last_line(text: &str) -> String {
         .to_string()
 }
 
+fn is_executable(meta: &fs::Metadata) -> bool {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        meta.is_file() && meta.permissions().mode() & 0o111 != 0
+    }
+    #[cfg(not(unix))]
+    {
+        meta.is_file()
+    }
+}
+
 fn which(program: &str) -> bool {
-    use std::os::unix::fs::PermissionsExt;
     env::var_os("PATH")
         .map(|paths| {
             env::split_paths(&paths).any(|dir| {
                 let candidate = dir.join(program);
                 fs::metadata(&candidate)
-                    .map(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
+                    .map(|m| is_executable(&m))
                     .unwrap_or(false)
             })
         })
@@ -361,10 +376,7 @@ fn main() -> ExitCode {
                         .unwrap_or("?")
                         .to_string();
                     let executable = fs::metadata(&path)
-                        .map(|m| {
-                            use std::os::unix::fs::PermissionsExt;
-                            m.permissions().mode() & 0o111 != 0
-                        })
+                        .map(|m| is_executable(&m))
                         .unwrap_or(false);
                     if executable {
                         reporter.say(&format!("  OK   .githooks/{name}"));

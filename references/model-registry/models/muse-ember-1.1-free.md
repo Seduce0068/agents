@@ -11,7 +11,7 @@ generated:
   by: dsh-agent
   at: "2026-12-10T00:35:00+09:00"
 verified:
-  at: "2026-12-10T00:35:00+09:00"
+  at: "2026-12-10T00:56:00+09:00"
 status: candidate
 ---
 
@@ -23,9 +23,9 @@ status: candidate
 | Canonical ID | `meta/muse-ember-1.1` |
 | 表示名 | Muse Ember 1.1 Free |
 | プロバイダ | opencode-go |
-| 状態 | candidate（上流 API に存在。`list_subagent_models` と `cordis.patch.yml` には未反映） |
+| 状態 | candidate（上流 API と Console Go 画面で存在確認。`list_subagent_models` と `cordis.patch.yml` には未反映） |
 | 初回確認 | 2026-12-10 |
-| 最終検証 | 2026-12-10T00:35:00+09:00 |
+| 最終検証 | 2026-12-10T00:56:00+09:00 |
 
 ## 特性
 
@@ -41,6 +41,7 @@ status: candidate
 | 推奨 API | `responses` | models API | 公式 |
 | 学習利用 / ZDR | `training: false` / `zdr: false` / `limited_regions: true` | models API | 公式 |
 | 応答速度 | 未計測 | - | 未確認 |
+| Go サブスク枠 | Console の Go タブに `Muse Ember 1.1 Free` が `New` / `Limited time` 付きで表示。usage / cost は `∞` 表示 | Console 画面（ユーザー提示画像） | 確認済み |
 | DSH 疎通 | 未実施（このセッションの `list_subagent_models` に存在しない） | 実測 | 確認済み（未登録） |
 
 ## コスト / クオータ（スナップショット）
@@ -56,6 +57,8 @@ status: candidate
 ## 利用可否
 
 - **上流 OpenCode Go**: `muse-ember-1.1-free` が models API に存在する。
+- **Console Go 画面**: Go タブに `Muse Ember 1.1 Free` が表示され、
+  `New` / `Limited time` バッジ、usage / cost `∞` を確認。
 - **DSH このセッション**: `list_subagent_models` の `opencode-go` は
   `beam-contributor` / `deepseek-v4.1-flash` / `iceman-contributor-free` / `hy4-flash` のみ。
 - **DSH 設定**: `~/.dsh/cordis.patch.yml` の `opencode-go` / `opencode-go-responses` の
@@ -72,3 +75,5 @@ status: candidate
 ## 更新履歴
 
 - 2026-12-10 00:35: 上流 models API のメタデータと、DSH 側の未登録事実を記録し candidate として作成。
+- 2026-12-10 00:56: ユーザー提示の Console Go 画面で `New` / `Limited time` / usage・cost `∞` を確認し、
+  Go サブスク枠で提供されている事実を追記。DSH 側未登録のため status は candidate を維持。

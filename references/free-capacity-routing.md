@@ -72,3 +72,16 @@ Claude の役割と GPT の採否は未定。
   未活性なので、レビューは opencode の無料ワーカーへ。
 - DSH の `trial` は 2026-12-05 時点で 120 秒応答なし。`agentrouter` は
   headless アプリではない。無料の DSH 経路は未確立。
+
+## Gemini Task 補完と `agy` 枠監視メモ（2026-12-09 追記）
+
+- **Gemini Task（Neon）の役割**: `agy` や Gemini API と別枠かつ緩いクオータを活かし、
+  重い最適化案出し・横断レビュー・大量トリアージ・Cold Catalog（外部スキル索引）の司書照合を優先委譲する。
+  なお **Neon 原則** とし、意図しない Hydrogen 自動切替に注意する。
+- **`agy` 認証・残量・安定化**: ヘッドレス環境のログインはタイムアウトしない `agy acp --login` を使う。
+  `agy usage` はタブ区切り（残量%・UTC 時刻）のため、使用率表示時は `100 - 残量%` へ反転・JST 変換し、
+  リセットが `1970-01-01` の未設定行は除外する。プロキシ環境で `agy -p` が HTTP/2 `EOF` で落ちる場合は
+  `GODEBUG=http2client=0` を付与する。長期認証維持には Personal Mode OAuth
+  （`authProviderType: "google_credentials"`）や Colab 標準組込み `agy` も併用候補とする。
+- **Antigravity 2026-12-01 規約境界**: 無改変 `agy` の外部ハーネス起動・`agy -p`・ACP ラップは明示許可。
+  生 OAuth トークン抽出・生モデル代理プロキシ・アカウント共有は禁止。

@@ -58,13 +58,20 @@
 ### スキル
 
 1. `~/.agents/skills/<name>/` を `~/.agents/archive/skills/<name>/` へ移動する
-2. 台帳を `archived` にする
+2. `~/.agents/archive/skills/index.md` に 1 行索引（名前・用途要約・元ソース）を追記する
+3. 台帳を `archived` にする
+
+外部スキルパックを一括取り込みする場合は、常時コンテキスト汚染と判定渋滞を防ぐため、
+直近で使う少数（同時 `measuring` 上限目安: 3〜5 件）のみ `skills/` に残し、
+残りは導入時点で最初から `archive/skills/` へ退避して `archive/skills/index.md` に登録する。
 
 ## 再取り込み
 
-1. `disabled: true` を外す / バイナリを戻す / スキルを戻す
-2. DSH を再起動する
-3. 台帳の状態を `measuring` に戻し、期限を引き直す
+1. スキルの場合は `.skill-lock.json` や `archive/skills/index.md` の元ソースと差分・鮮度を確認し、
+   陳腐化していれば最新へ更新する
+2. `disabled: true` を外す / バイナリを戻す / スキルを `skills/` へ戻す（索引から除外）
+3. DSH を再起動する（MCP 変更時）
+4. 台帳の状態を `measuring` に戻し、期限を引き直す
 
 ## 判定
 

@@ -127,10 +127,11 @@ CI 成功率が下がらないこと。いずれかを満たさない場合は�
 - **昇格 3 条件・新鮮文脈検証・90 日退役**: 「検証済みの成功」「名前付き失敗パターン」「除外した行き止まり」の
   3 点が揃わない知見はスキル化せずメモ留めとする。昇格直後は生成時の履歴を渡さない別コンテキストで検証し、
   名前付き配線がなく 90 日未使用のスキルは Warm Archive へ退役する。
-- **3 層アーカイブ ＋ Neon 司書（Cold Catalog）**: 巨大スキルカタログはローカルへ全展開せず、
-  Active（`skills/`）／Warm Archive（既検証の休眠枠）／Cold Catalog（`name / description / license / url` の
-  軽量索引）に隔離する。Gemini Task（Neon）が直近案件と照合して候補のみ原文取得・ライセンス／セキュリティ検品の
-  上で人間に昇格提案する。
+- **3 層アーカイブ ＋ Neon 自律司書（Cold Catalog）**: 巨大スキルカタログは `skills/` 直入れを禁止し、
+  Active／Warm Archive／Cold Catalog（探索・公開 Git・バックアップから完全除外した隔離配置、または軽量索引）に
+  分離する。既検証の Warm ⇄ Active の出し入れと、Cold の純プロンプト系（通信・実行なし・ライセンス確認済み）の
+  昇格は Neon 自律（人間全文レビュー不要）とし、実行・通信を伴う初見スキルのみ 3 行要約確認＋`policy-guard` で
+  実害を遮断する。
 - **ローカル軽量基盤の参照候補**: JSONL/CSV/Parquet/SQLite 集計は `duckdb`、Office/PDF の高速ローカル前処理は
   `firecrawl/anydoc`・`firecrawl/pdf-inspector`（MIT・純 Rust）、RAG 比較検証は `xerj-org/xerj`
   （`--embed-mode proxy`・外部送信無効化前提）を候補とする。

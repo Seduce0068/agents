@@ -31,3 +31,8 @@ tags:
 - **リモート側の force update 検出時**: `git fetch` の結果、リモートが force update されていたら force push せずリモートを正とする。rebase / `git am`
   が多数競合する場合は無理に解消せず、自分の変更がリモート最新に既に含まれていないか確認し、重複コミットは破棄して不足分だけを再コミット・push する（ZenzaWatch で ahead 854 / behind 857
   の分岐となり、競合多数のためこの手順を適用した事例あり）。
+
+## ローカル公開前監査の補助 CLI（2026-12-09 追記）
+
+- 公開前の補助確認として `GitHubSecurityLab/gh-secure` の `ss`（Secret scanning）/ `vr`（Vulnerability alerts）/
+  `dep`（Dependabot）を選択利用できる。一律の `bp`（Branch protection）は自律 push 運用と競合するため適用しない。

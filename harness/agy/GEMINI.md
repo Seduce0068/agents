@@ -14,6 +14,7 @@
 - **リモート・クラウド確認:** PC/スマホの状態確認は `~/.local/bin/pc-cli`（読み取り専用・通知のみ）、Cloudflare の設定確認・監査は `~/.local/bin/cf-api`（`verify` / `capabilities` / `zone` / `tunnels` / `dns` は読み取り専用）と `cloudflare-audit` スキルを使う。トークン値は表示しない。
 - **定型作業の自動化・ゲート化:** 同じ注意や反復手作業が 2 回出たら散文追記ではなく lint・型・テスト・Rust スクリプト・CI ゲートまたは定期実行へ移す。
 - **PR 自己承認・自己マージ禁止:** PR を作成したハーネス自身はその PR を承認・マージせず、レビュー・承認・マージは別ハーネス（DSH / agy / opencode / Gemini のうち作成元以外）へ委譲する。
+- **ソースコメント最小化（ハーネス優先）:** ソースの What/How コメント・コメントアウト済み旧コード・参照なし TODO を禁止し、設計背景は MD/ADR、制約は型・スキーマ・テストへ移す。残すのは `SAFETY:` / `INVARIANT:` / `WORKAROUND(...)` / `See ADR-XXXX` のみ（詳細・Linter 設定: `~/.agents/references/harness-codebase-quality.md`）。
 - **コンテキスト管理・認知負荷軽減:** 優先順は「外部化 > セッション分割 > 圧縮」。破壊的操作・秘密情報の外部送信・対外契約/法務・課金を除き、技術判断で結論が定まる事項は自律完結させ選択肢を並べない。人間承認が必要なときだけ 2〜4 択（推奨先頭）の質問カードを使う。
 
 | 契機（agy で最重要） | 直結する参照（1 階層） |
@@ -26,7 +27,7 @@
 | 公開リポ操作・ガードレール設計時 | `~/.agents/references/lean-guardrails.md` |
 | CLI/MCP・知識/セッション検索時 | `~/.agents/references/mcp.md`, `~/.agents/references/rag-usage.md`, `~/.agents/references/agent-memory.md` |
 | Rust・スクリプト実装時 | `~/.agents/references/scripting-rust.md` |
-| 品質ゲート・定期自動実行設計時 | `~/.agents/references/harness-codebase-quality.md`, `~/.agents/references/scheduled-automation.md` |
+| コメント規約・品質ゲート・定期自動実行設計時 | `~/.agents/references/harness-codebase-quality.md`, `~/.agents/references/scheduled-automation.md` |
 | ルール・スキル eval・AST codemod 設計時 | `~/.agents/references/harness-codebase-quality.md`, `~/.agents/references/skills-policy.md` |
 | 現行スキルで対応できない専門作業・退避スキル復活時 | `~/.agents/archive/skills/index.md` |
 

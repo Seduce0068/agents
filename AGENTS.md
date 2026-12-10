@@ -26,7 +26,7 @@
 | 設計・方針提案の評価・依頼設計・SNS主張検証時 | `references/proposal-review.md`, `references/agent-framing.md`, `references/sns-source-review.md` |
 | ツール・ライブラリ・依存追加時 | `references/dependencies.md` |
 | 変更後の標準検証・テスト整合性判断時 | `references/verification.md`, `references/verification-integrity.md` |
-| 品質ゲート設計・定期自動実行の設計/棚卸し時 | `references/harness-codebase-quality.md`, `references/scheduled-automation.md` |
+| コメント規約・品質ゲート設計・定期自動実行の設計/棚卸し時 | `references/harness-codebase-quality.md`, `references/scheduled-automation.md` |
 | ルール・スキル eval・AST codemod 設計時 | `references/harness-codebase-quality.md`, `references/skills-policy.md` |
 | AI への判断委任設計時 | `references/qa-judgment-delegation.md` |
 | 公開リポ commit/push・deploy・ガードレール設計時 | `references/lean-guardrails.md` |
@@ -76,6 +76,8 @@
 - 完了はコマンドと結果（終了コード・テスト件数・実測値）で示す。同じ注意が 2 回出たらゲート（lint/型/テスト/CI）へ移す。
 - 公開リポ commit/push・deploy・ガードレール設計時は `~/.local/bin/policy-guard` を通す
   （Antigravity は `PreToolUse` フックで検査）。判断委任は狙い・やらないこと・合格を先に書く。
+- ソースの What/How コメント・コメントアウト済み旧コード・参照なし TODO を禁止し、設計背景は MD/ADR、
+  制約は型・スキーマ・テストへ移す。残すのは `SAFETY:` / `INVARIANT:` / `WORKAROUND(...)` / `See ADR-XXXX` のみ。
 
 ## 4. Git 操作
 

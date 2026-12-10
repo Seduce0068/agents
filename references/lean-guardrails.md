@@ -87,8 +87,8 @@ status: draft
 
 | コンポーネント | 役割 |
 | --- | --- |
-| `PolicyGuard.lean` | `Action`（11種）、`Facts`（8個の `Bool`）、`missingFacts`、`allowed`、7つの安全性定理を定義 |
-| `CheckAxioms.lean` | 7定理すべてに `#print axioms` を実行し、`sorryAx`・独自 `axiom` がゼロであることを機械確認 |
+| `PolicyGuard.lean` | `Action`（12種）、`Facts`（9個の `Bool`）、`missingFacts`、`allowed`、8つの安全性定理を定義 |
+| `CheckAxioms.lean` | 8定理すべてに `#print axioms` を実行し、`sorryAx`・独自 `axiom` がゼロであることを機械確認 |
 | `Main.lean` / `policy-guard-lean` | `lake build` で生成するネイティブバイナリ。JSON `{"allowed":...,"missing_facts":[...]}` と終了コード `0`/`1` を出力 |
 | `policy-guard.rs`（`~/.local/bin/policy-guard`） | `--repo` に対して `betterleaks` や `git diff` 検査を決定論実行し、`policy-guard-lean` へ渡す std のみの Rust ラッパー |
 
@@ -99,6 +99,10 @@ status: draft
   `testFilesChanged` 時は `expectationsIntact` を必須とする。
 - **人間承認（`--human-approved`）を必須とする境界**: `forcePush` / `historyRewrite` / `externalPublish` /
   `destructiveDelete` / `secretExport` / `paidAction` / `mcpAdd`、および `deploy`（加えて `testsPassed` / `betterleaksPassed`）。
+- **別ハーネス必須の境界**: `prApproveOrMerge` は `differentHarness` を必須とする。
+  `--different-harness` の明示表明、または `--executor-harness` / `--pr-author-harness` の両指定時に
+  正規化比較（`agy`=`antigravity`、`dsh`=`deepseek-harness` 等）で異なる場合のみ許可する。
+  両指定時はその比較が明示表明より優先し、片方欠落・空白は不同とみなさない（fail-closed）。
 
 ```bash
 # 公理チェック（sorryAx や余分な axiom がないこと）

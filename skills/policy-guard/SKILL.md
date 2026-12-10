@@ -17,16 +17,20 @@ policy-guard --action <name> [options]
 ```
 
 - アクション: `commitPush`, `forcePush`, `historyRewrite`, `deploy`, `externalPublish`,
-  `destructiveDelete`, `secretExport`, `paidAction`, `mcpAdd`, `mcpReduce`, `readOnly`
+  `destructiveDelete`, `secretExport`, `paidAction`, `mcpAdd`, `mcpReduce`, `readOnly`,
+  `prApproveOrMerge`
 - 主なオプション: `--repo <path>`、`--public`、`--betterleaks-passed`、`--sanitized-passed`、
   `--author-anonymous`、`--tests-passed`、`--test-files-changed`、`--expectations-intact`、
-  `--human-approved`
+  `--human-approved`、`--different-harness`、`--executor-harness <name>`、
+  `--pr-author-harness <name>`
 
 ## いつ使うか
 
 - 公開リポジトリへの commit / push の前（betterleaks とサニタイズの結果を渡す）
 - force push、履歴改変、deploy、外部公開、破壊的削除、課金操作の前
 - MCP サーバの追加・削減、秘密のエクスポートの前
+- `gh pr merge` / `gh pr review --approve` の前（PR を作成したハーネス自身の承認・マージ禁止。
+  PR 本文の `Author-Harness:` 行を実行者ハーネスと照合する）
 
 例:
 
@@ -34,6 +38,9 @@ policy-guard --action <name> [options]
 policy-guard --action commitPush --repo . --public \
   --betterleaks-passed --sanitized-passed --author-anonymous
 policy-guard --action forcePush --repo .
+# 別ハーネスからの承認・マージのみ許可（同一ハーネス・根拠なしは missing_facts=[differentHarness] で拒否）
+policy-guard --action prApproveOrMerge --executor-harness dsh --pr-author-harness gemini
+policy-guard --action prApproveOrMerge --different-harness
 ```
 
 ## 注意

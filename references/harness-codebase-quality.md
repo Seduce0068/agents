@@ -135,3 +135,53 @@ CI 成功率が下がらないこと。いずれかを満たさない場合は�
 - **ローカル軽量基盤の参照候補**: JSONL/CSV/Parquet/SQLite 集計は `duckdb`、Office/PDF の高速ローカル前処理は
   `firecrawl/anydoc`・`firecrawl/pdf-inspector`（MIT・純 Rust）、RAG 比較検証は `xerj-org/xerj`
   （`--embed-mode proxy`・外部送信無効化前提）を候補とする。
+
+### 6. コメント規約と決定論的 Linter ゲート（2026-12-10 追記）
+
+ソフトウェアファクトリ志向では、未検証の自然言語コメントの陳腐化がコンテキスト汚染と誤修正を招く。
+説明コメントは極力排し、意味論（設計背景）は OKF 準拠 Markdown/ADR、決定論的制約は型・スキーマ・テスト・Linter へ集約する。
+
+#### 仕分け基準
+
+- **禁止（削除・外部化）**:
+  - What / How の言い換えコメント、コメントアウト済み旧コード（履歴は Git に委ねる）。
+  - 自由形式の設計メモ（`docs/adr/` 等の OKF 準拠 Markdown へ移す）。
+  - 参照先のない TODO / FIXME（短期は `todo.md`、長期・ブロック案件は GitHub Issue へ移す）。
+- **許可（最小限・構造化タグ必須）**: テストや型・スキーマで表現できない局所制約のみ直上 1〜2 行で記載する。
+  - `SAFETY: <不変条件>` — `unsafe` ブロックや安全性境界の前提条件。
+  - `INVARIANT: <条件>` — 型システムで表現できない不変条件・ロック順序など。
+  - `WORKAROUND(<ADR/Issue>): <理由>` — 外部仕様・OS・ライブラリ不具合の回避策（回帰テスト化できる場合はテスト優先）。
+  - `See ADR-XXXX` — 設計背景への短いポインタ（本文は ADR に書く）。
+  - Lint 抑制時は構造化理由を明示する（Rust: `#[expect(..., reason = "...")]`、Python: `# noqa: <CODE>`）。
+
+#### Rust（Clippy）ゲート例（`Cargo.toml`）
+
+```toml
+[lints.clippy]
+undocumented_unsafe_blocks = "deny"
+missing_safety_doc = "deny"
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+todo = "deny"
+unimplemented = "deny"
+```
+
+- `allow_attributes` により `#[expect(..., reason = "...")]` を促し、陳腐化した抑制を自動検出する（Rust 1.81 以降）。
+- Clippy 単体では What/How コメントやコメントアウト済みコードは検出できないため、`AGENTS.md` とレビューで補完する。
+
+#### Python（Ruff）ゲート例（`pyproject.toml`）
+
+```toml
+[tool.ruff.lint]
+extend-select = [
+  "ERA001", # コメントアウトされたコードの検出
+  "TD001",  # 無効な TODO タグ形式の禁止
+  "TD003",  # Issue リンクのない TODO を禁止
+  "FIX001", # FIXME の残存を検出
+  "FIX003", # XXX の残存を検出
+  "PGH004", # ルールコードなしの雑な `# noqa` を禁止
+  "RUF100", # 陳腐化した `# noqa` を検出
+]
+```
+
+- `ERA001` は自然言語コメントを誤検知する場合があるため、残すコメントは上記構造化タグで統一する。

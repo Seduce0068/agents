@@ -4,12 +4,18 @@ description: 自宅 PC と Android スマホの状態確認・通知・読み取
 ---
 # pc-cli（PC / スマホのリモート操作）
 
-`~/.local/bin/pc-cli`（実体: `~/muse-hub/scripts/pc-cli`、Python 3 標準ライブラリのみ）を使う。
+正本は muse-hub の `scripts/pc-cli.rs`（Rust、`rust-script` 経由で実行）。
+
+- ローカル（PC）: `~/.local/bin/pc-cli` → `~/muse-hub/scripts/pc-cli.rs` への symlink。
+- VM: muse-hub の `scripts/pc-cli-bootstrap` を実行し、`~/.cargo/bin/pc-cli` へ導入する（rustup minimal + rust-script を同梱導入、冪等、トークンは表示しない）。
+- Python 版 `scripts/pc-cli` は参照用として残置する（正本ではない）。
+
 接続先は `https://pc-gw.serpent.pp.ua` の `/cli/*`。
 
 ## 認証
 
 - `PC_CLI_TOKEN` 環境変数、または `~/.config/cloudflare/pc-bridge-cli.env` の `CLI_TOKEN=` を読む。
+- 供給順: `PC_CLI_TOKEN` 環境変数があればそれを優先し、無ければ `~/.config/cloudflare/pc-bridge-cli.env` の `CLI_TOKEN=` を使う。
 - トークン値は絶対に表示しない（`grep` で見つけても画面に出さない）。
 
 ## いつ使うか

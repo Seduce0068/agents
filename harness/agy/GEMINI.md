@@ -13,6 +13,7 @@
 - **公式 CLI・軽量ツール優先:** 決定的な操作・一括処理は Web UI や MCP より公式 CLI（`gh` / `jq` / `kubectl` 等）およびローカル CLI（`worker-dispatch` / `agy-judge` / `gemini-decision` / `ragcore` / `pc-cli` / `cf-api`）を優先する。大量の二値/選択/採点分類には出力トークン 0 の `~/.local/bin/gemini-decision`（`gemini-decision-1`）を検討する。
 - **リモート・クラウド確認:** PC/スマホの状態確認は `~/.local/bin/pc-cli`（読み取り専用・通知のみ）、Cloudflare の設定確認・監査は `~/.local/bin/cf-api`（`verify` / `capabilities` / `zone` / `tunnels` / `dns` は読み取り専用）と `cloudflare-audit` スキルを使う。トークン値は表示しない。
 - **定型作業の自動化・ゲート化:** 同じ注意や反復手作業が 2 回出たら散文追記ではなく lint・型・テスト・Rust スクリプト・CI ゲートまたは定期実行へ移す。
+- **PR 自己承認・自己マージ禁止:** PR を作成したハーネス自身はその PR を承認・マージせず、レビュー・承認・マージは別ハーネス（DSH / agy / opencode / Gemini のうち作成元以外）へ委譲する。
 - **コンテキスト管理・認知負荷軽減:** 優先順は「外部化 > セッション分割 > 圧縮」。破壊的操作・秘密情報の外部送信・対外契約/法務・課金を除き、技術判断で結論が定まる事項は自律完結させ選択肢を並べない。人間承認が必要なときだけ 2〜4 択（推奨先頭）の質問カードを使う。
 
 | 契機（agy で最重要） | 直結する参照（1 階層） |

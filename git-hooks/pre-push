@@ -133,7 +133,9 @@ while read -r local_ref local_sha remote_ref remote_sha _extra; do
 
   # 秘密情報スキャン（betterleaks がある場合のみ）
   if [[ -n $betterleaks_bin ]]; then
-    bl_out=$("$betterleaks_bin" git --no-banner --redact --exit-code 1 --log-opts "$range" . 2>&1)
+    bl_config=()
+    [[ -f .betterleaks.toml ]] && bl_config=(--config .betterleaks.toml)
+    bl_out=$("$betterleaks_bin" git --no-banner --redact "${bl_config[@]}" --exit-code 1 --log-opts "$range" . 2>&1)
     bl_rc=$?
     if (( bl_rc != 0 )); then
       log "ブロック: betterleaks が対象範囲 ($range) で秘密情報の候補を検出しました (exit=$bl_rc)"

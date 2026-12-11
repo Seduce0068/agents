@@ -102,6 +102,16 @@
       "sourceUrl": "https://github.com/GoogleChrome/modern-web-guidance.git",
       "updatedAt": "2026-11-14T16:09:47.146Z"
     },
+    "playwright-cli": {
+      "commit": "9d4d8e9a9070b2cb3438e64477b2f2674f52bce0",
+      "installedAt": "2026-12-11T05:30:00.000Z",
+      "skillFolderHash": "8ab5bb5ee5954f2f8f4317209b2a08c4a0a530e2",
+      "skillPath": "skills/playwright-cli/SKILL.md",
+      "source": "microsoft/playwright-cli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/microsoft/playwright-cli.git",
+      "updatedAt": "2026-12-11T05:30:00.000Z"
+    },
     "python-appservice-deploy": {
       "installedAt": "2026-12-01T13:48:41.987Z",
       "skillFolderHash": "d61bfe18822238c761fd574c14bd10df0eb8a7b5",
@@ -110,72 +120,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/microsoft/azure-skills.git",
       "updatedAt": "2026-12-01T13:48:41.987Z"
-    },
-    "tdd": {
-      "commit": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
-      "installMode": "copy",
-      "installedAt": "2026-11-20T14:19:04.001Z",
-      "pluginName": "mattpocock-skills",
-      "skillFolderHash": "667dbdd00c09d0e2189e082986e6a4d61a67c2a6",
-      "skillPath": "skills/tdd/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-11-20T14:19:04.001Z"
-    },
-    "tavily-search": {
-      "source": "tavily-ai/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/tavily-ai/skills.git",
-      "skillPath": "skills/tavily-search/SKILL.md",
-      "skillFolderHash": "e149aea1333b2a9a3e89770b921bce5e02206116",
-      "installedAt": "2026-12-06T04:44:58.376Z",
-      "updatedAt": "2026-12-06T04:44:58.376Z"
-    },
-    "tavily-sdk": {
-      "source": "tavily-ai/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/tavily-ai/skills.git",
-      "skillPath": "skills/tavily-sdk/SKILL.md",
-      "skillFolderHash": "5a05ee77ef821f159fcd8567e98f066e251af5f8",
-      "installedAt": "2026-12-06T04:44:58.377Z",
-      "updatedAt": "2026-12-06T04:44:58.377Z"
-    },
-    "tavily-entity": {
-      "source": "tavily-ai/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/tavily-ai/skills.git",
-      "skillPath": "skills/tavily-entity/SKILL.md",
-      "skillFolderHash": "c33a7d320c8cb5e7ef8040f427bb8bc670446f20",
-      "installedAt": "2026-12-06T04:44:58.378Z",
-      "updatedAt": "2026-12-06T04:44:58.378Z"
-    },
-    "tavily-list": {
-      "source": "tavily-ai/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/tavily-ai/skills.git",
-      "skillPath": "skills/tavily-list/SKILL.md",
-      "skillFolderHash": "27f698e073ba5c91441bef890f68c1a44f04bad2",
-      "installedAt": "2026-12-06T04:44:58.378Z",
-      "updatedAt": "2026-12-06T04:44:58.378Z"
-    },
-    "tavily-monitor": {
-      "source": "tavily-ai/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/tavily-ai/skills.git",
-      "skillPath": "skills/tavily-monitor/SKILL.md",
-      "skillFolderHash": "3f34fe263204bc045f6638694464247baf53a43e",
-      "installedAt": "2026-12-06T04:44:58.378Z",
-      "updatedAt": "2026-12-06T04:44:58.378Z"
-    },
-    "tavily-research": {
-      "source": "tavily-ai/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/tavily-ai/skills.git",
-      "skillPath": "skills/tavily-research/SKILL.md",
-      "skillFolderHash": "53b72b1c2255a82538e355d912ad4c42c2622e36",
-      "installedAt": "2026-12-06T04:44:58.379Z",
-      "updatedAt": "2026-12-06T04:44:58.379Z"
     },
     "tavily-competitor-analysis": {
       "source": "tavily-ai/official-workflows",
@@ -195,6 +139,15 @@
       "installedAt": "2026-12-06T04:45:05.823Z",
       "updatedAt": "2026-12-06T04:45:05.823Z"
     },
+    "tavily-entity": {
+      "source": "tavily-ai/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/tavily-ai/skills.git",
+      "skillPath": "skills/tavily-entity/SKILL.md",
+      "skillFolderHash": "c33a7d320c8cb5e7ef8040f427bb8bc670446f20",
+      "installedAt": "2026-12-06T04:44:58.378Z",
+      "updatedAt": "2026-12-06T04:44:58.378Z"
+    },
     "tavily-lead-gen": {
       "source": "tavily-ai/official-workflows",
       "sourceType": "github",
@@ -203,6 +156,15 @@
       "skillFolderHash": "fdede79e6596480b3f8d1600016986cea89599ef",
       "installedAt": "2026-12-06T04:45:05.824Z",
       "updatedAt": "2026-12-06T04:45:05.824Z"
+    },
+    "tavily-list": {
+      "source": "tavily-ai/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/tavily-ai/skills.git",
+      "skillPath": "skills/tavily-list/SKILL.md",
+      "skillFolderHash": "27f698e073ba5c91441bef890f68c1a44f04bad2",
+      "installedAt": "2026-12-06T04:44:58.378Z",
+      "updatedAt": "2026-12-06T04:44:58.378Z"
     },
     "tavily-literature-review": {
       "source": "tavily-ai/official-workflows",
@@ -230,6 +192,54 @@
       "skillFolderHash": "f6b42d63629af6b88cbf6602bac01a2c52a5d7a8",
       "installedAt": "2026-12-06T04:45:05.825Z",
       "updatedAt": "2026-12-06T04:45:05.825Z"
+    },
+    "tavily-monitor": {
+      "source": "tavily-ai/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/tavily-ai/skills.git",
+      "skillPath": "skills/tavily-monitor/SKILL.md",
+      "skillFolderHash": "3f34fe263204bc045f6638694464247baf53a43e",
+      "installedAt": "2026-12-06T04:44:58.378Z",
+      "updatedAt": "2026-12-06T04:44:58.378Z"
+    },
+    "tavily-research": {
+      "source": "tavily-ai/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/tavily-ai/skills.git",
+      "skillPath": "skills/tavily-research/SKILL.md",
+      "skillFolderHash": "53b72b1c2255a82538e355d912ad4c42c2622e36",
+      "installedAt": "2026-12-06T04:44:58.379Z",
+      "updatedAt": "2026-12-06T04:44:58.379Z"
+    },
+    "tavily-sdk": {
+      "source": "tavily-ai/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/tavily-ai/skills.git",
+      "skillPath": "skills/tavily-sdk/SKILL.md",
+      "skillFolderHash": "5a05ee77ef821f159fcd8567e98f066e251af5f8",
+      "installedAt": "2026-12-06T04:44:58.377Z",
+      "updatedAt": "2026-12-06T04:44:58.377Z"
+    },
+    "tavily-search": {
+      "source": "tavily-ai/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/tavily-ai/skills.git",
+      "skillPath": "skills/tavily-search/SKILL.md",
+      "skillFolderHash": "e149aea1333b2a9a3e89770b921bce5e02206116",
+      "installedAt": "2026-12-06T04:44:58.376Z",
+      "updatedAt": "2026-12-06T04:44:58.376Z"
+    },
+    "tdd": {
+      "commit": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+      "installMode": "copy",
+      "installedAt": "2026-11-20T14:19:04.001Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "667dbdd00c09d0e2189e082986e6a4d61a67c2a6",
+      "skillPath": "skills/tdd/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-11-20T14:19:04.001Z"
     }
   },
   "version": 3

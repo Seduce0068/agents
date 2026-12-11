@@ -60,3 +60,10 @@
 | `find-skills` | Helps users discover and install agent skills when they ask questions like "how do I do X", ... | [vercel-labs/skills](https://github.com/vercel-labs/skills) |
 | `modern-web-guidance` | Search tool for modern web development best practices. MANDATORY: Execute FIRST for all HTML... | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) |
 | `typst` | Create, compile, and manage Typst documents. Use when writing technical documents, reports, ... | local / bundled |
+
+## ハーネス退役（2026-12-11）
+
+| スキル | 用途（要約） | 元ソース |
+| --- | --- | --- |
+| `orca-cli` | Orca 管理の worktree・folder context・terminal・automation・埋め込みブラウザを CLI で操作する。 | local / Orca 同梱 |
+| `orchestration` | Orca ワーカーへ作業を分割委譲し、monitor・task DAG・ask/reply・decision gate を扱う。 | local / Orca 同梱 |

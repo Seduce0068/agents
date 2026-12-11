@@ -93,7 +93,7 @@ status: draft
 3. rules / skills は eval 結果が出るまで常設ルールへ昇格させない。
 4. 死にコード・古い API は、ゲートが緑の状態で削除する。
 5. codemod は AST / syntax tree ベースに限定し、find-and-replace の一括置換は使わない。
-6. Orca / Hermes / Freehand は追加導入対象ではなく、DSH の補助・比較対象として扱う。
+6. Hermes / Freehand は追加導入対象ではなく、DSH の補助・比較対象として扱う。Orca は 2026-12-11 に退役。
 
 ### eval プロトコル
 

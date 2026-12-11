@@ -191,11 +191,14 @@ fn check_skill_lock(agents_home: &Path) -> bool {
             let Some(skill_path) = meta.get("skillPath").and_then(|v| v.as_str()) else {
                 continue;
             };
-            let candidates: Vec<PathBuf> = if Path::new(skill_path).is_absolute() {
+            let mut candidates: Vec<PathBuf> = if Path::new(skill_path).is_absolute() {
                 vec![PathBuf::from(skill_path)]
             } else {
                 vec![agents_home.join(skill_path), home.join(skill_path)]
             };
+            // skills CLI の GitHub 由来エントリは skillPath が取得元リポジトリ内の
+            // パスになる。インストール済みの実体も候補に含めて誤検知を防ぐ。
+            candidates.push(agents_home.join("skills").join(name).join("SKILL.md"));
             if !candidates.iter().any(|c| c.exists()) {
                 eprintln!("  NG   {name}: {skill_path}");
                 bad += 1;

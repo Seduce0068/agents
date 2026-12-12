@@ -38,6 +38,7 @@
 | ハーネス連携・CLI ラップ・規約境界確認時 | `references/harness-tos-compliance.md` |
 | agy での反復修正・会話再開・出力ズレ修正時 | `references/antigravity-iteration.md` |
 | 文書・ADR・公用文作成時 | `references/document-format.md`, `references/adr-scaffold.md`, `references/public-writing.md` |
+| プロンプト・ミートプロンプト設計時 | `references/prompt-structure.md`, `references/agent-bridge.md` |
 | Rust・スクリプト・userscript 実装時 | `references/scripting-rust.md` |
 | 環境前提確認・GUI 検証・対話 sudo／root 権限操作時 | `references/gui-verification.md` |
 | 割り込み退避・長尺セッション分割/圧縮時 | `references/context-management.md` |

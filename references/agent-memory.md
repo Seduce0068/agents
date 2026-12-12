@@ -106,3 +106,24 @@ Dreaming は Haiku / Sonnet / GPT-6 Luna には効くが、Opus 5.5 / GPT-6.1 Te
 - インデックスは暗号化しない。必要ならディスク暗号化に依存する。
 - セッション DB のスキーマは変わり得る。壊れたら `--rebuild` の前にスキーマを確認する。
 - この設計は「検索が強いモデル」を前提にする。弱いモデルでは要約・索引の追加を検討する。
+
+## 複数ハーネス横断ハブ（PC Hub / Tier 1、2026-12-12）
+
+DSH / OpenCode / T3 Code / Gemini Task / Muse / Antigravity 間で共有する状態・履歴・メモリは
+3 段階の機密区分で管理する。
+
+- **Tier 0（Public）**: `Seduce0068/agents`（共通指示・スキル・MCP テンプレート）
+- **Tier 1（Private Hub）**: `Seduce0068/agent-hub`（`state/current.json`・`state/context.md`・
+  `ledger/YYYY-MM.jsonl`・`memory/`）＋ `pc-bridge-mcp` / `pc-bridge-gw` ＋ `memory` MCP
+- **Tier 2（Restricted）**: 個人情報・生活ログ・秘密値・`~/.agents/profile/`。
+  Git・Hub・`memory` MCP には一切書き込まない。
+
+### Hub ツールと `memory-mcp-meta` 更新規約
+
+- **読み取り（全ハーネス共通）**: `hub.get_state`（現在状態・コンテキスト・直近 ledger）と
+  `hub.memory_search`（Tier 1 共有メモリ検索）。ローカル MCP、`pc-cli`、Muse `Pc Gw` から参照可。
+- **書き込み（ゲート必須）**: `hub.log_event` / `hub.memory_upsert` はローカル側で
+  `PC_BRIDGE_ALLOW_ACTIONS=true` のときのみ公開。外部ゲートウェイ経由は既定 403 で拒否する。
+- **`memory` MCP の鮮度維持**: `memory` MCP のエンティティ・リレーションを更新したら、
+  同じ作業内で `memory-mcp-meta` の `last_updated`（RFC 3339、例 `2026-12-12T12:24:45+09:00`）も更新する。
+  `hub-collect` が日次で `memory` MCP の件数と `last_updated` を `state/current.json` へ記録する。

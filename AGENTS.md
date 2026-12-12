@@ -168,7 +168,9 @@
 
 - ローカル情報優先・MCP 補助、既定読み取り専用、破壊的操作と新 MCP 追加/有効化/`disabled` 解除は事前確認
   （能力縮小は不要）、秘密値入力禁止。DeepSeek API Web 検索禁止。
-- 低頻度 MCP は `mcpfs` マウント、タスク冒頭で `memory` MCP 参照（秘密/長文不可、長文は `Policy_discussion_casualconversation`）。
+- 低頻度 MCP は `mcpfs` マウント、タスク冒頭で `memory` MCP と PC Hub（`hub.get_state` / `hub.memory_search`）を参照する
+  （秘密・Tier 2 不可、長文は `Policy_discussion_casualconversation`）。`memory` MCP 更新時は
+  `memory-mcp-meta` の `last_updated`（RFC 3339）も同時更新する（詳細: `references/agent-memory.md`）。
   ツール台帳は `~/.dsh/tool-catalog.md`。NotebookLM はクラウド扱いで `~/references` と区別。
 - 定型・一括操作は公式 CLI、大量二値/選択/採点分類は出力トークン 0 の `~/.local/bin/gemini-decision`
   （`gemini-decision-1`）、横断意味検索は `~/.local/bin/ragcore`、過去セッションは

@@ -11,7 +11,7 @@
 - **決定論ガードレール（Lean 4）:** 高リスクコマンドは `~/.gemini/config/hooks.json`（`agy-policy-hook` → `policy-guard-lean`）で自動検査される。公開リポの commit/push・deploy・ガードレール設計時は `~/.agents/references/lean-guardrails.md` を読み `~/.local/bin/policy-guard` を通す。
 - **スキルの自動選択:** `Use when ...` 説明文に合致する場合はユーザーの明示指示を待たずにスキルを自動選択して適用する（例: `ragcore`（根拠検索）、`gemini-decision`（閉じた分類・採点）、`policy-guard`（高リスク操作の事前検査）、`cloudflare-audit`、`pc-cli`）。決定論的に回せるものは timer 側で自動実行する。
 - **公式 CLI・軽量ツール優先:** 決定的な操作・一括処理は Web UI や MCP より公式 CLI（`gh` / `jq` / `kubectl` 等）およびローカル CLI（`worker-dispatch` / `agy-judge` / `gemini-decision` / `ragcore` / `pc-cli` / `cf-api`）を優先する。大量の二値/選択/採点分類には出力トークン 0 の `~/.local/bin/gemini-decision`（`gemini-decision-1`）を検討する。
-- **リモート・クラウド確認:** PC/スマホの状態確認は `~/.local/bin/pc-cli`（読み取り専用・通知のみ）、Cloudflare の設定確認・監査は `~/.local/bin/cf-api`（`verify` / `capabilities` / `zone` / `tunnels` / `dns` は読み取り専用）と `cloudflare-audit` スキルを使う。トークン値は表示しない。
+- **リモート・クラウド確認・PC Hub:** PC/スマホと Tier 1 Hub の状態確認は `~/.local/bin/pc-cli`（`hub.get_state` / `hub.memory_search` 等・読み取り専用）、Cloudflare の設定確認・監査は `~/.local/bin/cf-api`（`verify` / `capabilities` / `zone` / `tunnels` / `dns` は読み取り専用）と `cloudflare-audit` スキルを使う。`memory` MCP 更新時は `memory-mcp-meta` の `last_updated`（RFC 3339）も同時更新する（秘密・Tier 2 不可）。トークン値は表示しない。
 - **定型作業の自動化・ゲート化:** 同じ注意や反復手作業が 2 回出たら散文追記ではなく lint・型・テスト・Rust スクリプト・CI ゲートまたは定期実行へ移す。
 - **PR 自己承認・自己マージ禁止:** PR を作成したハーネス自身はその PR を承認・マージせず、レビュー・承認・マージは別ハーネス（DSH / agy / opencode / Gemini のうち作成元以外）へ委譲する。
 - **ソースコメント最小化（ハーネス優先）:** ソースの What/How コメント・コメントアウト済み旧コード・参照なし TODO を禁止し、設計背景は MD/ADR、制約は型・スキーマ・テストへ移す。残すのは `SAFETY:` / `INVARIANT:` / `WORKAROUND(...)` / `See ADR-XXXX` のみ（詳細・Linter 設定: `~/.agents/references/harness-codebase-quality.md`）。

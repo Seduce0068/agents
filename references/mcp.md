@@ -91,6 +91,12 @@ rust-script ~/.agents/bin/mcp-sync.rs --emit-dsh    # 生成のみ。適用は�
 - トークンは記憶に書かない。VM の秘密環境変数（例 `PC_CLI_TOKEN`）か実行時に渡す。
 - 記憶の保持期間: 公式ヘルプは「最長 18 か月」、Gemini Apps Privacy Hub は
   「削除するまで保存」と記述が矛盾している（自動失効を断定しない）。
+- **PC Hub 連携（2026-12-12）**: ローカル `pc-bridge-mcp`（`systemd --user` 独立常駐・
+  `127.0.0.1:8088`）は `hub.get_state` / `hub.memory_search` を含め 12 ツールを公開する。
+  外部中継 `pc-bridge-gw`（`pc-cli` / Muse `Pc Gw` 経由）も読み取り 2 ツールを許可し、
+  書き込み系（`hub.log_event` / `hub.memory_upsert`）は 403 で拒否する。
+- 呼び出し例: `pc-cli call hub.get_state '{"limit":5}'`、
+  `pc-cli call hub.memory_search '{"query":"hub","limit":5}'`。
 
 ## 落とし穴
 

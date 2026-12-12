@@ -60,7 +60,7 @@ XML タグまたはコードフェンスで分離するハイブリッド構成�
 
 ## 参照
 
-- [PromptEval: Prompt Format for Claude, GPT and Gemini](https://prompt-eval.com/en/blog/prompt-format-claude-gpt-gemini)
-- [Cryptul: プロンプトのベストプラクティス（OpenAI / Anthropic / Google）](https://cryptul.co.jp/insights/articles/067-prompt-best-practices)
-- [Musketeers Tech: Prompt Engineering Best Practices for AI Agents (2026)](https://musketeerstech.com/blogs/prompt-engineering-best-practices/)
-- [KOIYAL: SKILL.md が Claude・Copilot・Gemini で共通に](https://koiyal.com/blog/skill-md-common-format-across-ai-tools)
+- [PromptEval: Claude / GPT / Gemini 形式比較](https://prompt-eval.com/en/blog/prompt-format-claude-gpt-gemini)
+- [Cryptul: 3 社ガイド比較](https://cryptul.co.jp/insights/articles/067-prompt-best-practices)
+- [Musketeers Tech: Agent Prompt Best Practices](https://musketeerstech.com/blogs/prompt-engineering-best-practices/)
+- [KOIYAL: SKILL.md 共通仕様](https://koiyal.com/blog/skill-md-common-format-across-ai-tools)
